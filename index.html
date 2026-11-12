@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>สถานีตำรวจภูธรกระสัง | Krasang Police Station</title>
+    <meta
+      name="description"
+      content="เว็บไซต์สถานีตำรวจภูธรกระสังสำหรับประชาชนและผู้มาเยือน พร้อมข้อมูลการบริการ แจ้งความออนไลน์ และติดต่อสื่อสาร"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=4.0" />
+  </head>
+  <body>
+    <div class="topbar">
+      <div class="container topbar-inner">
+        <div class="topbar-left">
+          <span class="hotline"><strong id="emergencyNumber">เหตุด่วนเหตุร้าย 191</strong></span>
+          <span class="divider">|</span>
+          <span id="stationShortName">สภ.กระสัง</span>
+          <span class="phone" id="stationPhone">โทร: 0XX-XXX-XXXX</span>
+        </div>
+        <div class="topbar-right">
+          <a href="services.html#online-report">แจ้งความออนไลน์</a>
+          <button id="languageLabel" class="lang-btn" type="button" aria-label="Select language">ภาษา: TH ไทย</button>
+          <a class="staff-link" href="login.html">สำหรับเจ้าหน้าที่</a>
+        </div>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a href="index.html" class="brand-link">
+          <div class="brand-mark">สภ.</div>
+          <div>
+            <div id="stationNameTitle" class="brand-lg">สถานีตำรวจภูธรกระสัง</div>
+            <div id="stationNameEn" class="brand-sub">KRASANG POLICE STATION</div>
+          </div>
+        </a>
+
+        <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav class="main-nav" aria-label="เมนูหลัก">
+          <ul id="mainNavigation"></ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+          <div class="hero-copy">
+            <div class="eyebrow">สถานีตำรวจภูธรกระสัง · Royal Thai Police</div>
+            <h1 id="heroTitle">กระสังเมืองปลอดภัย</h1>
+            <h2 id="heroSubtitle">ตำรวจกระสังพร้อมดูแล เคียงข้างคุณ 24 ชั่วโมง</h2>
+            <p id="heroDescription">
+              มุ่งมั่นพิทักษ์สันติราษฎร์ ป้องกันและปราบปรามอาชญากรรม
+              อำนวยความยุติธรรม โปร่งใส เป็นธรรมตามหลักธรรมาภิบาล
+              เพื่อความปลอดภัยของประชาชนในพื้นที่อำเภอกระสังและผู้มาเยือนทุกท่าน
+            </p>
+
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="services.html#online-report">แจ้งความออนไลน์</a>
+              <a class="btn btn-danger" href="tel:191">เหตุด่วน 191</a>
+              <a class="btn btn-outline" href="contact.html#direct-commander">สายตรง ผกก. สภ.กระสัง</a>
+            </div>
+
+            <div class="hero-notes">
+              <span>ศูนย์วิทยุและสายตรวจปฏิบัติการตลอด 24 ชั่วโมง</span>
+              <span>ภ.จว.บุรีรัมย์ · ตำรวจภูธรภาค 3</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="info-strip">
+        <div class="container info-grid">
+          <div class="info-card">
+            <span class="label">อัตราการตอบสนอง</span>
+            <strong>24 ชั่วโมง</strong>
+          </div>
+          <div class="info-card">
+            <span class="label">เขตรับผิดชอบ</span>
+            <strong>อำเภอกระสัง</strong>
+          </div>
+          <div class="info-card">
+            <span class="label">สายด่วน</span>
+            <strong>191</strong>
+          </div>
+          <div class="info-card">
+            <span class="label">หน่วยงาน</span>
+            <strong>ภ.จว.บุรีรัมย์</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="main-sections">
+        <div class="container">
+          <div class="section-title center">
+            <span class="mini-title">🤝 บริการประชาชน</span>
+            <h3>บริการที่พร้อมให้ความช่วยเหลือ</h3>
+          </div>
+
+          <div class="service-grid" id="services">
+            <a href="services.html#online-report" class="service-card-link" title="คลิกเพื่อดูบริการ แจ้งความออนไลน์">
+              <article class="service-card">
+                <div class="icon icon-report">🚨</div>
+                <h4>แจ้งความออนไลน์</h4>
+                <p>เข้าถึงได้ 24 ชั่วโมง</p>
+                <span class="service-link-label">เข้าสู่บริการ &rarr;</span>
+              </article>
+            </a>
+            <a href="services.html#lost-document" class="service-card-link" title="คลิกเพื่อดูบริการ แจ้งเอกสารหาย">
+              <article class="service-card">
+                <div class="icon icon-lost">🪪</div>
+                <h4>แจ้งเอกสารหาย</h4>
+                <p>รับเรื่องทุกรูปแบบ</p>
+                <span class="service-link-label">เข้าสู่บริการ &rarr;</span>
+              </article>
+            </a>
+            <a href="services.html#conduct-certificate" class="service-card-link" title="คลิกเพื่อดูบริการ หนังสือรับรองความประพฤติ">
+              <article class="service-card">
+                <div class="icon icon-cert">📜</div>
+                <h4>หนังสือรับรองความประพฤติ</h4>
+                <p>กำลังตรวจสอบ</p>
+                <span class="service-link-label">เข้าสู่บริการ &rarr;</span>
+              </article>
+            </a>
+            <a href="services.html#complaint" class="service-card-link" title="คลิกเพื่อดูบริการ ร้องเรียน/ร้องทุกข์">
+              <article class="service-card">
+                <div class="icon icon-complaint">⚖️</div>
+                <h4>ร้องเรียน/ร้องทุกข์</h4>
+                <p>รับเรื่องจากชุมชน</p>
+                <span class="service-link-label">เข้าสู่บริการ &rarr;</span>
+              </article>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="public-report-section">
+        <div class="container">
+          <div class="section-title">
+            <span class="mini-title">รายงานและประกาศ</span>
+            <h3>ข้อมูลสำคัญที่ประชาชนสามารถติดตามได้</h3>
+          </div>
+
+          <div class="request-grid report-list" data-report-list="public"></div>
+        </div>
+      </section>
+
+      <section class="news-section" id="news">
+        <div class="container">
+          <div class="news-section-header">
+            <div class="section-title">
+              <span class="mini-title">ข่าวสาร</span>
+              <h3>ข่าวประชาสัมพันธ์</h3>
+              <p class="section-desc">ติดตามข้อมูลข่าวสารและการปฏิบัติงานของ สภ.กระสัง ทั้งงานป้องกันปราบปราม งานอำนวยการ งานจราจร งานสืบสวน และงานสอบสวน</p>
+            </div>
+            <a href="news.html" class="news-more-btn">
+              <span>ดูข่าวสารทั้งหมด</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+            </a>
+          </div>
+
+          <div class="news-filter-bar" role="tablist" aria-label="หมวดหมู่ข่าวสาร">
+            <button type="button" class="news-filter-pill active" data-home-filter="all">ทั้งหมด</button>
+            <button type="button" class="news-filter-pill" data-home-filter="ป้องกันปราบปราม">ข่าวป้องกันปราบปราม</button>
+            <button type="button" class="news-filter-pill" data-home-filter="อำนวยการ">ข่าวอำนวยการ</button>
+            <button type="button" class="news-filter-pill" data-home-filter="จราจร">ข่าวจราจร</button>
+            <button type="button" class="news-filter-pill" data-home-filter="สืบสวน">ข่าวสืบสวน</button>
+            <button type="button" class="news-filter-pill" data-home-filter="สอบสวน">ข่าวสอบสวน</button>
+          </div>
+
+          <div class="news-grid">
+            <article class="news-card" data-category="ข่าวป้องกันปราบปราม">
+              <div class="news-image news-1"></div>
+              <div class="news-body">
+                <div class="news-card-meta">
+                  <span class="news-tag tag-suppression">ข่าวป้องกันปราบปราม</span>
+                  <span class="news-date">4 พ.ย. 2568</span>
+                </div>
+                <h4>สายตรวจ สภ.กระสัง ออกตรวจตราพื้นที่เข้มงวดเพื่อป้องกันเหตุอาชญากรรมในชุมชน</h4>
+                <p>เจ้าหน้าที่สายตรวจและชุดปฏิบัติการพิเศษเพิ่มความถี่การตรวจตราจุดเสี่ยง ชุมชน และย่านเศรษฐกิจ เพื่อสร้างความอุ่นใจแก่ประชาชน</p>
+                <div class="news-card-footer">
+                  <a href="news.html?tag=ป้องกันปราบปราม" class="news-read-more">อ่านต่อ <span>&rarr;</span></a>
+                </div>
+              </div>
+            </article>
+
+            <article class="news-card" data-category="ข่าวอำนวยการ">
+              <div class="news-image news-2"></div>
+              <div class="news-body">
+                <div class="news-card-meta">
+                  <span class="news-tag tag-admin">ข่าวอำนวยการ</span>
+                  <span class="news-date">3 พ.ย. 2568</span>
+                </div>
+                <h4>การประชุมขับเคลื่อนนโยบายและการบริหารจัดการภายในสถานีตำรวจภูธรกระสัง</h4>
+                <p>งานอำนวยการจัดประชุมติดตามผลการดำเนินงาน ยกระดับการบริการประชาชน และขับเคลื่อนโครงการประเมินคุณธรรมและความโปร่งใส (ITA)</p>
+                <div class="news-card-footer">
+                  <a href="news.html?tag=อำนวยการ" class="news-read-more">อ่านต่อ <span>&rarr;</span></a>
+                </div>
+              </div>
+            </article>
+
+            <article class="news-card" data-category="ข่าวจราจร">
+              <div class="news-image news-4"></div>
+              <div class="news-body">
+                <div class="news-card-meta">
+                  <span class="news-tag tag-traffic">ข่าวจราจร</span>
+                  <span class="news-date">2 พ.ย. 2568</span>
+                </div>
+                <h4>งานจราจร สภ.กระสัง กวดขันวินัยจราจรและอำนวยความสะดวกช่วงเวลาเร่งด่วน</h4>
+                <p>เจ้าหน้าที่ตำรวจจราจรปฏิบัติหน้าที่อำนวยความสะดวกหน้าสถานศึกษา ทางแยกหลัก และรณรงค์สวมหมวกนิรภัย 100% เพื่อลดอุบัติเหตุ</p>
+                <div class="news-card-footer">
+                  <a href="news.html?tag=จราจร" class="news-read-more">อ่านต่อ <span>&rarr;</span></a>
+                </div>
+              </div>
+            </article>
+
+            <article class="news-card" data-category="ข่าวสืบสวน">
+              <div class="news-image news-3"></div>
+              <div class="news-body">
+                <div class="news-card-meta">
+                  <span class="news-tag tag-detective">ข่าวสืบสวน</span>
+                  <span class="news-date">1 พ.ย. 2568</span>
+                </div>
+                <h4>ชุดสืบสวน สภ.กระสัง สืบสวนขยายผลปราบปรามเครือข่ายยาเสพติดและคดีทรัพย์</h4>
+                <p>การปฏิบัติการเชิงรุกของชุดสืบสวนในการรวบรวมพยานหลักฐาน ตรวจสอบกล้องวงจรปิด และติดตามจับกุมผู้กระทำผิดอย่างมีประสิทธิภาพ</p>
+                <div class="news-card-footer">
+                  <a href="news.html?tag=สืบสวน" class="news-read-more">อ่านต่อ <span>&rarr;</span></a>
+                </div>
+              </div>
+            </article>
+
+            <article class="news-card" data-category="ข่าวสอบสวน">
+              <div class="news-image news-5"></div>
+              <div class="news-body">
+                <div class="news-card-meta">
+                  <span class="news-tag tag-inquiry">ข่าวสอบสวน</span>
+                  <span class="news-date">30 ต.ค. 2568</span>
+                </div>
+                <h4>งานสอบสวน สภ.กระสัง พัฒนาระบบอำนวยความยุติธรรมและบริการรับแจ้งความประชาชน</h4>
+                <p>พนักงานสอบสวนพร้อมให้คำปรึกษาทางกฎหมาย รับเรื่องร้องทุกข์ และเร่งรัดสำนวนคดีด้วยความเป็นธรรม รวดเร็ว และโปร่งใส</p>
+                <div class="news-card-footer">
+                  <a href="news.html?tag=สอบสวน" class="news-read-more">อ่านต่อ <span>&rarr;</span></a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="about-section" id="about">
+        <div class="container about-grid">
+          <div class="about-content">
+            <span class="mini-title">เกี่ยวกับสภ.กระสัง</span>
+            <h3>ภารกิจหลักเพื่อความปลอดภัยและความยุติธรรม</h3>
+            <p>
+              สถานีตำรวจภูธรกระสัง เป็นหน่วยงานที่มีภารกิจพิทักษ์สันติราษฎร์
+              ป้องกันและปราบปรามอาชญากรรม พร้อมอำนวยความยุติธรรมและดูแลความปลอดภัยให้กับประชาชนทุกคน
+            </p>
+            <ul>
+              <li>ป้องกันและปราบปรามอาชญากรรมในพื้นที่รับผิดชอบ</li>
+              <li>อำนวยความยุติธรรมให้แก่ประชาชนและนักท่องเที่ยว</li>
+              <li>ส่งเสริมความร่วมมือกับชุมชนเพื่อความสงบเรียบร้อย</li>
+              <li>ดูแลบริการประชาชนอย่างตรงไปตรงมา โปร่งใส</li>
+            </ul>
+          </div>
+          <div class="about-panel">
+            <div class="panel-card">
+              <span>ภารกิจ</span>
+              <strong>พิทักษ์สันติราษฎร์</strong>
+            </div>
+            <div class="panel-card">
+              <span>สายด่วน</span>
+              <strong>191</strong>
+            </div>
+            <div class="panel-card">
+              <span>เวลาทำการ</span>
+              <strong>24 ชั่วโมง</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="contact-section" id="contact">
+        <div class="container contact-grid map-emergency-layout">
+          <div class="map-column">
+            <h3 class="map-section-title">📍 แผนที่ตั้งสำนักงาน</h3>
+            <div class="map-card map-card-full">
+              <iframe
+                title="แผนที่ สภ.กระสัง"
+                src="https://www.google.com/maps?q=%E0%B8%AA%E0%B8%96%E0%B8%B2%E0%B8%99%E0%B8%B5%E0%B8%95%E0%B8%95%E0%B8%A3%E0%B8%B1%E0%B9%88%E0%B8%87%E0%B8%9E%E0%B8%B9%E0%B8%98%E0%B8%A3%E0%B8%81%E0%B8%A3%E0%B8%B0%E0%B8%AA%E0%B8%B1%E0%B8%87+%E0%B8%88%E0%B8%B1%E0%B8%87%E0%B8%AB%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9A%E0%B8%B8%E0%B8%A3%E0%B8%B5%E0%B8%A3%E0%B8%A3%E0%B8%A2%E0%B8%B1%E0%B8%87&z=14&output=embed"
+                width="100%"
+                height="330"
+                style="border:0; border-radius:18px;"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
+            </div>
+          </div>
+
+          <aside class="emergency-sidebar">
+            <h3>เบอร์ฉุกเฉิน / หน่วยงานสำคัญในพื้นที่</h3>
+            <div class="emergency-list">
+              <div class="emergency-item danger">
+                <strong>⚑ เหตุด่วนเหตุร้าย</strong>
+                <span>191</span>
+              </div>
+              <div class="emergency-item">
+                <strong>🏥 โรงพยาบาลกระสัง</strong>
+                <span>044-691-098</span>
+              </div>
+              <div class="emergency-item">
+                <strong>🚒 ดับเพลิงเทศบาลตำบลกระสัง</strong>
+                <span>199 / 044-691-123</span>
+              </div>
+              <div class="emergency-item">
+                <strong>⚡ การไฟฟ้าส่วนภูมิภาคกระสัง</strong>
+                <span>1129</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+            <footer class="site-footer">
+      <div class="container footer-content">
+        <div class="footer-grid">
+          <!-- Col 1: ข้อมูลสถานี -->
+          <div class="footer-col footer-about">
+            <div class="footer-brand">
+              <div class="footer-logo-badge">👮</div>
+              <div>
+                <h4 class="footer-title footer-station-name">สถานีตำรวจภูธรกระสัง</h4>
+                <span class="footer-subtitle footer-station-en">KRASANG POLICE STATION</span>
+              </div>
+            </div>
+            <p class="footer-desc footer-station-desc">
+              ตำรวจภูธรจังหวัดบุรีรัมย์ · ตำรวจภูธรภาค 3<br>
+              มุ่งมั่นพิทักษ์สันติราษฎร์ ป้องกันและปราบปรามอาชญากรรม อำนวยความยุติธรรม โปร่งใส เพื่อความสงบสุขและปลอดภัยของประชาชน
+            </p>
+            <div class="footer-emergency-box">
+              <span class="em-label">แจ้งเหตุด่วนเหตุร้าย</span>
+              <a href="tel:191" class="em-number footer-emergency-link">🚨 โทร 191</a>
+              <span class="em-note">(ฟรี 24 ชม.)</span>
+            </div>
+          </div>
+
+          <!-- Col 2: ข้อมูลติดต่อและที่ตั้ง -->
+          <div class="footer-col footer-contact">
+            <h4 class="footer-heading">
+              <span class="footer-heading-icon">📍</span> ข้อมูลติดต่อ &amp; ที่ตั้ง
+            </h4>
+            <ul class="footer-contact-list">
+              <li>
+                <span class="fc-icon">🏢</span>
+                <div class="fc-text">
+                  <strong>ที่ตั้งสถานี:</strong>
+                  <span class="footer-address-val">เลขที่ 211 หมู่ 9 ตำบลกระสัง อำเภอกระสัง จังหวัดบุรีรัมย์ 31160</span>
+                </div>
+              </li>
+              <li>
+                <span class="fc-icon">📞</span>
+                <div class="fc-text">
+                  <strong>เบอร์โทรศัพท์สถานี:</strong>
+                  <span class="footer-phone-val"><a href="tel:044691111">044-691-111</a>, <a href="tel:044691318">044-691-318</a></span>
+                </div>
+              </li>
+              <li>
+                <span class="fc-icon">📠</span>
+                <div class="fc-text">
+                  <strong>โทรสาร (Fax):</strong>
+                  <span class="footer-fax-val">044-691-112</span>
+                </div>
+              </li>
+              <li>
+                <span class="fc-icon">✉</span>
+                <div class="fc-text">
+                  <strong>อีเมลกลาง:</strong>
+                  <a href="mailto:krasang.police@royalthaipolice.go.th" class="footer-email-val">krasang.police@royalthaipolice.go.th</a>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Col 3: Facebook และเวลาทำการ -->
+          <div class="footer-col footer-social-col">
+            <h4 class="footer-heading">
+              <span class="footer-heading-icon">🌐</span> เพจ Facebook &amp; เวลาทำการ
+            </h4>
+            <div class="footer-fb-card">
+              <div class="fb-card-header">
+                <svg class="fb-logo-svg" viewBox="0 0 24 24" width="28" height="28" fill="#1877f2"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                <div>
+                  <strong>เพจ Facebook ทางการ</strong>
+                  <small class="footer-fb-title">สถานีตำรวจภูธรกระสัง</small>
+                </div>
+              </div>
+              <a href="https://www.facebook.com/krasangpolice" target="_blank" rel="noopener" class="btn-footer-fb footer-fb-btn">
+                <span>ติดตามเพจ Facebook สภ.กระสัง</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+              </a>
+            </div>
+
+            <div class="footer-hours">
+              <span class="hours-title">🕒 เวลาทำการและการบริการ:</span>
+              <p class="footer-hours-val">• รับแจ้งความ / ศูนย์วิทยุ / สายตรวจ: <strong>24 ชั่วโมง</strong><br>
+              • งานธุรการและอำนวยการ: จันทร์-ศุกร์ 08.30 - 16.30 น.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>© <span id="year"></span> สถานีตำรวจภูธรกระสัง · KRASANG POLICE STATION · ภ.จว.บุรีรัมย์ · ตำรวจภูธรภาค 3</p>
+          <div class="footer-links">
+            <a href="services.html">บริการประชาชน</a>
+            <span class="sep">•</span>
+            <a href="contact.html">ติดต่อเรา</a>
+            <span class="sep">•</span>
+            <a href="ita.html">ประเมิน ITA</a>
+            <span class="sep">•</span>
+            <a href="login.html">สำหรับเจ้าหน้าที่</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <a class="floating-chat" href="https://www.facebook.com/krasangpolice.buriram" target="_blank" rel="noopener noreferrer" title="ติดต่อผ่าน Facebook สภ.กระสัง" aria-label="เปิดเพจ Facebook สภ.กระสัง"><span aria-hidden="true">f</span></a>
+
+    <script src="script.js?v=4.0"></script>
+  </body>
+</html>

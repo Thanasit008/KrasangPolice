@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>เข้าสู่ระบบเจ้าหน้าที่ | สถานีตำรวจภูธรกระสัง</title>
+    <meta name="description" content="เข้าสู่ระบบสำหรับเจ้าหน้าที่ของสถานีตำรวจภูธรกระสัง" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=4.0" />
+  </head>
+  <body class="login-page" data-page="login">
+    <div class="login-shell">
+      <div class="login-panel">
+        <div class="login-brand">
+          <div class="brand-mark">สภ.</div>
+          <div>
+            <strong>สถานีตำรวจภูธรกระสัง</strong>
+            <span>KRASANG POLICE STATION</span>
+          </div>
+        </div>
+
+        <div class="login-header">
+          <p>Staff Portal</p>
+          <h1>เข้าสู่ระบบเจ้าหน้าที่</h1>
+        </div>
+
+        <form id="loginForm" class="login-form" autocomplete="off">
+          <label>
+            <span>ชื่อผู้ใช้งาน</span>
+            <input id="username" type="text" placeholder="admin" required />
+          </label>
+
+          <label>
+            <span>รหัสผ่าน</span>
+            <input id="password" type="password" placeholder="••••" required />
+          </label>
+
+          <div class="login-meta">
+            <label class="remember">
+              <input type="checkbox" />
+              <span>จดจำเข้าสู่ระบบ</span>
+            </label>
+            <a href="#">ลืมรหัสผ่าน?</a>
+          </div>
+
+          <button type="submit" class="btn btn-primary full">เข้าสู่ระบบ</button>
+          <p id="loginMessage" class="login-message" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <div class="login-side">
+        <div class="login-side-content">
+          <span class="mini-title light">Security Control</span>
+          <h2>ระบบจัดการข้อมูลภายในสถานี</h2>
+          <p>สำหรับเจ้าหน้าที่ที่ต้องการอัปเดตข้อมูลข่าวสาร บริการประชาชน และสถานการณ์ในพื้นที่ได้ทันที</p>
+          <ul>
+            <li>จัดการเนื้อหาเว็บไซต์</li>
+            <li>อัปเดตบริการประชาชน</li>
+            <li>ติดตามเรื่องร้องเรียน</li>
+            <li>ตรวจสอบข้อมูลสถานี</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js?v=4.0"></script>
+  </body>
+</html>

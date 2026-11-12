@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>บริการประชาชน | สถานีตำรวจภูธรกระสัง (Krasang Police Station)</title>
+    <meta name="description" content="บริการประชาชน - สถานีตำรวจภูธรกระสัง ตำรวจภูธรจังหวัดบุรีรัมย์" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css?v=4.0" />
+  </head>
+  <body data-page="services">
+    <div class="topbar">
+      <div class="container topbar-inner">
+        <div class="topbar-left">
+          <span class="hotline"><strong id="emergencyNumber">เหตุด่วนเหตุร้าย 191</strong></span>
+          <span class="divider">|</span>
+          <span id="stationShortName">สภ.กระสัง</span>
+          <span class="phone" id="stationPhone">โทร: 0XX-XXX-XXXX</span>
+        </div>
+        <div class="topbar-right">
+          <a href="services.html#online-report">แจ้งความออนไลน์</a>
+          <button id="languageLabel" class="lang-btn" type="button" aria-label="Select language">ภาษา: TH ไทย</button>
+          <a class="staff-link" href="login.html">สำหรับเจ้าหน้าที่</a>
+        </div>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a href="index.html" class="brand-link">
+          <div class="brand-mark">สภ.</div>
+          <div>
+            <div id="stationNameTitle" class="brand-lg">สถานีตำรวจภูธรกระสัง</div>
+            <div id="stationNameEn" class="brand-sub">KRASANG POLICE STATION</div>
+          </div>
+        </a>
+
+        <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav class="main-nav" aria-label="เมนูหลัก">
+          <ul id="mainNavigation"></ul>
+        </nav>
+      </div>
+    </header>
+
+    <section class="page-banner">
+      <div class="page-banner-overlay"></div>
+      <div class="container page-banner-content">
+        <div class="breadcrumb">
+          <a href="index.html">หน้าแรก</a>
+          <span class="breadcrumb-sep">/</span>
+          <span class="breadcrumb-current">บริการประชาชน</span>
+        </div>
+        <h1 class="page-title">บริการประชาชน สภ.กระสัง</h1>
+        <p class="page-desc">แจ้งความออนไลน์ แจ้งเอกสารหาย ขอหนังสือรับรองความประพฤติ ร้องเรียน/ร้องทุกข์ และขออนุญาตใช้เสียง/บินโดรน</p>
+      </div>
+    </section>
+
+    <main class="page-main">
+      <div class="container">
+        <!-- Anchor Navigation Tabs -->
+        <div class="page-anchor-bar">
+          <a href="#online-report" class="anchor-link">🚨 แจ้งความออนไลน์</a>
+          <a href="#lost-document" class="anchor-link">🪪 แจ้งเอกสารหาย</a>
+          <a href="#conduct-certificate" class="anchor-link">📜 หนังสือรับรองความประพฤติ</a>
+          <a href="#complaint" class="anchor-link">⚖️ ร้องเรียน/ร้องทุกข์</a>
+          <a href="#permits" class="anchor-link">📢 / 🚁 ขออนุญาตใช้เสียง/โดรน</a>
+        </div>
+
+        <!-- 1. Online Report -->
+        <section class="content-box" id="online-report" data-page-content-section="online-report">
+          <h2 class="content-box-title">
+            <span class="icon-badge">🚨</span>
+            <span>แจ้งความออนไลน์ (ศูนย์รับแจ้งความคดีออนไลน์ ตร.)</span>
+          </h2>
+          <div style="display:grid;grid-template-columns:1.2fr 0.8fr;gap:26px;align-items:start;">
+            <div>
+              <p>ประชาชนสามารถแจ้งความคดีอาชญากรรมทางเทคโนโลยี คดีหลอกลวงออนไลน์ การฉ้อโกงผ่านระบบอิเล็กทรอนิกส์ได้ตลอด 24 ชั่วโมง ผ่านระบบรับแจ้งความออนไลน์ของสำนักงานตำรวจแห่งชาติ</p>
+              <ul style="line-height:1.8;color:var(--text);padding-left:20px;">
+                <li>หลอกลวงซื้อขายสินค้าหรือบริการออนไลน์</li>
+                <li>หลอกให้โอนเงินเพื่อทำงาน / ลงทุนกู้เงินออนไลน์</li>
+                <li>ถูกแฮกบัญชี ข้อมูลส่วนบุคคล หรือปล่อยคลิปแบล็คเมล์</li>
+                <li>แก๊งคอลเซ็นเตอร์หลอกลวง</li>
+              </ul>
+              <div style="margin-top:20px;display:flex;flex-wrap:wrap;gap:12px;">
+                <a href="https://thaipoliceonline.go.th" target="_blank" rel="noopener" class="btn btn-primary">เข้าสู่ระบบ ThaiPoliceOnline ↗</a>
+                <a href="tel:1441" class="btn btn-danger">โทรสายด่วน 1441 (แจ้งความไซเบอร์)</a>
+              </div>
+            </div>
+            <div style="background:#f8fbff;padding:22px;border-radius:16px;border:1px solid rgba(13,59,102,0.1);">
+              <span class="mini-title">ขั้นตอนการเตรียมตัว</span>
+              <ol style="margin:14px 0 0;padding-left:18px;line-height:1.7;color:var(--text);font-size:0.9rem;">
+                <li>บัตรประจำตัวประชาชนของผู้แจ้ง</li>
+                <li>หลักฐานการโอนเงิน (สลิปโอนเงิน / เลขบัญชีต้นทาง-ปลายทาง)</li>
+                <li>ภาพถ่ายหน้าจอการสนทนา (แชท)</li>
+                <li>ลิงก์โปรไฟล์ เพจ หรือเว็บไซต์ของผู้กระทำผิด</li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Lost Document -->
+        <section class="content-box" id="lost-document" data-page-content-section="lost-document">
+          <h2 class="content-box-title">
+            <span class="icon-badge">🪪</span>
+            <span>แจ้งเอกสารหายออนไลน์</span>
+          </h2>
+          <p>เอกสารบางประเภทสามารถทำใหม่ได้ที่หน่วยงานผู้ออกเอกสารโดย<strong>ไม่ต้องใช้ใบแจ้งความ</strong> เช่น บัตรประชาชน ทะเบียนบ้าน ใบขับขี่ บัตร ATM</p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));gap:16px;margin:20px 0;">
+            <div style="background:#f8fbff;padding:18px;border-radius:14px;border-left:4px solid #0f9d58;">
+              <strong style="color:var(--primary-dark);">ไม่ต้องแจ้งความ (ทำใหม่ได้เลย)</strong>
+              <ul style="margin:8px 0 0;padding-left:18px;font-size:0.88rem;color:var(--muted);line-height:1.6;">
+                <li>บัตรประชาชน (ติดต่อที่ว่าการอำเภอ)</li>
+                <li>ใบขับขี่ (ติดต่อกรมการขนส่ง)</li>
+                <li>ทะเบียนบ้าน (ติดต่อที่ว่าการอำเภอ)</li>
+                <li>บัตร ATM (ติดต่อธนาคารเจ้าของบัตร)</li>
+              </ul>
+            </div>
+            <div style="background:#f8fbff;padding:18px;border-radius:14px;border-left:4px solid #f2994a;">
+              <strong style="color:var(--primary-dark);">ต้องแจ้งความต่อเจ้าหน้าที่ตำรวจ</strong>
+              <ul style="margin:8px 0 0;padding-left:18px;font-size:0.88rem;color:var(--muted);line-height:1.6;">
+                <li>หนังสือเดินทาง (Passport)</li>
+                <li>สมุดคู่มือจดทะเบียนรถ / ป้ายทะเบียนรถหาย</li>
+                <li>โฉนดที่ดิน / สัญญาสำคัญทางกฎหมาย</li>
+                <li>อาวุธปืน / ใบอนุญาต ป.4</li>
+              </ul>
+            </div>
+          </div>
+          <div style="background:#edf4ff;padding:16px 20px;border-radius:14px;">
+            <p style="margin:0;font-size:0.92rem;color:var(--primary-dark);"><strong>• ติดต่อแจ้งเอกสารหาย ณ สภ.กระสัง:</strong> สามารถเดินทางมาแจ้งได้ตลอด 24 ชั่วโมง ณ ห้องปฏิบัติการสายตรวจ/ประจำวัน สภ.กระสัง หรือสอบถาม โทร 0XX-XXX-XXXX</p>
+          </div>
+        </section>
+
+        <!-- 3. Conduct Certificate -->
+        <section class="content-box" id="conduct-certificate" data-page-content-section="conduct-certificate">
+          <h2 class="content-box-title">
+            <span class="icon-badge">📜</span>
+            <span>หนังสือรับรองความประพฤติ / ตรวจสอบประวัติอาชญากรรม</span>
+          </h2>
+          <p>การขอตรวจสอบประวัติอาชญากรรมและออกหนังสือรับรองความประพฤติ เพื่อนำไปใช้ประกอบการสมัครงาน สมัครเรียน หรือเดินทางไปต่างประเทศ</p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));gap:16px;margin:18px 0;">
+            <div style="background:#f8fbff;padding:16px;border-radius:14px;border:1px solid rgba(13,59,102,0.08);">
+              <strong>1. เตรียมเอกสาร</strong>
+              <p style="margin:6px 0 0;font-size:0.85rem;color:var(--muted);">บัตรประชาชนตัวจริง, ทะเบียนบ้าน, รูปถ่ายหน้าตรงขนาด 1-2 นิ้ว 2 รูป</p>
+            </div>
+            <div style="background:#f8fbff;padding:16px;border-radius:14px;border:1px solid rgba(13,59,102,0.08);">
+              <strong>2. พิมพ์ลายนิ้วมือ</strong>
+              <p style="margin:6px 0 0;font-size:0.85rem;color:var(--muted);">ติดต่อพิมพ์ลายนิ้วมือ ณ สภ.กระสัง ในวันและเวลาราชการ (08.30 - 16.30 น.)</p>
+            </div>
+            <div style="background:#f8fbff;padding:16px;border-radius:14px;border:1px solid rgba(13,59,102,0.08);">
+              <strong>3. ตรวจสอบผ่าน สตส.</strong>
+              <p style="margin:6px 0 0;font-size:0.85rem;color:var(--muted);">ส่งตรวจสอบประวัติไปยังกองทะเบียนประวัติอาชญากร สำนักงานตำรวจแห่งชาติ</p>
+            </div>
+          </div>
+          <a href="https://cdis.police.go.th" target="_blank" rel="noopener" class="btn btn-outline" style="color:var(--primary-dark);border-color:var(--primary);">ระบบตรวจสอบประวัติอาชญากรล่วงหน้า (CDIS) ↗</a>
+        </section>
+
+        <!-- 4. Complaint Form -->
+        <section class="content-box" id="complaint" data-page-content-section="complaint">
+          <h2 class="content-box-title">
+            <span class="icon-badge">⚖️</span>
+            <span>ร้องเรียน / ร้องทุกข์ / แจ้งเบาะแส</span>
+          </h2>
+          <p>ประชาชนสามารถส่งเรื่องร้องเรียนการปฏิบัติหน้าที่ของเจ้าหน้าที่ หรือแจ้งเบาะแสการกระทำความผิดในพื้นที่อำเภอกระสังได้โดยตรง ข้อมูลของท่านจะถูกเก็บเป็นความลับ</p>
+          <form id="publicComplaintForm" class="interactive-form" style="margin-top:20px;">
+            <div class="form-two-col">
+              <label>
+                <span>ชื่อ - นามสกุล (หรือแจ้งเบาะแสไม่ประสงค์ออกนาม)</span>
+                <input type="text" name="complainantName" placeholder="เช่น นายสมชาย ใจดี หรือ ไม่ประสงค์ออกนาม" required />
+              </label>
+              <label>
+                <span>หมายเลขโทรศัพท์ติดต่อ</span>
+                <input type="tel" name="phone" placeholder="08X-XXX-XXXX" required />
+              </label>
+            </div>
+            <label>
+              <span>หัวข้อเรื่องร้องเรียน / แจ้งเบาะแส</span>
+              <input type="text" name="subject" placeholder="เช่น แจ้งเบาะแสมั่วสุมยาเสพติด / ร้องเรียนปัญหาเสียงดัง" required />
+            </label>
+            <label>
+              <span>สถานที่เกิดเหตุ / จุดสังเกต</span>
+              <input type="text" name="location" placeholder="เช่น บริเวณซอยเทศบาล 4 ตำบลกระสัง" required />
+            </label>
+            <label>
+              <span>รายละเอียดเหตุการณ์</span>
+              <textarea name="details" rows="4" placeholder="กรุณาระบุรายละเอียด วันเวลา และพฤติการณ์อย่างชัดเจน" required></textarea>
+            </label>
+            <div>
+              <button type="submit" class="btn btn-primary">ส่งเรื่องร้องเรียน / แจ้งเบาะแส</button>
+            </div>
+            <div id="complaintFormStatus" class="form-status" style="margin-top:10px;"></div>
+          </form>
+        </section>
+
+        <!-- 5. Permits -->
+        <section class="content-box" id="permits" data-page-content-section="permits">
+          <h2 class="content-box-title">
+            <span class="icon-badge">📢</span>
+            <span>การขออนุญาตใช้เครื่องขยายเสียง และการขออนุญาตบินโดรน</span>
+          </h2>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));gap:20px;">
+            <div style="background:#f8fbff;padding:22px;border-radius:16px;border:1px solid rgba(13,59,102,0.08);">
+              <h3 style="margin:0 0 10px;color:var(--primary-dark);">🔊 การขออนุญาตใช้เครื่องขยายเสียง</h3>
+              <p style="font-size:0.9rem;color:var(--muted);line-height:1.6;">สำหรับงานประเพณี งานบวช งานแต่ง หรือกิจกรรมชุมชน ต้องยื่นคำขอต่อเจ้าพนักงานล่วงหน้าอย่างน้อย 3 วันทำการ พร้อมระบุวันเวลา สถานที่ และระดับเสียงที่ไม่รบกวนชุมชน</p>
+            </div>
+            <div style="background:#f8fbff;padding:22px;border-radius:16px;border:1px solid rgba(13,59,102,0.08);">
+              <h3 style="margin:0 0 10px;color:var(--primary-dark);">🚁 การขออนุญาตทำการบินโดรน (UAV)</h3>
+              <p style="font-size:0.9rem;color:var(--muted);line-height:1.6;">ผู้บังคับอากาศยานไร้คนขับต้องขึ้นทะเบียนผู้บังคับและโดรนกับ กสทช. และ กพท. (CAAT) เรียบร้อยแล้ว และต้องแจ้งพื้นที่บินต่อ สภ.กระสัง ก่อนทำการบินในเขตชุมชน</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+            <footer class="site-footer">
+      <div class="container footer-content">
+        <div class="footer-grid">
+          <!-- Col 1: ข้อมูลสถานี -->
+          <div class="footer-col footer-about">
+            <div class="footer-brand">
+              <div class="footer-logo-badge">👮</div>
+              <div>
+                <h4 class="footer-title footer-station-name">สถานีตำรวจภูธรกระสัง</h4>
+                <span class="footer-subtitle footer-station-en">KRASANG POLICE STATION</span>
+              </div>
+            </div>
+            <p class="footer-desc footer-station-desc">
+              ตำรวจภูธรจังหวัดบุรีรัมย์ · ตำรวจภูธรภาค 3<br>
+              มุ่งมั่นพิทักษ์สันติราษฎร์ ป้องกันและปราบปรามอาชญากรรม อำนวยความยุติธรรม โปร่งใส เพื่อความสงบสุขและปลอดภัยของประชาชน
+            </p>
+            <div class="footer-emergency-box">
+              <span class="em-label">แจ้งเหตุด่วนเหตุร้าย</span>
+              <a href="tel:191" class="em-number footer-emergency-link">🚨 โทร 191</a>
+              <span class="em-note">(ฟรี 24 ชม.)</span>
+            </div>
+          </div>
+
+          <!-- Col 2: ข้อมูลติดต่อและที่ตั้ง -->
+          <div class="footer-col footer-contact">
+            <h4 class="footer-heading">
+              <span class="footer-heading-icon">📍</span> ข้อมูลติดต่อ &amp; ที่ตั้ง
+            </h4>
+            <ul class="footer-contact-list">
+              <li>
+                <span class="fc-icon">🏢</span>
+                <div class="fc-text">
+                  <strong>ที่ตั้งสถานี:</strong>
+                  <span class="footer-address-val">เลขที่ 211 หมู่ 9 ตำบลกระสัง อำเภอกระสัง จังหวัดบุรีรัมย์ 31160</span>
+                </div>
+              </li>
+              <li>
+                <span class="fc-icon">📞</span>
+                <div class="fc-text">
+                  <strong>เบอร์โทรศัพท์สถานี:</strong>
+                  <span class="footer-phone-val"><a href="tel:044691111">044-691-111</a>, <a href="tel:044691318">044-691-318</a></span>
+                </div>
+              </li>
+              <li>
+                <span class="fc-icon">📠</span>
+                <div class="fc-text">
+                  <strong>โทรสาร (Fax):</strong>
+                  <span class="footer-fax-val">044-691-112</span>
+                </div>
+              </li>
+              <li>
+                <span class="fc-icon">✉</span>
+                <div class="fc-text">
+                  <strong>อีเมลกลาง:</strong>
+                  <a href="mailto:krasang.police@royalthaipolice.go.th" class="footer-email-val">krasang.police@royalthaipolice.go.th</a>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Col 3: Facebook และเวลาทำการ -->
+          <div class="footer-col footer-social-col">
+            <h4 class="footer-heading">
+              <span class="footer-heading-icon">🌐</span> เพจ Facebook &amp; เวลาทำการ
+            </h4>
+            <div class="footer-fb-card">
+              <div class="fb-card-header">
+                <svg class="fb-logo-svg" viewBox="0 0 24 24" width="28" height="28" fill="#1877f2"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                <div>
+                  <strong>เพจ Facebook ทางการ</strong>
+                  <small class="footer-fb-title">สถานีตำรวจภูธรกระสัง</small>
+                </div>
+              </div>
+              <a href="https://www.facebook.com/krasangpolice" target="_blank" rel="noopener" class="btn-footer-fb footer-fb-btn">
+                <span>ติดตามเพจ Facebook สภ.กระสัง</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+              </a>
+            </div>
+
+            <div class="footer-hours">
+              <span class="hours-title">🕒 เวลาทำการและการบริการ:</span>
+              <p class="footer-hours-val">• รับแจ้งความ / ศูนย์วิทยุ / สายตรวจ: <strong>24 ชั่วโมง</strong><br>
+              • งานธุรการและอำนวยการ: จันทร์-ศุกร์ 08.30 - 16.30 น.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>© <span id="year"></span> สถานีตำรวจภูธรกระสัง · KRASANG POLICE STATION · ภ.จว.บุรีรัมย์ · ตำรวจภูธรภาค 3</p>
+          <div class="footer-links">
+            <a href="services.html">บริการประชาชน</a>
+            <span class="sep">•</span>
+            <a href="contact.html">ติดต่อเรา</a>
+            <span class="sep">•</span>
+            <a href="ita.html">ประเมิน ITA</a>
+            <span class="sep">•</span>
+            <a href="login.html">สำหรับเจ้าหน้าที่</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <a class="floating-chat" href="https://www.facebook.com/krasangpolice.buriram" target="_blank" rel="noopener noreferrer" title="ติดต่อผ่าน Facebook สภ.กระสัง" aria-label="เปิดเพจ Facebook สภ.กระสัง"><span aria-hidden="true">f</span></a>
+
+    <script src="script.js?v=4.0"></script>
+  </body>
+</html>

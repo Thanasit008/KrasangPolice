@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard เจ้าหน้าที่ | สถานีตำรวจภูธรกระสัง</title>
+    <meta
+      name="description"
+      content="Dashboard สำหรับเจ้าหน้าที่จัดการข้อมูลข่าวสาร บริการประชาชน และการปฏิบัติงานของสถานีตำรวจภูธรกระสัง"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=4.0" />
+  </head>
+  <body class="admin-body" data-page="staff">
+
+    <!-- ═══════════════════════════════════════════
+         TOPBAR — เหมือนหน้าแรกทุกประการ
+    ════════════════════════════════════════════════ -->
+    <div class="topbar">
+      <div class="container topbar-inner">
+        <div class="topbar-left">
+          <span class="hotline"><strong>เหตุด่วนเหตุร้าย 191</strong></span>
+          <span class="divider">|</span>
+          <span>สภ.กระสัง</span>
+          <span class="phone">โทร: 0XX-XXX-XXXX</span>
+        </div>
+        <div class="topbar-right">
+          <div class="user-pill-top">
+            <span>👤</span>
+            <span id="staffUserName">เจ้าหน้าที่</span>
+          </div>
+          <span class="staff-link-active">Staff Portal</span>
+          <button id="logoutBtn" class="topbar-logout" type="button">ออกจากระบบ</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+         HEADER / NAVBAR — เหมือนหน้าแรก
+    ════════════════════════════════════════════════ -->
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <div class="brand-block">
+          <div class="brand-mark">สภ.</div>
+          <div>
+            <div class="brand-lg">สถานีตำรวจภูธรกระสัง</div>
+            <div class="brand-sub">KRASANG POLICE STATION</div>
+          </div>
+        </div>
+
+        <nav class="staff-nav" aria-label="เมนูจัดการ">
+          <a href="#overview" class="staff-nav-link active" data-section="overview">ภาพรวม</a>
+          <a href="#station" class="staff-nav-link" data-section="station">ข้อมูลสถานี</a>
+          <a href="#footerManager" class="staff-nav-link" data-section="footerManager">ข้อมูลท้ายเว็บ</a>
+          <a href="#services" class="staff-nav-link" data-section="services">บริการประชาชน</a>
+          <a href="#content" class="staff-nav-link" data-section="content">ข่าวสาร</a>
+          <a href="#requests" class="staff-nav-link" data-section="requests">รายงาน</a>
+        </nav>
+
+        <div class="header-actions">
+          <button id="addQuickItem" class="btn btn-gold" type="button" data-open-modal="quickAddModal">
+            + เพิ่มรายการ
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ═══════════════════════════════════════════
+         HERO — เหมือนหน้าแรก แต่โทน Admin
+    ════════════════════════════════════════════════ -->
+    <section class="admin-hero">
+      <div class="admin-hero-overlay"></div>
+      <div class="container admin-hero-content">
+        <div class="admin-hero-copy">
+          <div class="eyebrow">Staff Portal · สถานีตำรวจภูธรกระสัง</div>
+          <h1>ระบบจัดการข้อมูลสถานี</h1>
+          <h2>ควบคุมและบริหารงานแบบ Real-time</h2>
+          <p>จัดการข่าวสาร บริการประชาชน รายงาน และข้อมูลสถานีได้ทันทีจากส่วนกลาง ระบบอัปเดตอัตโนมัติไปยังหน้าเว็บสาธารณะ</p>
+          <div class="admin-hero-actions">
+            <a class="btn btn-primary" href="#content">เผยแพร่ข่าว</a>
+            <a class="btn btn-gold-solid" href="#requests">จัดการรายงาน</a>
+            <a class="btn btn-outline" href="index.html" target="_blank">ดูหน้าสาธารณะ ↗</a>
+          </div>
+          <div class="admin-hero-stats">
+            <div class="admin-hero-stat">
+              <strong>128</strong>
+              <span>เรื่องร้องเรียน</span>
+            </div>
+            <div class="admin-hero-stat">
+              <strong>96</strong>
+              <span>เสร็จสิ้นแล้ว</span>
+            </div>
+            <div class="admin-hero-stat">
+              <strong>24</strong>
+              <span>ข่าวเผยแพร่</span>
+            </div>
+            <div class="admin-hero-stat admin-hero-stat--online">
+              <strong>ออนไลน์</strong>
+              <span>สถานะระบบ</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         INFO STRIP — เหมือนหน้าแรก
+    ════════════════════════════════════════════════ -->
+    <section class="info-strip">
+      <div class="container info-grid">
+        <div class="info-card">
+          <span class="label">เรื่องร้องเรียน</span>
+          <strong>128</strong>
+        </div>
+        <div class="info-card">
+          <span class="label">เสร็จสิ้น</span>
+          <strong>96 <small style="font-size:0.9rem;color:var(--muted)">/ 74.4%</small></strong>
+        </div>
+        <div class="info-card">
+          <span class="label">รออนุมัติ</span>
+          <strong>08</strong>
+        </div>
+        <div class="info-card">
+          <span class="label">ข่าวสาร 30 วัน</span>
+          <strong>24</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         MAIN CONTENT
+    ════════════════════════════════════════════════ -->
+    <main class="admin-main-area">
+      <div class="container admin-layout">
+
+        <!-- ── SIDEBAR ──────────────────────────── -->
+        <aside class="admin-sidebar-new">
+          <div class="sidebar-brand-mini">
+            <div class="brand-mark" style="width:40px;height:40px;font-size:0.85rem;">สภ.</div>
+            <div>
+              <strong>จัดการระบบ</strong>
+              <span>Staff Dashboard</span>
+            </div>
+          </div>
+
+          <nav class="sidebar-nav">
+            <a class="active" href="#overview">
+              <span>📊</span> ภาพรวม
+            </a>
+            <a href="#station">
+              <span>🏛️</span> ข้อมูลสถานี
+            </a>
+            <a href="#footerManager">
+              <span>🌐</span> ข้อมูลท้ายเว็บ &amp; ติดต่อ
+            </a>
+            <a href="#services">
+              <span>🤝</span> บริการประชาชน
+            </a>
+            <a href="#content">
+              <span>📰</span> ข่าวสาร
+            </a>
+            <a href="#requests">
+              <span>📋</span> รายงาน/ประกาศ
+            </a>
+            <a href="#settings">
+              <span>⚙️</span> ตั้งค่า
+            </a>
+          </nav>
+
+          <div class="sidebar-card-mini">
+            <span>สถานะระบบ</span>
+            <strong>ออนไลน์ปกติ</strong>
+          </div>
+
+          <div class="sidebar-quick-actions">
+            <p>Quick Actions</p>
+            <button class="btn btn-primary full" type="button" id="publishNewsButton">📢 เผยแพร่ข่าว</button>
+            <button class="btn btn-secondary full" type="button" data-open-modal="quickAddModal">+ เพิ่มบริการ</button>
+          </div>
+        </aside>
+
+        <!-- ── MAIN PANELS ──────────────────────── -->
+        <div class="admin-content" id="overview">
+
+          <!-- SECTION: สถานการณ์ + แจ้งเตือน -->
+          <section class="panel-grid">
+            <div class="panel large-panel">
+              <div class="panel-head">
+                <h3>สถานการณ์ในพื้นที่</h3>
+                <span class="pill neutral">เดือนนี้</span>
+              </div>
+
+              <div class="chart-bars" aria-label="chart for activity">
+                <div><span style="height: 35%"></span><label>ม.ค.</label></div>
+                <div><span style="height: 54%"></span><label>ก.พ.</label></div>
+                <div><span style="height: 48%"></span><label>มี.ค.</label></div>
+                <div><span style="height: 68%"></span><label>เม.ย.</label></div>
+                <div><span style="height: 72%"></span><label>พ.ค.</label></div>
+                <div><span style="height: 88%"></span><label>มิ.ย.</label></div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <h3>การแจ้งเตือน</h3>
+                <span class="pill danger">3 รายการ</span>
+              </div>
+
+              <ul class="alert-list">
+                <li>
+                  <strong>เหตุฉุกเฉิน</strong>
+                  <span>สายด่วน 191 กำลังถูกใช้งาน</span>
+                </li>
+                <li>
+                  <strong>รายการรออนุมัติ</strong>
+                  <span>มี 3 รายการที่ต้องตรวจสอบ</span>
+                </li>
+                <li>
+                  <strong>ต่ออายุข้อมูล</strong>
+                  <span>ข้อมูลภาคสนามต้องอัปเดตภายใน 24 ชม.</span>
+                </li>
+              </ul>
+            </div>
+          </section>
+
+          <!-- SECTION: รายงาน/ประกาศ -->
+          <section class="panel" id="requests">
+            <div class="panel-head">
+              <div>
+                <span class="mini-title">รายงาน / ประกาศ</span>
+                <h3 style="margin:10px 0 0">รายงาน/ประกาศที่ต้องตรวจสอบ</h3>
+              </div>
+              <div style="display:flex;gap:10px;align-items:center;">
+                <span class="pill neutral">4 หมวดหมู่</span>
+                <button id="editReportData" class="btn btn-primary small" type="button" data-open-modal="reportModalBackdrop">แก้ไขข้อมูล</button>
+              </div>
+            </div>
+
+            <div class="request-grid report-list" data-report-list="admin"></div>
+          </section>
+
+          <!-- SECTION: สรุปรายงาน -->
+          <section class="panel" id="reportSettings">
+            <div class="panel-head">
+              <h3>สรุปข้อมูลรายงาน/ประกาศ</h3>
+            </div>
+
+            <div class="report-summary-grid">
+              <div class="report-summary-card">
+                <span>ประเภทที่มีอยู่</span>
+                <strong>8 หมวดหมู่</strong>
+              </div>
+              <div class="report-summary-card">
+                <span>รายการล่าสุด</span>
+                <strong>อัพเดททันที</strong>
+              </div>
+              <div class="report-summary-card">
+                <span>สถานะ</span>
+                <strong>พร้อมใช้งาน</strong>
+              </div>
+            </div>
+          </section>
+
+          <!-- SECTION: ข้อมูลหลัก -->
+          <section class="panel" id="documentReport">
+            <div class="panel-head">
+              <div>
+                <span class="mini-title">ข้อมูลหลัก</span>
+                <h3 style="margin:10px 0 0">ข้อมูลแสดงบนหน้าเว็บ</h3>
+              </div>
+              <button id="editDocumentData" class="btn btn-primary small" type="button">แก้ไขข้อมูลหลัก</button>
+            </div>
+
+            <form id="documentReportForm" class="report-editor">
+              <div class="report-editor-grid">
+                <label>
+                  <span>เหตุด่วนเหตุร้าย</span>
+                  <input type="text" name="emergency" value="191" readonly />
+                </label>
+                <label>
+                  <span>เบอร์โทรสถานี</span>
+                  <input type="text" name="stationPhone" value="0XX-XXX-XXXX" readonly />
+                </label>
+                <label>
+                  <span>ชื่อสถานี</span>
+                  <input type="text" name="stationName" value="สถานีตำรวจภูธรกระสัง" readonly />
+                </label>
+                <label>
+                  <span>ภาษา</span>
+                  <input type="text" name="language" value="TH ไทย" readonly />
+                </label>
+                <label class="full">
+                  <span>ข้อความส่วนหัวหน้าแรก</span>
+                  <textarea name="heroText" rows="2" readonly>กระสังเมืองปลอดภัย - ตำรวจกระสังพร้อมดูแล เคียงข้างคุณ 24 ชั่วโมง</textarea>
+                </label>
+                <label class="full">
+                  <span>คำอธิบายภารกิจ</span>
+                  <textarea name="mission" rows="3" readonly>มุ่งมั่นพิทักษ์สันติราษฎร์ ป้องกันและปราบปรามอาชญากรรม อำนวยความยุติธรรม โปร่งใส เป็นธรรมตามหลักธรรมาภิบาล เพื่อความปลอดภัยของประชาชนในพื้นที่อำเภอกระสังและผู้มาเยือนทุกท่าน</textarea>
+                </label>
+              </div>
+            </form>
+          </section>
+
+          <!-- SECTION: ข้อมูลย่อย (เมนู) -->
+          <section class="panel" id="documentMenuReport">
+            <div class="panel-head">
+              <div>
+                <span class="mini-title">เมนูหลัก</span>
+                <h3 style="margin:10px 0 0">ข้อมูลเมนูย่อย</h3>
+              </div>
+              <button id="editDocumentMenuData" class="btn btn-primary small" type="button">แก้ไขข้อมูลย่อย</button>
+            </div>
+
+            <div class="report-editor">
+              <div class="report-editor-grid">
+                <div class="full">
+                  <span style="font-size:0.8rem;font-weight:700;color:var(--muted);">เมนูย่อยที่มีอยู่</span>
+                  <div class="chip-list" aria-label="submenu list" style="margin-top:10px;">
+                    <button type="button" class="chip-button" disabled>เกี่ยวกับ สภ.</button>
+                    <button type="button" class="chip-button" disabled>บริการประชาชน</button>
+                    <button type="button" class="chip-button" disabled>ข้อมูลหน่วยงาน</button>
+                    <button type="button" class="chip-button" disabled>ข่าวสาร</button>
+                    <button type="button" class="chip-button" disabled>ผลการปฏิบัติ</button>
+                    <button type="button" class="chip-button" disabled>ติดต่อเรา</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- SECTION: จัดการเนื้อหาหน้าเมนูต่าง ๆ -->
+          <section class="panel" id="pageContentManager">
+            <div class="panel-head">
+              <div>
+                <span class="mini-title">เมนูหน้าเว็บ</span>
+                <h3 style="margin:10px 0 0">แก้ไขเนื้อหาต่าง ๆ ของแต่ละหน้าเมนู</h3>
+              </div>
+            </div>
+
+            <div class="page-content-editor" style="display:grid;gap:18px;">
+              <label>
+                <span>เลือกหน้าเมนู</span>
+                <select id="pageContentSelect">
+                  <option value="about">เกี่ยวกับ สภ.</option>
+                  <option value="services">บริการประชาชน</option>
+                  <option value="organization">ข้อมูลหน่วยงาน</option>
+                  <option value="performance">ผลการปฏิบัติ</option>
+                  <option value="contact">ติดต่อเรา</option>
+                  <option value="news">ข่าวสาร</option>
+                </select>
+              </label>
+
+              <div class="page-content-global-card">
+                <div><strong id="pageContentTitlePreview">หัวข้อหน้า</strong><p id="pageContentDescriptionPreview"></p></div>
+                <button type="button" class="btn btn-light small" id="editPageDetailsButton">✏️ แก้ไขหัวข้อหน้า</button>
+              </div>
+              <div class="page-content-global-fields" hidden>
+                <input id="pageContentTitleInput" type="text" />
+                <textarea id="pageContentDescriptionInput"></textarea>
+              </div>
+
+              <div id="pageContentSectionList" class="page-content-section-list" style="display:grid;gap:14px;"></div>
+
+              <div class="modal-actions" style="justify-content:flex-end;">
+                <button type="button" id="savePageContentButton" class="btn btn-primary">บันทึกเนื้อหาหน้า</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- SECTION: ข้อมูลสถานี + บริการประชาชน -->
+          <section class="detail-grid">
+            <div class="panel" id="station">
+              <div class="panel-head">
+                <div>
+                  <span class="mini-title">หน้าแรก / เกี่ยวกับ สภ.</span>
+                  <h3 style="margin:10px 0 0">ข้อมูลหน้าแรก</h3>
+                </div>
+                <div style="display:flex; gap:8px;">
+                  <button id="editStationData" class="btn btn-primary small" type="button" data-open-modal="stationModalBackdrop">แก้ไขข้อมูล</button>
+                  <button id="saveStationData" class="btn btn-secondary small" type="submit" form="stationForm">บันทึก</button>
+                </div>
+              </div>
+
+              <!-- Station Logo & Image Preview / Upload Grid -->
+              <div class="image-uploader-grid">
+                <!-- 1. Logo Preview Box -->
+                <div class="image-card">
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <strong style="color:var(--primary-dark);font-size:0.92rem;">ตราสัญลักษณ์ / โลโก้สถานี</strong>
+                    <button type="button" class="btn btn-light small" data-open-modal="stationModalBackdrop" style="min-height:30px;font-size:0.75rem;">เปลี่ยนโลโก้</button>
+                  </div>
+                  <div class="image-preview-wrap">
+                    <div id="stationLogoPreview" class="logo-preview-box">
+                      <span class="logo-preview-placeholder">สภ.</span>
+                    </div>
+                    <div style="font-size:0.8rem;color:var(--muted);line-height:1.5;">
+                      <span>แสดงที่แถบเมนูด้านบนของทุกหน้า</span><br />
+                      <small style="color:#0f9d58;">✓ แนะนำไฟล์ภาพ PNG โปร่งใส</small>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 2. Station Image Preview Box -->
+                <div class="image-card">
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <strong style="color:var(--primary-dark);font-size:0.92rem;">รูปภาพสถานี (Hero Banner)</strong>
+                    <button type="button" class="btn btn-light small" data-open-modal="stationModalBackdrop" style="min-height:30px;font-size:0.75rem;">เปลี่ยนภาพสถานี</button>
+                  </div>
+                  <div class="image-preview-wrap">
+                    <div id="stationImagePreview" class="banner-preview-box">
+                      <span class="banner-preview-placeholder">ภาพหน้าสถานี</span>
+                    </div>
+                    <div style="font-size:0.8rem;color:var(--muted);line-height:1.5;">
+                      <span>แสดงเป็นภาพพื้นหลังส่วนหัวของหน้าแรก</span><br />
+                      <small style="color:var(--primary);">✓ รองรับ JPG, PNG, WebP</small>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <form id="stationForm" class="form-grid">
+                <input type="hidden" name="logoUrl" id="dashboardLogoUrlInput" />
+                <input type="hidden" name="stationImageUrl" id="dashboardStationImageUrlInput" />
+                <label>
+                  <span>ชื่อสถานี</span>
+                  <input type="text" name="stationName" value="สถานีตำรวจภูธรกระสัง" />
+                </label>
+                <label>
+                  <span>ชื่อภาษาอังกฤษ</span>
+                  <input type="text" name="stationNameEn" value="KRASANG POLICE STATION" />
+                </label>
+                <label>
+                  <span>โทรศัพท์</span>
+                  <input type="tel" name="phone" value="0XX-XXX-XXXX" />
+                </label>
+                <label>
+                  <span>สายด่วน 191</span>
+                  <input type="tel" name="hotline" value="191" />
+                </label>
+                <label class="full">
+                  <span>ข้อความสั้นหน้าแรก</span>
+                  <textarea name="heroText" rows="3">ตำรวจกระสังพร้อมดูแล เคียงข้างคุณ 24 ชั่วโมง</textarea>
+                </label>
+                <label class="full">
+                  <span>รายละเอียดภารกิจ</span>
+                  <textarea name="mission" rows="4">มุ่งมั่นพิทักษ์สันติราษฎร์ ป้องกันและปราบปรามอาชญากรรม อำนวยความยุติธรรม โปร่งใส เป็นธรรมตามหลักธรรมาภิบาล เพื่อความปลอดภัยของประชาชนในพื้นที่อำเภอกระสังและผู้มาเยือนทุกท่าน</textarea>
+                </label>
+              </form>
+            </div>
+
+            <div class="panel" id="services">
+              <div class="panel-head">
+                <div>
+                  <span class="mini-title">🤝 บริการประชาชน</span>
+                  <h3 style="margin:10px 0 0">รายการบริการประชาชน</h3>
+                </div>
+                <button id="addServiceItem" class="btn btn-primary small" type="button" data-open-modal="serviceModalBackdrop">+ เพิ่มรายการ</button>
+              </div>
+
+              <div class="task-list">
+                <div class="task-item">
+                  <div>
+                    <strong>แจ้งความออนไลน์</strong>
+                    <small>เข้าถึงได้ 24 ชั่วโมง</small>
+                  </div>
+                  <span class="pill success">เปิด</span>
+                </div>
+                <div class="task-item">
+                  <div>
+                    <strong>แจ้งเอกสารหาย</strong>
+                    <small>รับเรื่องทุกรูปแบบ</small>
+                  </div>
+                  <span class="pill success">เปิด</span>
+                </div>
+                <div class="task-item">
+                  <div>
+                    <strong>หนังสือรับรองความประพฤติ</strong>
+                    <small>กำลังตรวจสอบ</small>
+                  </div>
+                  <span class="pill neutral">ตรวจสอบ</span>
+                </div>
+                <div class="task-item">
+                  <div>
+                    <strong>ร้องเรียน/ร้องทุกข์</strong>
+                    <small>รับเรื่องจากชุมชน</small>
+                  </div>
+                  <span class="pill success">เปิด</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel" id="commandersManager" style="margin-top:24px;">
+            <div class="panel-head">
+              <div>
+                <span class="mini-title">👨‍✈️ ทำเนียบผู้บังคับบัญชา</span>
+                <h3 style="margin:10px 0 0">จัดการรูปภาพและข้อมูลผู้บังคับบัญชา</h3>
+                <p style="margin:6px 0 0;font-size:0.86rem;color:var(--muted);">แก้ไขชื่อ ตำแหน่ง และลิงก์รูปภาพได้ตรงนี้เพื่อแสดงบนหน้า “เกี่ยวกับ สภ.”</p>
+              </div>
+              <div style="display:flex;gap:8px;">
+                <button id="addCommanderButton" class="btn btn-primary small" type="button">+ เพิ่มคน</button>
+                <button id="saveCommandersButton" class="btn btn-secondary small" type="button">บันทึกข้อมูล</button>
+              </div>
+            </div>
+            <div id="commandersEditorList" style="display:grid;gap:14px;margin-top:16px;"></div>
+          </section>
+
+          
+          <!-- ═══════════════════════════════════════════
+               SECTION: จัดการข้อมูลส่วนท้ายเว็บ (Footer & Contact)
+          ════════════════════════════════════════════════ -->
+          <section class="panel" id="footerManager" style="margin-top:24px;">
+            <div class="panel-head">
+              <div>
+                <span class="mini-title">🌐 ส่วนท้ายเว็บ &amp; การติดต่อ</span>
+                <h3 style="margin:10px 0 0">จัดการข้อมูลท้ายเว็บ (Footer) และช่องทางติดต่อ</h3>
+                <p style="margin:6px 0 0;font-size:0.86rem;color:var(--muted);">แก้ไขข้อมูลที่ตั้ง เบอร์โทรศัพท์ อีเมล เพจ Facebook และเวลาทำการ ซึ่งจะอัปเดตไปยังส่วนท้ายของทุกหน้าเว็บไซต์แบบ Real-time</p>
+              </div>
+              <div style="display:flex;gap:8px;">
+                <button id="resetFooterButton" class="btn btn-secondary small" type="button">รีเซ็ตค่าเดิม</button>
+                <button id="saveFooterButton" class="btn btn-primary small" type="button">บันทึกข้อมูลท้ายเว็บ</button>
+              </div>
+            </div>
+
+            <form id="footerForm" class="footer-edit-form" style="display:grid;gap:20px;margin-top:16px;">
+              <!-- 1. คอลัมน์ที่ 1: ข้อมูลสถานีและคำขวัญ -->
+              <div class="footer-edit-card" style="background:#f8fbff;padding:20px;border-radius:16px;border:1.5px solid rgba(13,59,102,0.1);">
+                <h4 style="margin:0 0 14px;color:var(--primary-dark);display:flex;align-items:center;gap:8px;font-size:1rem;">
+                  <span>👮</span> ข้อมูลสถานีและสายด่วน (คอลัมน์ที่ 1)
+                </h4>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;">
+                  <label>
+                    <span style="font-weight:600;font-size:0.88rem;color:var(--primary-dark);">ชื่อสถานี (ภาษาไทย)</span>
+                    <input type="text" name="footerStationName" id="footerStationNameInput" placeholder="เช่น สถานีตำรวจภูธรกระสัง" style="padding:10px;border-radius:10px;border:1px solid rgba(13,59,102,0.15);" />
+                  </label>
+                  <label>
+                    <span style="font-weight:600;font-size:0.88rem;color:var(--primary-dark);">ชื่อสถานี (ภาษาอังกฤษ)</span>
+                    <input type="text" name="footerStationNameEn" id="footerStationNameEnInput" placeholder="เช่น KRASANG POLICE STATION" style="padding:10px;border-radius:10px;border:1px solid rgba(13,59,102,0.15);" />
+                  </label>
+                  <label>
+                    <span style="font-weight:600;font-size:0.88rem;color:var(--primary-dark);">สายด่วนแจ้งเหตุด่วนเหตุร้าย</span>
+                    <input type="text" name="footerEmergency" id="footerEmergencyInput" placeholder="เช่น 🚨 โทร 191" style="padding:10px;border-radius:10px;border:1px solid rgba(13,59,102,0.15);" />
+                  </label>
+                  <label class="full" style="grid-column: 1 / -1;">
+                    <span style="font-weight:600;font-size:0.88rem;color:var(--primary-dark);">สังกัดและคำขวัญท้ายเว็บ</span>
+                    <textarea rows="3" name="footerDesc" id="footerDescInput" placeholder="ระบุสังกัดและคำขวัญ" style="padding:10px;border-radius:10px;border:1px solid rgba(13,59,102,0.15);width:100%;font-family:inherit;"></textarea>
+                  </label>
+                </div>
+              </div>
+
+              <!-- 2. คอลัมน์ที่ 2: ที่ตั้ง เบอร์โทร โทรสาร อีเมล -->
+              <div class="footer-edit-card" style="background:#f8fbff;padding:20px;border-radius:16px;border:1.5px solid rgba(13,59,102,0.1);">
+                <h4 style="margin:0 0 14px;color:var(--primary-dark);display:flex;align-items:center;gap:8px;font-size:1rem;">
+                  <span>📍</span> ข้อมูลติดต่อ &amp; ที่ตั้งสถานี (คอลัมน์ที่ 2)
+                </h4>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;">
+                  <label class="full" style="grid-column: 1 / -1;">
+                    <span style="font-weight:600;font-size:0.88rem;color:var(--primary-dark);">🏢 ที่ตั้งสถานี</span>
+                    <input type="text" name="footerAddress" id="footerAddressInput" placeholder="เช่น เลขที่ 211 หมู่ 9 ตำบลกระสัง อำเภอกระสัง จังหวัดบุรีรัมย์ 31160" style="padding:10px;border-radius:10px;border:1px solid rgba(13,59,102,0.15);" />
+                  </label>
+                  <label>
+                    <span style="font-weight:600;font-size:0.88rem;color:var(--primary-dark);">📞 เบอร์โทรศัพท์สถานี / ศูนย์วิทยุ</span>
+                    <input type="text" name="footerPhone" id="footerPhoneInput" placeholder="เช่น 044-691-111, 044-691-318" style="padding:10px;border-radius:10px;border:1px solid rgba(13,59,102,0.15);" />
+                  </label>
+                  <label>
+                    <span style="font-weight:600;font-size:0.88rem;color:var(--primary-dark);">📠 โทรสาร (Fax)</span>
+                    <input type="text" name="footerFax" id="footerFaxInput" placeholder="เช่น 044-691-112" style="padding:10px;border-radius:10px;border:1px solid rgba(13,59,102,0.15);" />
+                  </label>
+                  <label class="full" style="grid-column: 1 / -1;">
+                    <span style="font-weight:600;font-size:0.88rem;color:var(--primary-dark);">✉ อีเมลกลางสถานี</span>
+                    <input type="email" name="footerEmail" id="footerEmailInput" placeholder="เช่น krasang.police@royalthaipolice.go.th" style="padding:10px;border-radius:10px;border:1px solid rgba(13,59,102,0.15);" />
+                  </label>
+                </div>
+              </div>
+
+              <!-- 3. คอลัมน์ที่ 3: เพจ Facebook และเวลาทำการ -->
+              <div class="footer-edit-card" style="background:#f8fbff;padding:20px;border-radius:16px;border:1.5px solid rgba(13,59,102,0.1);">
+                <h4 style="margin:0 0 14px;color:var(--primary-dark);display:flex;align-items:center;gap:8px;font-size:1rem;">
+                  <span>🌐</span> เพจ Facebook &amp; เวลาทำการ (คอลัมน์ที่ 3)
+                </h4>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;">
+                  <label>
+                    <span style="font-weight:600;font-size:0.88rem;color:var(--primary-dark);">📘 ชื่อเพจ Facebook</span>
+                    <input type="text" name="footerFbName" id="footerFbNameInput" placeholder="เช่น สถานีตำรวจภูธรกระสัง" style="padding:10px;border-radius:10px;border:1px solid rgba(13,59,102,0.15);" />
+                  </label>
+                  <label>
+                    <span style="font-weight:600;font-size:0.88rem;color:var(--primary-dark);">🔗 ลิงก์ URL เพจ Facebook</span>
+                    <input type="url" name="footerFbUrl" id="footerFbUrlInput" placeholder="เช่น https://www.facebook.com/krasangpolice" style="padding:10px;border-radius:10px;border:1px solid rgba(13,59,102,0.15);" />
+                  </label>
+                  <label>
+                    <span style="font-weight:600;font-size:0.88rem;color:var(--primary-dark);">🕒 เวลาทำการรับแจ้งความ / สายตรวจ</span>
+                    <input type="text" name="footerHoursEmergency" id="footerHoursEmergencyInput" placeholder="เช่น 24 ชั่วโมง" style="padding:10px;border-radius:10px;border:1px solid rgba(13,59,102,0.15);" />
+                  </label>
+                  <label>
+                    <span style="font-weight:600;font-size:0.88rem;color:var(--primary-dark);">🕒 เวลาทำการงานธุรการ / อำนวยการ</span>
+                    <input type="text" name="footerHoursAdmin" id="footerHoursAdminInput" placeholder="เช่น จันทร์-ศุกร์ 08.30 - 16.30 น." style="padding:10px;border-radius:10px;border:1px solid rgba(13,59,102,0.15);" />
+                  </label>
+                </div>
+              </div>
+
+              <!-- Live Preview Box -->
+              <div style="margin-top:12px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                  <strong style="color:var(--primary-dark);font-size:1rem;display:flex;align-items:center;gap:6px;">
+                    <span>👁️</span> ตัวอย่างการแสดงผลส่วนท้ายเว็บจริง (Live Preview)
+                  </strong>
+                  <span style="font-size:0.82rem;color:#0f9d58;background:#e6f7ee;padding:3px 12px;border-radius:999px;font-weight:600;">✓ อัปเดตตามที่พิมพ์ทันที</span>
+                </div>
+                <div id="footerLivePreview" class="site-footer" style="border-radius:18px;overflow:hidden;box-shadow:0 10px 32px rgba(11,35,65,0.22);border:1.5px solid rgba(13,59,102,0.15);"></div>
+              </div>
+            </form>
+          </section>
+
+
+          <!-- SECTION: ข่าวสาร + ผลการปฏิบัติ -->
+          <section class="bottom-grid" id="content">
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <span class="mini-title">ข่าวสาร</span>
+                  <h3 style="margin:10px 0 0">ข่าวประชาสัมพันธ์</h3>
+                </div>
+                <button id="publishNewsButton2" class="btn btn-primary small" type="button">📢 เผยแพร่ข่าว</button>
+              </div>
+
+              <div class="news-stack"></div>
+            </div>
+
+            <div class="panel" id="reports">
+              <div class="panel-head">
+                <div>
+                  <span class="mini-title">ผลงาน</span>
+                  <h3 style="margin:10px 0 0">ผลการปฏิบัติ</h3>
+                </div>
+                <span class="pill neutral">เดือนนี้</span>
+              </div>
+
+              <div class="report-metrics">
+                <div>
+                  <span>ความปลอดภัย</span>
+                  <strong>92%</strong>
+                </div>
+                <div>
+                  <span>อัตราการตอบสนอง</span>
+                  <strong>4.8h</strong>
+                </div>
+                <div>
+                  <span>ชุมชนเข้าร่วม</span>
+                  <strong>1,240</strong>
+                </div>
+              </div>
+            </div>
+          </section>
+
+        </div><!-- /.admin-content -->
+      </div><!-- /.admin-layout -->
+    </main>
+
+    <!-- ═══════════════════════════════════════════
+         FOOTER — เหมือนหน้าแรก
+    ════════════════════════════════════════════════ -->
+            <footer class="site-footer">
+      <div class="container footer-content">
+        <div class="footer-grid">
+          <!-- Col 1: ข้อมูลสถานี -->
+          <div class="footer-col footer-about">
+            <div class="footer-brand">
+              <div class="footer-logo-badge">👮</div>
+              <div>
+                <h4 class="footer-title footer-station-name">สถานีตำรวจภูธรกระสัง</h4>
+                <span class="footer-subtitle footer-station-en">KRASANG POLICE STATION</span>
+              </div>
+            </div>
+            <p class="footer-desc footer-station-desc">
+              ตำรวจภูธรจังหวัดบุรีรัมย์ · ตำรวจภูธรภาค 3<br>
+              มุ่งมั่นพิทักษ์สันติราษฎร์ ป้องกันและปราบปรามอาชญากรรม อำนวยความยุติธรรม โปร่งใส เพื่อความสงบสุขและปลอดภัยของประชาชน
+            </p>
+            <div class="footer-emergency-box">
+              <span class="em-label">แจ้งเหตุด่วนเหตุร้าย</span>
+              <a href="tel:191" class="em-number footer-emergency-link">🚨 โทร 191</a>
+              <span class="em-note">(ฟรี 24 ชม.)</span>
+            </div>
+          </div>
+
+          <!-- Col 2: ข้อมูลติดต่อและที่ตั้ง -->
+          <div class="footer-col footer-contact">
+            <h4 class="footer-heading">
+              <span class="footer-heading-icon">📍</span> ข้อมูลติดต่อ &amp; ที่ตั้ง
+            </h4>
+            <ul class="footer-contact-list">
+              <li>
+                <span class="fc-icon">🏢</span>
+                <div class="fc-text">
+                  <strong>ที่ตั้งสถานี:</strong>
+                  <span class="footer-address-val">เลขที่ 211 หมู่ 9 ตำบลกระสัง อำเภอกระสัง จังหวัดบุรีรัมย์ 31160</span>
+                </div>
+              </li>
+              <li>
+                <span class="fc-icon">📞</span>
+                <div class="fc-text">
+                  <strong>เบอร์โทรศัพท์สถานี:</strong>
+                  <span class="footer-phone-val"><a href="tel:044691111">044-691-111</a>, <a href="tel:044691318">044-691-318</a></span>
+                </div>
+              </li>
+              <li>
+                <span class="fc-icon">📠</span>
+                <div class="fc-text">
+                  <strong>โทรสาร (Fax):</strong>
+                  <span class="footer-fax-val">044-691-112</span>
+                </div>
+              </li>
+              <li>
+                <span class="fc-icon">✉</span>
+                <div class="fc-text">
+                  <strong>อีเมลกลาง:</strong>
+                  <a href="mailto:krasang.police@royalthaipolice.go.th" class="footer-email-val">krasang.police@royalthaipolice.go.th</a>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Col 3: Facebook และเวลาทำการ -->
+          <div class="footer-col footer-social-col">
+            <h4 class="footer-heading">
+              <span class="footer-heading-icon">🌐</span> เพจ Facebook &amp; เวลาทำการ
+            </h4>
+            <div class="footer-fb-card">
+              <div class="fb-card-header">
+                <svg class="fb-logo-svg" viewBox="0 0 24 24" width="28" height="28" fill="#1877f2"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                <div>
+                  <strong>เพจ Facebook ทางการ</strong>
+                  <small class="footer-fb-title">สถานีตำรวจภูธรกระสัง</small>
+                </div>
+              </div>
+              <a href="https://www.facebook.com/krasangpolice" target="_blank" rel="noopener" class="btn-footer-fb footer-fb-btn">
+                <span>ติดตามเพจ Facebook สภ.กระสัง</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+              </a>
+            </div>
+
+            <div class="footer-hours">
+              <span class="hours-title">🕒 เวลาทำการและการบริการ:</span>
+              <p class="footer-hours-val">• รับแจ้งความ / ศูนย์วิทยุ / สายตรวจ: <strong>24 ชั่วโมง</strong><br>
+              • งานธุรการและอำนวยการ: จันทร์-ศุกร์ 08.30 - 16.30 น.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>© <span id="year"></span> สถานีตำรวจภูธรกระสัง · KRASANG POLICE STATION · ภ.จว.บุรีรัมย์ · ตำรวจภูธรภาค 3</p>
+          <div class="footer-links">
+            <a href="services.html">บริการประชาชน</a>
+            <span class="sep">•</span>
+            <a href="contact.html">ติดต่อเรา</a>
+            <span class="sep">•</span>
+            <a href="ita.html">ประเมิน ITA</a>
+            <span class="sep">•</span>
+            <a href="login.html">สำหรับเจ้าหน้าที่</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ═══════════════════════════════════════════
+         MODALS (ไม่เปลี่ยน logic)
+    ════════════════════════════════════════════════ -->
+
+    <!-- Modal: แก้ไขข้อมูลหลัก -->
+    <div class="news-modal-backdrop" id="documentModalBackdrop" hidden>
+      <div class="news-modal" role="dialog" aria-modal="true" aria-labelledby="documentModalTitle">
+        <div class="news-modal-head">
+          <h3 id="documentModalTitle">แก้ไขข้อมูลหลัก</h3>
+          <button type="button" class="modal-close" data-close-modal="documentModalBackdrop" aria-label="ปิดหน้าต่างแก้ไขข้อมูลหลัก">×</button>
+        </div>
+
+        <form id="documentModalForm">
+          <label>
+            <span>เหตุด่วนเหตุร้าย</span>
+            <input type="text" name="emergency" value="191" />
+          </label>
+          <label>
+            <span>เบอร์โทรสถานี</span>
+            <input type="text" name="stationPhone" value="0XX-XXX-XXXX" />
+          </label>
+          <label>
+            <span>ชื่อสถานี</span>
+            <input type="text" name="stationName" value="สถานีตำรวจภูธรกระสัง" />
+          </label>
+          <label>
+            <span>ภาษา</span>
+            <input type="text" name="language" value="TH ไทย" />
+          </label>
+          <label class="full">
+            <span>ข้อความส่วนหัวหน้าแรก</span>
+            <textarea name="heroText" rows="2">กระสังเมืองปลอดภัย - ตำรวจกระสังพร้อมดูแล เคียงข้างคุณ 24 ชั่วโมง</textarea>
+          </label>
+          <label class="full">
+            <span>คำอธิบายภารกิจ</span>
+            <textarea name="mission" rows="3">มุ่งมั่นพิทักษ์สันติราษฎร์ ป้องกันและปราบปรามอาชญากรรม อำนวยความยุติธรรม โปร่งใส เป็นธรรมตามหลักธรรมาภิบาล เพื่อความปลอดภัยของประชาชนในพื้นที่อำเภอกระสังและผู้มาเยือนทุกท่าน</textarea>
+          </label>
+          <div class="modal-actions">
+            <button type="button" class="btn btn-secondary" data-close-modal="documentModalBackdrop">ยกเลิก</button>
+            <button type="submit" class="btn btn-primary">บันทึกข้อมูลหลัก</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal: แก้ไขข้อมูลย่อย -->
+    <div class="news-modal-backdrop" id="documentMenuModalBackdrop" hidden>
+      <div class="news-modal" role="dialog" aria-modal="true" aria-labelledby="documentMenuModalTitle">
+        <div class="news-modal-head">
+          <h3 id="documentMenuModalTitle">แก้ไขข้อมูลย่อย</h3>
+          <button type="button" class="modal-close" data-close-modal="documentMenuModalBackdrop" aria-label="ปิดหน้าต่างแก้ไขข้อมูลย่อย">×</button>
+        </div>
+
+        <form id="documentMenuModalForm">
+          <div class="button-row" id="documentMenuSelector" aria-label="submenu selector">
+            <button type="button" class="btn btn-light small is-active" data-menu-key="about">เกี่ยวกับ สภ.</button>
+            <button type="button" class="btn btn-light small" data-menu-key="services">บริการประชาชน</button>
+            <button type="button" class="btn btn-light small" data-menu-key="organization">ข้อมูลหน่วยงาน</button>
+            <button type="button" class="btn btn-light small" data-menu-key="news">ข่าวสาร</button>
+            <button type="button" class="btn btn-light small" data-menu-key="results">ผลการปฏิบัติ</button>
+            <button type="button" class="btn btn-light small" data-menu-key="contact">ติดต่อเรา</button>
+          </div>
+
+          <label class="full">
+            <span>รายการย่อยที่เลือก</span>
+            <div id="documentMenuItemsList" class="submenu-item-list" style="display:grid;gap:10px;"></div>
+            <div class="modal-actions" style="justify-content:flex-start; margin-top:10px;">
+              <button type="button" id="addDocumentMenuItemButton" class="btn btn-light small">+ เพิ่มเมนูย่อย</button>
+            </div>
+          </label>
+
+          <div class="modal-actions">
+            <button type="button" class="btn btn-secondary" data-close-modal="documentMenuModalBackdrop">ยกเลิก</button>
+            <button type="submit" class="btn btn-primary">บันทึกข้อมูลย่อย</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal: แก้ไขรายงาน/ประกาศ -->
+    <div class="news-modal-backdrop" id="reportModalBackdrop" hidden>
+      <div class="news-modal report-modal" role="dialog" aria-modal="true" aria-labelledby="reportModalTitle">
+        <div class="news-modal-head">
+          <h3 id="reportModalTitle">แก้ไขข้อมูลรายงาน/ประกาศ</h3>
+          <button type="button" class="modal-close" data-close-modal="reportModalBackdrop" aria-label="ปิดหน้าต่างรายงาน">×</button>
+        </div>
+
+        <form id="reportForm" class="report-editor">
+          <div class="report-controls-top">
+            <button type="button" id="addReportEntry" class="btn btn-light">+ เพิ่มรายงาน</button>
+          </div>
+
+          <p class="report-form-hint">กรอกข้อมูลใหม่ที่นี่เพื่อเพิ่มรายงาน/ประกาศใหม่ทันที</p>
+
+          <div id="reportEntriesContainer" class="report-entry-list"></div>
+
+          <div class="modal-actions">
+            <button type="button" class="btn btn-secondary" data-close-modal="reportModalBackdrop">ยกเลิก</button>
+            <button class="btn btn-primary" type="submit">บันทึกข้อมูล</button>
+          </div>
+
+          <div id="reportFormStatus" class="form-status" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal: เผยแพร่ข่าว -->
+    <div class="news-modal-backdrop" id="newsModalBackdrop" hidden>
+      <div class="news-modal" role="dialog" aria-modal="true" aria-labelledby="newsModalTitle">
+        <div class="news-modal-head">
+          <h3 id="newsModalTitle">เผยแพร่ข่าว</h3>
+          <button type="button" class="modal-close" data-close-news-modal aria-label="ปิดหน้าต่างเผยแพร่ข่าว">×</button>
+        </div>
+
+        <form id="newsForm">
+          <label>
+            <span>หมวดหมู่ข่าวสาร</span>
+            <select name="tag">
+              <option value="ข่าวป้องกันปราบปราม">🛡️ ข่าวป้องกันปราบปราม</option>
+              <option value="ข่าวอำนวยการ">📋 ข่าวอำนวยการ</option>
+              <option value="ข่าวจราจร">⇄ ข่าวจราจร</option>
+              <option value="ข่าวสืบสวน">⌕ ข่าวสืบสวน</option>
+              <option value="ข่าวสอบสวน">⚑ ข่าวสอบสวน</option>
+            </select>
+          </label>
+
+          <label>
+            <span>หัวข้อข่าว</span>
+            <input name="title" type="text" maxlength="120" placeholder="กรอกหัวข้อข่าว" required />
+          </label>
+
+          <label>
+            <span>รายละเอียด</span>
+            <textarea name="description" rows="4" placeholder="กรอกรายละเอียดข่าว" required></textarea>
+          </label>
+
+          <label>
+            <span>ภาพประกอบ</span>
+            <input name="image" type="file" accept="image/*" />
+          </label>
+
+          <div class="modal-actions">
+            <button type="button" class="btn btn-secondary" data-close-news-modal>ยกเลิก</button>
+            <button type="submit" class="btn btn-primary">บันทึกข่าว</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal: เพิ่มรายการด่วน -->
+    <div class="news-modal-backdrop" id="quickAddModal" hidden>
+      <div class="news-modal" role="dialog" aria-modal="true" aria-labelledby="quickAddTitle">
+        <div class="news-modal-head">
+          <h3 id="quickAddTitle">เพิ่มรายการใหม่</h3>
+          <button type="button" class="modal-close" data-close-modal="quickAddModal" aria-label="ปิดหน้าเพิ่มรายการ">×</button>
+        </div>
+        <form id="quickAddForm">
+          <label>
+            <span>ชื่อรายการ</span>
+            <input type="text" name="title" placeholder="เช่น บริการใหม่" required />
+          </label>
+          <label>
+            <span>รายละเอียด</span>
+            <input type="text" name="detail" placeholder="เช่น เพิ่มจากเมนูหลัก" />
+          </label>
+          <label>
+            <span>สถานะ</span>
+            <select name="status">
+              <option value="เปิด">เปิด</option>
+              <option value="ตรวจสอบ">ตรวจสอบ</option>
+            </select>
+          </label>
+          <div class="modal-actions">
+            <button type="button" class="btn btn-secondary" data-close-modal="quickAddModal">ยกเลิก</button>
+            <button type="submit" class="btn btn-primary">เพิ่มรายการ</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal: เพิ่มบริการประชาชน -->
+    <div class="news-modal-backdrop" id="serviceModalBackdrop" hidden>
+      <div class="news-modal" role="dialog" aria-modal="true" aria-labelledby="serviceModalTitle">
+        <div class="news-modal-head">
+          <h3 id="serviceModalTitle">เพิ่มบริการประชาชน</h3>
+          <button type="button" class="modal-close" data-close-modal="serviceModalBackdrop" aria-label="ปิดหน้าเพิ่มบริการ">×</button>
+        </div>
+        <form id="serviceModalForm">
+          <label>
+            <span>ชื่อบริการ</span>
+            <input type="text" name="title" placeholder="เช่น บริการรับเรื่องร้องเรียน" required />
+          </label>
+          <label>
+            <span>รายละเอียด</span>
+            <input type="text" name="detail" placeholder="เช่น รับเรื่องจากชุมชน" required />
+          </label>
+          <label>
+            <span>สถานะ</span>
+            <select name="status">
+              <option value="เปิด">เปิด</option>
+              <option value="ตรวจสอบ">ตรวจสอบ</option>
+            </select>
+          </label>
+          <div class="modal-actions">
+            <button type="button" class="btn btn-secondary" data-close-modal="serviceModalBackdrop">ยกเลิก</button>
+            <button type="submit" class="btn btn-primary">บันทึกบริการ</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal: แก้ไขข้อมูลสถานี -->
+    <div class="news-modal-backdrop" id="stationModalBackdrop" hidden>
+      <div class="news-modal station-modal" role="dialog" aria-modal="true" aria-labelledby="stationModalTitle">
+        <div class="news-modal-head">
+          <h3 id="stationModalTitle">แก้ไขข้อมูลสถานี</h3>
+          <button type="button" class="modal-close" data-close-modal="stationModalBackdrop" aria-label="ปิดหน้าต่างข้อมูลสถานี">×</button>
+        </div>
+        <form id="stationModalForm">
+          <!-- Logo & Station Image Uploader in Modal -->
+          <div style="margin-bottom:18px;padding-bottom:16px;border-bottom:1px solid rgba(13,59,102,0.08);">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
+              <span class="mini-title">รูปภาพ & อัตลักษณ์</span>
+              <strong style="color:var(--primary-dark);">แก้ไขโลโก้และรูปภาพสถานี</strong>
+            </div>
+
+            <div class="image-uploader-grid">
+              <!-- โลโก้สถานี -->
+              <div class="image-card">
+                <strong style="font-size:0.86rem;color:var(--primary-dark);">ตราสัญลักษณ์ / โลโก้</strong>
+                <div class="image-preview-wrap">
+                  <div id="modalLogoPreview" class="logo-preview-box">
+                    <span class="logo-preview-placeholder">สภ.</span>
+                  </div>
+                  <div class="image-input-group">
+                    <label class="btn-file-upload">
+                      <span>📁 เลือกไฟล์โลโก้</span>
+                      <input type="file" id="modalLogoFileInput" accept="image/*" style="display:none;" />
+                    </label>
+                    <input type="text" name="logoUrl" id="modalLogoUrlInput" placeholder="หรือวางลิงก์ URL รูปโลโก้" style="font-size:0.82rem;padding:8px 10px;min-height:38px;" />
+                    <button type="button" id="modalResetLogoBtn" class="btn btn-light small" style="min-height:28px;font-size:0.75rem;">รีเซ็ตโลโก้</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- รูปภาพสถานี -->
+              <div class="image-card">
+                <strong style="font-size:0.86rem;color:var(--primary-dark);">รูปภาพสถานี (Hero Banner)</strong>
+                <div class="image-preview-wrap">
+                  <div id="modalImagePreview" class="banner-preview-box">
+                    <span class="banner-preview-placeholder">ภาพหน้าสถานี</span>
+                  </div>
+                  <div class="image-input-group">
+                    <label class="btn-file-upload">
+                      <span>📁 เลือกภาพสถานี</span>
+                      <input type="file" id="modalImageFileInput" accept="image/*" style="display:none;" />
+                    </label>
+                    <input type="text" name="stationImageUrl" id="modalStationImageUrlInput" placeholder="หรือวางลิงก์ URL ภาพสถานี" style="font-size:0.82rem;padding:8px 10px;min-height:38px;" />
+                    <button type="button" id="modalResetImageBtn" class="btn btn-light small" style="min-height:28px;font-size:0.75rem;">รีเซ็ตภาพสถานี</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <label>
+            <span>ชื่อสถานี</span>
+            <input type="text" name="stationName" value="สถานีตำรวจภูธรกระสัง" />
+          </label>
+          <label>
+            <span>ชื่อภาษาอังกฤษ</span>
+            <input type="text" name="stationNameEn" value="KRASANG POLICE STATION" />
+          </label>
+          <label>
+            <span>โทรศัพท์</span>
+            <input type="tel" name="phone" value="0XX-XXX-XXXX" />
+          </label>
+          <label>
+            <span>สายด่วน 191</span>
+            <input type="tel" name="hotline" value="191" />
+          </label>
+          <label class="full">
+            <span>ข้อความสั้นหน้าแรก</span>
+            <textarea name="heroText" rows="3">ตำรวจกระสังพร้อมดูแล เคียงข้างคุณ 24 ชั่วโมง</textarea>
+          </label>
+          <label class="full">
+            <span>รายละเอียดภารกิจ</span>
+            <textarea name="mission" rows="4">มุ่งมั่นพิทักษ์สันติราษฎร์ ป้องกันและปราบปรามอาชญากรรม อำนวยความยุติธรรม โปร่งใส เป็นธรรมตามหลักธรรมาภิบาล เพื่อความปลอดภัยของประชาชนในพื้นที่อำเภอกระสังและผู้มาเยือนทุกท่าน</textarea>
+          </label>
+          <div class="modal-actions">
+            <button type="button" class="btn btn-secondary" data-close-modal="stationModalBackdrop">ยกเลิก</button>
+            <button type="submit" class="btn btn-primary">บันทึกข้อมูลสถานี</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="news-modal-backdrop" id="pageContentEditModal" hidden>
+      <div class="news-modal page-content-edit-modal" role="dialog" aria-modal="true" aria-labelledby="pageContentEditTitle">
+        <div class="news-modal-head">
+          <h3 id="pageContentEditTitle">แก้ไขเนื้อหา</h3>
+          <button type="button" class="modal-close" data-close-modal="pageContentEditModal" aria-label="ปิดหน้าต่าง">×</button>
+        </div>
+        <form id="pageContentEditForm">
+          <label id="pageContentEditHeadingField"><span>หัวข้อ</span><input id="pageContentEditHeading" type="text" /></label>
+          <label id="pageContentEditDescriptionField"><span>รายละเอียดสรุปหน้า</span><textarea id="pageContentEditDescription" rows="4"></textarea></label>
+          <label id="pageContentEditBodyField" hidden><span>เนื้อหา</span><textarea id="pageContentEditBody" rows="12"></textarea></label>
+          <div class="modal-actions">
+            <button type="button" class="btn btn-secondary" data-close-modal="pageContentEditModal">ยกเลิก</button>
+            <button type="submit" class="btn btn-primary">บันทึกข้อความ</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="script.js?v=4.0"></script>
+
+    <!-- Patch: wire ปุ่ม publishNewsButton2 ให้เปิด modal เดียวกัน -->
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const btn2 = document.getElementById("publishNewsButton2");
+        if (btn2) {
+          btn2.addEventListener("click", () => {
+            const modal = document.getElementById("newsModalBackdrop");
+            if (modal) modal.hidden = false;
+          });
+        }
+      });
+    </script>
+  </body>
+</html>
