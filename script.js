@@ -613,7 +613,11 @@ function renderMainNavigation() {
 
 
 
-  navList.innerHTML = orderedLabels
+  navList.innerHTML = `
+    <li class="nav-item nav-home ${currentPath === "index.html" ? "active-nav" : ""}">
+      <a href="index.html">หน้าแรก</a>
+    </li>
+  ` + orderedLabels
 
     .map((label) => {
 
@@ -1450,7 +1454,9 @@ function normalizeSectionOverride(value) {
 
       title: String(value.title || ""),
 
-      body: String(value.body || "")
+      body: String(value.body || ""),
+
+      stats: value.stats && typeof value.stats === "object" ? value.stats : null
 
     };
 
@@ -1458,6 +1464,97 @@ function normalizeSectionOverride(value) {
 
   return { title: "", body: "" };
 
+}
+
+
+function readCrimeStats(bodyHtml = "") {
+  const defaults = {
+    violent: 0,
+    propertyTotal: 14,
+    propertyArrested: 12,
+    drugTotal: 28,
+    drugProsecuted: 28,
+    trafficCurrent: 8,
+    trafficPrevious: null
+  };
+  const holder = document.createElement("div");
+  holder.innerHTML = bodyHtml;
+  const text = (holder.textContent || "").replace(/\s+/g, " ");
+  const segment = (label, nextLabels) => {
+    const start = text.indexOf(label);
+    if (start < 0) return "";
+    const rest = text.slice(start + label.length);
+    const ends = nextLabels.map((next) => rest.indexOf(next)).filter((index) => index >= 0);
+    return rest.slice(0, ends.length ? Math.min(...ends) : rest.length);
+  };
+  const count = (value, fallback = null) => {
+    const parsed = String(value || "").match(/\d[\d,]*/);
+    return parsed ? Number(parsed[0].replace(/,/g, "")) : fallback;
+  };
+  const violentText = segment("คดีอุกฉกรรจ์และสะเทือนขวัญ", ["คดีเกี่ยวกับทรัพย์", "คดียาเสพติด", "อุบัติเหตุจราจร"]);
+  const propertyText = segment("คดีเกี่ยวกับทรัพย์", ["คดียาเสพติด", "อุบัติเหตุจราจร"]);
+  const drugText = segment("คดียาเสพติด", ["อุบัติเหตุจราจร"]);
+  const trafficText = segment("อุบัติเหตุจราจร", []);
+  const firstCaseCount = (value, fallback) => count(value.match(/\d[\d,]*\s*คดี/)?.[0], fallback);
+
+  defaults.violent = firstCaseCount(violentText, defaults.violent);
+  defaults.propertyTotal = firstCaseCount(propertyText, defaults.propertyTotal);
+  defaults.propertyArrested = count(propertyText.match(/จับกุม(?:ได้)?\s*\d[\d,]*\s*คดี/)?.[0], defaults.propertyArrested);
+  defaults.drugTotal = firstCaseCount(drugText, defaults.drugTotal);
+  defaults.drugProsecuted = count(drugText.match(/(?:จับกุม|ดำเนินคดี)(?:ได้)?\s*\d[\d,]*\s*(?:คดี|ราย)/)?.[0], /100%/.test(drugText) ? defaults.drugTotal : defaults.drugProsecuted);
+  defaults.trafficCurrent = count(trafficText.match(/\d[\d,]*\s*ครั้ง/)?.[0], defaults.trafficCurrent);
+  defaults.trafficPrevious = count(trafficText.match(/จาก(?:ปีก่อน|ปีที่แล้ว)\s*\d[\d,]*\s*ครั้ง/)?.[0], defaults.trafficPrevious);
+  return defaults;
+}
+
+
+function normalizeCrimeStats(stats, bodyHtml = "") {
+  const fallback = readCrimeStats(bodyHtml);
+  const toCount = (key) => {
+    const value = stats?.[key];
+    const hasValue = stats && Object.prototype.hasOwnProperty.call(stats, key);
+    if (!hasValue) return fallback[key];
+    if (key === "trafficPrevious" && (value === "" || value === null || value === undefined)) return null;
+    if (value === "" || value === null || value === undefined) return fallback[key];
+    const parsed = Number(value);
+    return Number.isFinite(parsed) ? Math.max(0, Math.floor(parsed)) : fallback[key];
+  };
+  return {
+    violent: toCount("violent"),
+    propertyTotal: toCount("propertyTotal"),
+    propertyArrested: toCount("propertyArrested"),
+    drugTotal: toCount("drugTotal"),
+    drugProsecuted: toCount("drugProsecuted"),
+    trafficCurrent: toCount("trafficCurrent"),
+    trafficPrevious: toCount("trafficPrevious")
+  };
+}
+
+
+function formatCrimePercent(numerator, denominator) {
+  if (!(denominator > 0)) return "0";
+  return ((numerator / denominator) * 100).toFixed(1).replace(/\.0$/, "");
+}
+
+
+function renderCrimeStatsMarkup(statsInput, bodyHtml = "") {
+  const stats = normalizeCrimeStats(statsInput, bodyHtml);
+  const trafficChange = stats.trafficPrevious > 0
+    ? stats.trafficPrevious - stats.trafficCurrent
+    : null;
+  const trafficMessage = trafficChange === null
+    ? "ยังไม่มีข้อมูลปีก่อนสำหรับเปรียบเทียบ"
+    : trafficChange > 0
+      ? `ลดลง ${formatCrimePercent(trafficChange, stats.trafficPrevious)}% จากปีก่อน`
+      : trafficChange < 0
+        ? `เพิ่มขึ้น ${formatCrimePercent(Math.abs(trafficChange), stats.trafficPrevious)}% จากปีก่อน`
+        : "เท่ากับปีก่อน";
+  return `<div class="crime-stats-grid">
+    <article class="crime-stat-card crime-stat-calm"><span>คดีอุกฉกรรจ์และสะเทือนขวัญ</span><strong>${stats.violent} <small>คดี</small></strong><em>สงบเรียบร้อย</em></article>
+    <article class="crime-stat-card crime-stat-property"><span>คดีเกี่ยวกับทรัพย์</span><strong>${stats.propertyTotal} <small>คดี</small></strong><em>จับกุมได้ ${stats.propertyArrested} คดี (${formatCrimePercent(stats.propertyArrested, stats.propertyTotal)}%)</em></article>
+    <article class="crime-stat-card crime-stat-drug"><span>คดียาเสพติด</span><strong>${stats.drugTotal} <small>คดี</small></strong><em>ดำเนินคดี ${stats.drugProsecuted} คดี (${formatCrimePercent(stats.drugProsecuted, stats.drugTotal)}%)</em></article>
+    <article class="crime-stat-card crime-stat-traffic"><span>อุบัติเหตุจราจร</span><strong>${stats.trafficCurrent} <small>ครั้ง</small></strong><em>${escapeHtml(trafficMessage)}</em></article>
+  </div>`;
 }
 
 
@@ -1526,13 +1623,29 @@ async function fetchPageContentTemplate(pageKey) {
 
 
 
+function renderOrganizationCrimeStats(pageData = {}) {
+  const section = document.querySelector('#crime-stats[data-page-content-section="crime-stats"]');
+  const cards = section?.querySelector(".crime-stats-grid");
+  if (!cards) return;
+  const config = normalizeSectionOverride(pageData.sections?.["crime-stats"]);
+  const bodyHtml = config.body || cards.outerHTML;
+  const stats = config.stats || readCrimeStats(bodyHtml);
+  cards.outerHTML = renderCrimeStatsMarkup(stats, bodyHtml);
+}
+
+
 function applyPageContentOverrides() {
 
   const pageKey = document.body.dataset.page;
 
   const pageData = getPageContentData()[pageKey];
 
-  if (!pageKey || !pageData) return;
+  if (!pageKey) return;
+
+  if (!pageData) {
+    if (pageKey === "organization") renderOrganizationCrimeStats({});
+    return;
+  }
 
 
 
@@ -1566,9 +1679,63 @@ function applyPageContentOverrides() {
 
     const override = normalizeSectionOverride(sectionConfig);
 
-    const titleText = override.title || section.querySelector(".content-box-title")?.textContent.trim() || "";
+    const sectionIcon = section.querySelector(".icon-badge")?.textContent.trim() || "";
+    let titleText = (override.title || section.querySelector(".content-box-title")?.textContent.trim() || "").trim();
+    while (sectionIcon && titleText.startsWith(sectionIcon)) titleText = titleText.slice(sectionIcon.length).trim();
 
-    const bodyHtml = override.body || "";
+    const defaultSection = section.cloneNode(true);
+    defaultSection.querySelector(".content-box-title")?.remove();
+    let bodyHtml = sectionId === "crime-stats" && override.stats
+      ? renderCrimeStatsMarkup(override.stats, override.body || defaultSection.innerHTML)
+      : (override.body || defaultSection.innerHTML);
+
+    if (override.body && !(sectionId === "crime-stats" && override.stats)) {
+      const plainText = (html) => {
+        const holder = document.createElement("div");
+        holder.innerHTML = html;
+        return (holder.textContent || "").replace(/\s+/g, "");
+      };
+      if (plainText(override.body) === plainText(defaultSection.innerHTML)) bodyHtml = defaultSection.innerHTML;
+    }
+
+    if (sectionId === "crime-stats" && bodyHtml && !bodyHtml.includes("crime-stat-card")) {
+      const textSource = document.createElement("div");
+      textSource.innerHTML = bodyHtml
+        .replace(/<br\s*\/?\s*>/gi, "\n")
+        .replace(/<\/(?:p|div|li|h[1-6])\s*>/gi, "\n");
+      const lines = (textSource.textContent || "").split(/\r?\n+/).map((line) => line.trim()).filter(Boolean);
+      const groups = [];
+      const isCrimeLabel = (line) => /^(?:คดี|อุบัติเหตุ)/.test(line);
+      for (let i = 0; i < lines.length; i += 1) {
+        if (!isCrimeLabel(lines[i])) continue;
+        const nextLabel = lines.findIndex((line, index) => index > i && isCrimeLabel(line));
+        const end = nextLabel === -1 ? lines.length : nextLabel;
+        const details = lines.slice(i + 1, end);
+        groups.push({ label: lines[i], value: details[0] || "", status: details.slice(1).join(" ") });
+        i = end - 1;
+      }
+      if (groups.length < 2) {
+        groups.length = 0;
+        const flattened = (textSource.textContent || "").replace(/\s+/g, " ").trim();
+        const labels = [...flattened.matchAll(/คดีอุกฉกรรจ์และสะเทือนขวัญ|คดีเกี่ยวกับทรัพย์|คดียาเสพติด|อุบัติเหตุจราจร/g)];
+        labels.forEach((match, index) => {
+          const start = match.index + match[0].length;
+          const end = labels[index + 1]?.index ?? flattened.length;
+          const detail = flattened.slice(start, end).trim();
+          const value = detail.match(/^\d[\d,.]*\s*(?:คดี|ครั้ง)/)?.[0] || "";
+          groups.push({ label: match[0], value, status: detail.slice(value.length).trim() });
+        });
+      }
+      if (groups.length >= 2) {
+        const variants = ["crime-stat-calm", "crime-stat-property", "crime-stat-drug", "crime-stat-traffic"];
+        bodyHtml = `<div class="crime-stats-grid">${groups.map((group, index) => `
+          <article class="crime-stat-card ${variants[index % variants.length]}">
+            <span>${escapeHtml(group.label)}</span>
+            <strong>${escapeHtml(group.value)}</strong>
+            ${group.status ? `<em>${escapeHtml(group.status)}</em>` : ""}
+          </article>`).join("")}</div>`;
+      }
+    }
 
 
 
@@ -1589,6 +1756,8 @@ function applyPageContentOverrides() {
     section.innerHTML = `${headingHtml}<div class="content-box-body">${bodyHtml || ""}</div>`;
 
   });
+
+  if (pageKey === "organization") renderOrganizationCrimeStats(pageData);
 
 }
 
@@ -3882,10 +4051,33 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("pageContentDescriptionPreview").textContent = template.pageDescription || "ยังไม่มีรายละเอียดสรุป";
     pageContentSectionList.innerHTML = meta.sections.map(({ id, label }) => {
       const section = normalizeSectionOverride(sections[id]);
+      const rawBody = section.body || "";
       const plainBody = (() => {
         const node = document.createElement("div");
-        node.innerHTML = section.body || "";
-        return (node.textContent || "").trim();
+        node.innerHTML = rawBody;
+        if (id === "crime-stats") {
+          const cards = Array.from(node.querySelectorAll(".crime-stat-card"));
+          if (cards.length) {
+            return cards.map((card) => [
+              card.querySelector(":scope > span")?.textContent.trim(),
+              card.querySelector(":scope > strong")?.textContent.trim(),
+              card.querySelector(":scope > em")?.textContent.trim()
+            ].filter(Boolean).join("\n")).join("\n\n");
+          }
+          const flat = (node.textContent || "").replace(/\s+/g, " ").trim();
+          const markers = [...flat.matchAll(/คดีอุกฉกรรจ์และสะเทือนขวัญ|คดีเกี่ยวกับทรัพย์|คดียาเสพติด|อุบัติเหตุจราจร/g)];
+          if (markers.length > 1) return markers.map((match, index) => {
+            const end = markers[index + 1]?.index ?? flat.length;
+            const detail = flat.slice(match.index + match[0].length, end).trim();
+            const value = detail.match(/^\d[\d,.]*\s*(?:คดี|ครั้ง)/)?.[0] || "";
+            return [match[0], value, detail.slice(value.length).trim()].filter(Boolean).join("\n");
+          }).join("\n\n");
+        }
+        const blocks = Array.from(node.children).flatMap((child) => {
+          if (/^(UL|OL)$/.test(child.tagName)) return Array.from(child.children).map((item) => item.textContent.trim());
+          return [(child.innerText || child.textContent || "").trim()];
+        }).filter(Boolean);
+        return (blocks.length ? blocks.join("\n\n") : node.textContent || "").trim();
       })();
       return `
         <div class="page-content-section-item page-content-summary-card" data-section-id="${id}">
@@ -3895,7 +4087,8 @@ document.addEventListener("DOMContentLoaded", () => {
           </div>
           <button type="button" class="btn btn-light small" data-edit-page-section="${id}">✏️ แก้ไข</button>
           <input type="hidden" name="section-title-${id}" value="${escapeHtml(section.title || label)}" />
-          <textarea hidden name="section-body-${id}">${escapeHtml(plainBody)}</textarea>
+          <textarea hidden name="section-body-${id}">${escapeHtml(rawBody)}</textarea>
+          ${id === "crime-stats" ? `<input type="hidden" name="section-stats-${id}" value="${escapeHtml(JSON.stringify(normalizeCrimeStats(section.stats, rawBody)))}" />` : ""}
         </div>`;
     }).join("");
   }
@@ -3909,6 +4102,7 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("pageContentEditTitle").textContent = "แก้ไขหัวข้อและรายละเอียดหน้า";
     document.getElementById("pageContentEditHeadingField").hidden = false;
     document.getElementById("pageContentEditDescriptionField").hidden = false;
+    document.getElementById("crimeStatsEditor").hidden = true;
     document.getElementById("pageContentEditBodyField").hidden = true;
     document.getElementById("pageContentEditHeading").value = pageContentTitleInput.value;
     document.getElementById("pageContentEditDescription").value = pageContentDescriptionInput.value;
@@ -3920,13 +4114,31 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!button) return;
     const id = button.dataset.editPageSection;
     const card = button.closest("[data-section-id]");
-    pageContentEditTarget = { type: "section", id, card };
+    const bodyPreview = card.querySelector(".page-content-summary-copy p").textContent === "ยังไม่มีเนื้อหา"
+      ? ""
+      : card.querySelector(".page-content-summary-copy p").textContent;
+    pageContentEditTarget = { type: "section", id, card, originalBody: bodyPreview };
     document.getElementById("pageContentEditTitle").textContent = `แก้ไขเนื้อหา: ${card.querySelector(".page-content-summary-copy strong").textContent}`;
     document.getElementById("pageContentEditHeadingField").hidden = false;
     document.getElementById("pageContentEditDescriptionField").hidden = true;
-    document.getElementById("pageContentEditBodyField").hidden = false;
+    const isCrimeStats = id === "crime-stats";
+    document.getElementById("crimeStatsEditor").hidden = !isCrimeStats;
+    document.getElementById("pageContentEditBodyField").hidden = isCrimeStats;
     document.getElementById("pageContentEditHeading").value = card.querySelector(`input[name="section-title-${id}"]`).value;
-    document.getElementById("pageContentEditBody").value = card.querySelector(`textarea[name="section-body-${id}"]`).value;
+    document.getElementById("pageContentEditBody").value = bodyPreview;
+    if (isCrimeStats) {
+      const statsField = card.querySelector(`input[name="section-stats-${id}"]`);
+      let stats = {};
+      try { stats = JSON.parse(statsField.value); } catch (error) { stats = readCrimeStats(card.querySelector(`textarea[name="section-body-${id}"]`).value); }
+      const normalized = normalizeCrimeStats(stats, card.querySelector(`textarea[name="section-body-${id}"]`).value);
+      document.getElementById("crimeStatViolent").value = normalized.violent;
+      document.getElementById("crimeStatPropertyTotal").value = normalized.propertyTotal;
+      document.getElementById("crimeStatPropertyArrested").value = normalized.propertyArrested;
+      document.getElementById("crimeStatDrugTotal").value = normalized.drugTotal;
+      document.getElementById("crimeStatDrugProsecuted").value = normalized.drugProsecuted;
+      document.getElementById("crimeStatTrafficCurrent").value = normalized.trafficCurrent;
+      document.getElementById("crimeStatTrafficPrevious").value = normalized.trafficPrevious ?? "";
+    }
     pageContentEditModal.hidden = false;
   });
 
@@ -3943,9 +4155,35 @@ document.addEventListener("DOMContentLoaded", () => {
       const { id, card } = pageContentEditTarget;
       const text = document.getElementById("pageContentEditBody").value.trim();
       card.querySelector(`input[name="section-title-${id}"]`).value = heading;
-      card.querySelector(`textarea[name="section-body-${id}"]`).value = text;
+      if (id === "crime-stats") {
+        const readValue = (inputId, allowBlank = false) => {
+          const raw = document.getElementById(inputId).value.trim();
+          if (allowBlank && raw === "") return null;
+          const value = Number(raw);
+          return Number.isFinite(value) ? Math.max(0, Math.floor(value)) : 0;
+        };
+        if (readValue("crimeStatPropertyArrested") > readValue("crimeStatPropertyTotal") ||
+            readValue("crimeStatDrugProsecuted") > readValue("crimeStatDrugTotal")) {
+          window.alert("จำนวนที่จับกุมหรือดำเนินคดีแล้ว ต้องไม่มากกว่าจำนวนคดีทั้งหมด");
+          return;
+        }
+        const stats = normalizeCrimeStats({
+          violent: readValue("crimeStatViolent"),
+          propertyTotal: readValue("crimeStatPropertyTotal"),
+          propertyArrested: readValue("crimeStatPropertyArrested"),
+          drugTotal: readValue("crimeStatDrugTotal"),
+          drugProsecuted: readValue("crimeStatDrugProsecuted"),
+          trafficCurrent: readValue("crimeStatTrafficCurrent"),
+          trafficPrevious: readValue("crimeStatTrafficPrevious", true)
+        });
+        card.querySelector(`input[name="section-stats-${id}"]`).value = JSON.stringify(stats);
+        const preview = `คดีอุกฉกรรจ์ ${stats.violent} · คดีทรัพย์ ${stats.propertyArrested}/${stats.propertyTotal} จับกุม · ยาเสพติด ${stats.drugProsecuted}/${stats.drugTotal} ดำเนินคดี · อุบัติเหตุ ${stats.trafficCurrent} ครั้ง${stats.trafficPrevious === null ? "" : ` (ปีก่อน ${stats.trafficPrevious} ครั้ง)`}`;
+        card.querySelector(".page-content-summary-copy p").textContent = preview;
+      } else if (text !== pageContentEditTarget.originalBody) {
+        card.querySelector(`textarea[name="section-body-${id}"]`).value = text.split(/\n{2,}/).filter(Boolean).map((paragraph) => `<p>${escapeHtml(paragraph).replace(/\n/g, "<br>")}</p>`).join("");
+        card.querySelector(".page-content-summary-copy p").textContent = text || "ยังไม่มีเนื้อหา";
+      }
       card.querySelector(".page-content-summary-copy strong").textContent = heading;
-      card.querySelector(".page-content-summary-copy p").textContent = text || "ยังไม่มีเนื้อหา";
     }
     pageContentEditModal.hidden = true;
     pageContentEditTarget = null;
@@ -3985,23 +4223,32 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const bodyInput = sectionNode.querySelector(`textarea[name="section-body-${sectionId}"]`);
 
+        const statsInput = sectionNode.querySelector(`input[name="section-stats-${sectionId}"]`);
+
 
 
         const finalBody = (visualEditor && visualEditor.style.display !== "none")
 
           ? visualEditor.innerHTML.trim()
 
-          : (bodyInput ? bodyInput.value.trim().split(/\n{2,}/).filter(Boolean).map((paragraph) => `<p>${escapeHtml(paragraph).replace(/\n/g, "<br>")}</p>`).join("") : "");
+          : (bodyInput ? bodyInput.value.trim() : "");
 
 
 
-        sections[sectionId] = {
-
+        const sectionData = {
           title: titleInput ? titleInput.value.trim() : "",
-
           body: finalBody
-
         };
+
+        if (statsInput) {
+          try {
+            sectionData.stats = normalizeCrimeStats(JSON.parse(statsInput.value), finalBody);
+          } catch (error) {
+            sectionData.stats = readCrimeStats(finalBody);
+          }
+        }
+
+        sections[sectionId] = sectionData;
 
       });
 

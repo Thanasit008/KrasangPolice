@@ -14,7 +14,7 @@
       href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=4.0" />
+    <link rel="stylesheet" href="styles.css?v=4.3" />
   </head>
   <body class="admin-body" data-page="staff">
 
@@ -1071,6 +1071,18 @@
         <form id="pageContentEditForm">
           <label id="pageContentEditHeadingField"><span>หัวข้อ</span><input id="pageContentEditHeading" type="text" /></label>
           <label id="pageContentEditDescriptionField"><span>รายละเอียดสรุปหน้า</span><textarea id="pageContentEditDescription" rows="4"></textarea></label>
+          <div id="crimeStatsEditor" class="crime-stats-admin-editor" hidden>
+            <p class="crime-stats-admin-hint">กรอกจำนวนจริง ระบบจะคำนวณเปอร์เซ็นต์ให้โดยอัตโนมัติ</p>
+            <div class="crime-stats-admin-grid">
+              <label><span>คดีอุกฉกรรจ์และสะเทือนขวัญ (คดี)</span><input type="number" min="0" step="1" id="crimeStatViolent" /></label>
+              <label><span>คดีเกี่ยวกับทรัพย์ทั้งหมด (คดี)</span><input type="number" min="0" step="1" id="crimeStatPropertyTotal" /></label>
+              <label><span>จับกุมคดีเกี่ยวกับทรัพย์ได้ (คดี)</span><input type="number" min="0" step="1" id="crimeStatPropertyArrested" /></label>
+              <label><span>คดียาเสพติดทั้งหมด (คดี)</span><input type="number" min="0" step="1" id="crimeStatDrugTotal" /></label>
+              <label><span>คดียาเสพติดที่ดำเนินคดีแล้ว (คดี)</span><input type="number" min="0" step="1" id="crimeStatDrugProsecuted" /></label>
+              <label><span>อุบัติเหตุปีปัจจุบัน (ครั้ง)</span><input type="number" min="0" step="1" id="crimeStatTrafficCurrent" /></label>
+              <label><span>อุบัติเหตุปีก่อน (ครั้ง) สำหรับคำนวณ % เปลี่ยนแปลง</span><input type="number" min="0" step="1" id="crimeStatTrafficPrevious" placeholder="กรอกจำนวนปีก่อน" /></label>
+            </div>
+          </div>
           <label id="pageContentEditBodyField" hidden><span>เนื้อหา</span><textarea id="pageContentEditBody" rows="12"></textarea></label>
           <div class="modal-actions">
             <button type="button" class="btn btn-secondary" data-close-modal="pageContentEditModal">ยกเลิก</button>
@@ -1080,7 +1092,7 @@
       </div>
     </div>
 
-    <script src="script.js?v=4.0"></script>
+    <script src="script.js?v=4.3"></script>
 
     <!-- Patch: wire ปุ่ม publishNewsButton2 ให้เปิด modal เดียวกัน -->
     <script>
