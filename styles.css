@@ -506,6 +506,11 @@ button {
   text-transform: none;
 }
 
+.main-sections .section-title .mini-title {
+  padding: 14px 26px !important;
+  font-size: 1.25rem !important;
+}
+
 .section-title h3,
 .about-content h3,
 .contact-card h3 {

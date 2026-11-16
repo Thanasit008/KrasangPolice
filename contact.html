@@ -67,12 +67,11 @@
         <!-- Anchor Navigation Tabs -->
         <div class="page-anchor-bar">
           <a href="#info" class="anchor-link">☎ ข้อมูลติดต่อ</a>
-          <a href="#direct-commander" class="anchor-link">📞 สายตรง ผกก.</a>
           <a href="#map" class="anchor-link">⌖ แผนที่การเดินทาง</a>
           <a href="#emergency" class="anchor-link">⚑ เบอร์ฉุกเฉินอำเภอ</a>
         </div>
 
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:26px;">
+        <div style="display:grid;grid-template-columns:1fr;gap:26px;">
           <!-- 1. Contact Info -->
           <section class="content-box" id="info" data-page-content-section="info">
             <h2 class="content-box-title">
@@ -89,32 +88,6 @@
             </ul>
           </section>
 
-          <!-- 2. Direct Line to Commander -->
-          <section class="content-box" id="direct-commander" data-page-content-section="direct-commander">
-            <h2 class="content-box-title">
-              <span class="icon-badge">📞</span>
-              <span>สายตรง ผกก. สภ.กระสัง</span>
-            </h2>
-            <p style="font-size:0.88rem;color:var(--muted);">ส่งข้อคิดเห็น ข้อเสนอแนะ หรือเรื่องร้องทุกข์ตรงถึง ผู้กำกับการ สภ.กระสัง เพื่อความรวดเร็วและเป็นธรรม</p>
-            <form id="commanderDirectForm" class="interactive-form" style="margin-top:14px;">
-              <label>
-                <span class="field-label">ชื่อ - นามสกุล ผู้ส่ง</span>
-                <input type="text" name="senderName" placeholder="ระบุชื่อของท่าน" required />
-              </label>
-              <label>
-                <span class="field-label">เบอร์โทรศัพท์</span>
-                <input type="tel" name="senderPhone" placeholder="08X-XXX-XXXX" required />
-              </label>
-              <label>
-                <span class="field-label">ข้อความถึง ผกก. สภ.กระสัง</span>
-                <textarea name="message" rows="3" placeholder="ระบุเรื่องที่ต้องการเรียนถึงท่านผู้กำกับการ" required></textarea>
-              </label>
-              <div>
-                <button type="submit" class="btn btn-primary full">ส่งข้อความตรงถึง ผกก.</button>
-              </div>
-              <div id="commanderFormStatus" class="form-status" style="margin-top:8px;"></div>
-            </form>
-          </section>
         </div>
 
         <!-- 3. Map Section -->
@@ -296,6 +269,6 @@
 
     <a class="floating-chat" href="https://www.facebook.com/krasangpolice.buriram" target="_blank" rel="noopener noreferrer" title="ติดต่อผ่าน Facebook สภ.กระสัง" aria-label="เปิดเพจ Facebook สภ.กระสัง"><span aria-hidden="true">f</span></a>
 
-    <script src="script.js?v=4.0"></script>
+    <script src="script.js?v=4.5"></script>
   </body>
 </html>
