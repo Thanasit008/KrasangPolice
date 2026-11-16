@@ -240,7 +240,7 @@ const defaultDocumentData = {
 
   mission: "มุ่งมั่นพิทักษ์สันติราษฎร์ ป้องกันและปราบปรามอาชญากรรม อำนวยความยุติธรรม โปร่งใส เป็นธรรมตามหลักธรรมาภิบาล เพื่อความปลอดภัยของประชาชนในพื้นที่อำเภอกระสังและผู้มาเยือนทุกท่าน",
 
-  mainMenu: "เกี่ยวกับ สภ.: ประวัติความเป็นมา, วิสัยทัศน์ พันธกิจ, โครงสร้างองค์กร, ทำเนียบผู้บังคับบัญชา\nบริการประชาชน: แจ้งความออนไลน์, แจ้งเอกสารหาย, หนังสือรับรองความประพฤติ, ร้องเรียน/ร้องทุกข์, คู่มือการให้บริการประชาชน\nประเมิน ITA: OIT, แบบวัดการรับรู้ IIT, แบบวัดการรับรู้ EIT\nข้อมูลหน่วยงาน: สถิติคดี, ข้อมูลงบประมาณ, ข้อมูลบุคลากร\nข่าวสาร: ข่าวป้องกันปราบปราม, ข่าวอำนวยการ, ข่าวจราจร, ข่าวสืบสวน, ข่าวสอบสวน\nผลการปฏิบัติ: ผลการปฏิบัติงานประจำเดือน, รายงานประจำปี\nติดต่อเรา: ที่ตั้ง, เบอร์โทร, แผนที่",
+  mainMenu: "เกี่ยวกับ สภ.: ประวัติความเป็นมา, วิสัยทัศน์ พันธกิจ, โครงสร้างองค์กร\nบริการประชาชน: แจ้งความออนไลน์, แจ้งเอกสารหาย, หนังสือรับรองความประพฤติ, ร้องเรียน/ร้องทุกข์, คู่มือการให้บริการประชาชน\nประเมิน ITA: OIT, แบบวัดการรับรู้ IIT, แบบวัดการรับรู้ EIT\nข้อมูลหน่วยงาน: สถิติคดี, ข้อมูลงบประมาณ, ข้อมูลบุคลากร, ทำเนียบผู้บังคับบัญชา\nข่าวสาร: ข่าวป้องกันปราบปราม, ข่าวอำนวยการ, ข่าวจราจร, ข่าวสืบสวน, ข่าวสอบสวน\nผลการปฏิบัติ: ผลการปฏิบัติงานประจำเดือน, รายงานประจำปี\nติดต่อเรา: ที่ตั้ง, เบอร์โทร, แผนที่",
 
   services: "แจ้งความออนไลน์, แจ้งเอกสารหาย, หนังสือรับรองความประพฤติ, ร้องเรียน/ร้องทุกข์"
 
@@ -250,13 +250,13 @@ const defaultDocumentData = {
 
 const defaultMenuFallbacks = {
 
-  "เกี่ยวกับ สภ.": ["ประวัติความเป็นมา", "วิสัยทัศน์ พันธกิจ", "โครงสร้างองค์กร", "ทำเนียบผู้บังคับบัญชา"],
+  "เกี่ยวกับ สภ.": ["ประวัติความเป็นมา", "วิสัยทัศน์ พันธกิจ", "โครงสร้างองค์กร"],
 
   "บริการประชาชน": ["แจ้งความออนไลน์", "แจ้งเอกสารหาย", "หนังสือรับรองความประพฤติ", "ร้องเรียน/ร้องทุกข์", "คู่มือการให้บริการประชาชน"],
 
   "ประเมิน ITA": ["OIT", "แบบวัดการรับรู้ IIT", "แบบวัดการรับรู้ EIT"],
 
-  "ข้อมูลหน่วยงาน": ["สถิติคดี", "ข้อมูลงบประมาณ", "ข้อมูลบุคลากร"],
+  "ข้อมูลหน่วยงาน": ["สถิติคดี", "ข้อมูลงบประมาณ", "ข้อมูลบุคลากร", "ทำเนียบผู้บังคับบัญชา"],
 
   "ข่าวสาร": ["ข่าวป้องกันปราบปราม", "ข่าวอำนวยการ", "ข่าวจราจร", "ข่าวสืบสวน", "ข่าวสอบสวน"],
 
@@ -1259,6 +1259,27 @@ function getDocumentData() {
           }
         }
 
+      }
+
+      if (merged.mainMenu) {
+        const menuMap = parseMainMenuMap(merged.mainMenu);
+        const aboutLabel = Object.keys(menuPageMap).find((label) => menuPageMap[label] === "about.html");
+        const organizationLabel = Object.keys(menuPageMap).find((label) => menuPageMap[label] === "organization.html");
+        const commandersItem = Object.keys(subMenuItemMap).find((item) => subMenuItemMap[item] === "about.html#commanders");
+
+        if (aboutLabel && organizationLabel && commandersItem) {
+          const aboutItems = String(menuMap[aboutLabel] || "").split(",").map((item) => item.trim()).filter(Boolean);
+          const organizationItems = String(menuMap[organizationLabel] || "").split(",").map((item) => item.trim()).filter(Boolean);
+          const wasInAbout = aboutItems.includes(commandersItem);
+          const missingFromOrganization = !organizationItems.includes(commandersItem);
+
+          if (wasInAbout || missingFromOrganization) {
+            menuMap[aboutLabel] = aboutItems.filter((item) => item !== commandersItem).join(", ");
+            menuMap[organizationLabel] = [...organizationItems, ...(missingFromOrganization ? [commandersItem] : [])].join(", ");
+            merged.mainMenu = buildMainMenuText(menuMap);
+            saveDocumentData(merged);
+          }
+        }
       }
 
       return merged;
@@ -3638,7 +3659,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const currentLabel = menuItemsMap[selectedKey] || "เกี่ยวกับ สภ.";
 
-      const selectedItems = String(parsed[currentLabel] || "")
+      const selectedItems = String(parsed[currentLabel] || defaultMenuFallbacks[currentLabel]?.join(", ") || "")
 
         .split(",")
 
@@ -4317,7 +4338,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const parsed = parseMainMenuMap(source.mainMenu || "");
 
-        const selectedItems = String(parsed[label] || "")
+        const selectedItems = String(parsed[label] || defaultMenuFallbacks[label]?.join(", ") || "")
 
           .split(",")
 
