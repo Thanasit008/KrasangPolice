@@ -88,15 +88,15 @@
           </div>
           <div class="admin-hero-stats">
             <div class="admin-hero-stat">
-              <strong>128</strong>
-              <span>เรื่องร้องเรียน</span>
+              <strong data-admin-stat="total">0</strong>
+              <span>รายการรายงาน</span>
             </div>
             <div class="admin-hero-stat">
-              <strong>96</strong>
+              <strong data-admin-stat="completed">0</strong>
               <span>เสร็จสิ้นแล้ว</span>
             </div>
             <div class="admin-hero-stat">
-              <strong>24</strong>
+              <strong data-admin-stat="news">0</strong>
               <span>ข่าวเผยแพร่</span>
             </div>
             <div class="admin-hero-stat admin-hero-stat--online">
@@ -114,20 +114,20 @@
     <section class="info-strip">
       <div class="container info-grid">
         <div class="info-card">
-          <span class="label">เรื่องร้องเรียน</span>
-          <strong>128</strong>
+          <span class="label">รายการรายงาน</span>
+          <strong data-admin-stat="total">0</strong>
         </div>
         <div class="info-card">
           <span class="label">เสร็จสิ้น</span>
-          <strong>96 <small style="font-size:0.9rem;color:var(--muted)">/ 74.4%</small></strong>
+          <strong><span data-admin-stat="completed">0</span> <small style="font-size:0.9rem;color:var(--muted)">/ <span data-admin-stat="completion-rate">0%</span></small></strong>
         </div>
         <div class="info-card">
           <span class="label">รออนุมัติ</span>
-          <strong>08</strong>
+          <strong data-admin-stat="pending">00</strong>
         </div>
         <div class="info-card">
           <span class="label">ข่าวสาร 30 วัน</span>
-          <strong>24</strong>
+          <strong data-admin-stat="news">0</strong>
         </div>
       </div>
     </section>
@@ -188,8 +188,8 @@
         <div class="admin-content" id="overview">
 
           <!-- SECTION: สถานการณ์ + แจ้งเตือน -->
-          <section class="panel-grid">
-            <div class="panel large-panel">
+          <section class="panel-grid" style="grid-template-columns:1fr;">
+            <div class="panel large-panel" hidden>
               <div class="panel-head">
                 <h3>สถานการณ์ในพื้นที่</h3>
                 <span class="pill neutral">เดือนนี้</span>
@@ -245,7 +245,7 @@
           </section>
 
           <!-- SECTION: สรุปรายงาน -->
-          <section class="panel" id="reportSettings">
+          <section class="panel" id="reportSettings" hidden>
             <div class="panel-head">
               <h3>สรุปข้อมูลรายงาน/ประกาศ</h3>
             </div>
@@ -618,7 +618,7 @@
 
 
           <!-- SECTION: ข่าวสาร + ผลการปฏิบัติ -->
-          <section class="bottom-grid" id="content">
+          <section class="bottom-grid" id="content" style="grid-template-columns:1fr;">
             <div class="panel">
               <div class="panel-head">
                 <div>
@@ -631,27 +631,27 @@
               <div class="news-stack"></div>
             </div>
 
-            <div class="panel" id="reports">
+            <div class="panel" id="reports" hidden>
               <div class="panel-head">
                 <div>
-                  <span class="mini-title">ผลงาน</span>
-                  <h3 style="margin:10px 0 0">ผลการปฏิบัติ</h3>
+                  <span class="mini-title">ข้อมูลจากรายการรายงาน/ประกาศ</span>
+                  <h3 style="margin:10px 0 0">สถานะการดำเนินงาน</h3>
                 </div>
-                <span class="pill neutral">เดือนนี้</span>
+                <span class="pill neutral">ข้อมูลปัจจุบัน</span>
               </div>
 
               <div class="report-metrics">
                 <div>
-                  <span>ความปลอดภัย</span>
-                  <strong>92%</strong>
+                  <span>รายการทั้งหมด</span>
+                  <strong data-admin-stat="total">0</strong>
                 </div>
                 <div>
-                  <span>อัตราการตอบสนอง</span>
-                  <strong>4.8h</strong>
+                  <span>เสร็จสิ้น / อนุมัติแล้ว</span>
+                  <strong><span data-admin-stat="completed">0</span> <small style="font-size:0.72em;color:var(--muted);">/ <span data-admin-stat="completion-rate">0%</span></small></strong>
                 </div>
                 <div>
-                  <span>ชุมชนเข้าร่วม</span>
-                  <strong>1,240</strong>
+                  <span>รออนุมัติ / พิจารณา</span>
+                  <strong data-admin-stat="pending">00</strong>
                 </div>
               </div>
             </div>
@@ -1092,7 +1092,7 @@
       </div>
     </div>
 
-    <script src="script.js?v=4.6"></script>
+    <script src="script.js?v=4.8"></script>
 
     <!-- Patch: wire ปุ่ม publishNewsButton2 ให้เปิด modal เดียวกัน -->
     <script>

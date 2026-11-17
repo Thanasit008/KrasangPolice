@@ -240,7 +240,7 @@ const defaultDocumentData = {
 
   mission: "มุ่งมั่นพิทักษ์สันติราษฎร์ ป้องกันและปราบปรามอาชญากรรม อำนวยความยุติธรรม โปร่งใส เป็นธรรมตามหลักธรรมาภิบาล เพื่อความปลอดภัยของประชาชนในพื้นที่อำเภอกระสังและผู้มาเยือนทุกท่าน",
 
-  mainMenu: "เกี่ยวกับ สภ.: ประวัติความเป็นมา, วิสัยทัศน์ พันธกิจ, โครงสร้างองค์กร\nบริการประชาชน: แจ้งความออนไลน์, แจ้งเอกสารหาย, หนังสือรับรองความประพฤติ, ร้องเรียน/ร้องทุกข์, คู่มือการให้บริการประชาชน\nประเมิน ITA: OIT, แบบวัดการรับรู้ IIT, แบบวัดการรับรู้ EIT\nข้อมูลหน่วยงาน: สถิติคดี, ข้อมูลงบประมาณ, ข้อมูลบุคลากร, ทำเนียบผู้บังคับบัญชา\nข่าวสาร: ข่าวป้องกันปราบปราม, ข่าวอำนวยการ, ข่าวจราจร, ข่าวสืบสวน, ข่าวสอบสวน\nผลการปฏิบัติ: ผลการปฏิบัติงานประจำเดือน, รายงานประจำปี\nติดต่อเรา: ที่ตั้ง, เบอร์โทร, แผนที่",
+  mainMenu: "เกี่ยวกับ สภ.: ประวัติความเป็นมา, วิสัยทัศน์ พันธกิจ, โครงสร้างองค์กร\nบริการประชาชน: แจ้งความออนไลน์, แจ้งเอกสารหาย, หนังสือรับรองความประพฤติ, ร้องเรียน/ร้องทุกข์, คู่มือการให้บริการประชาชน, ชำระค่าปรับออนไลน์\nประเมิน ITA: OIT, แบบวัดการรับรู้ IIT, แบบวัดการรับรู้ EIT\nข้อมูลหน่วยงาน: สถิติคดี, ข้อมูลงบประมาณ, ข้อมูลบุคลากร, ทำเนียบผู้บังคับบัญชา\nข่าวสาร: ข่าวป้องกันปราบปราม, ข่าวอำนวยการ, ข่าวจราจร, ข่าวสืบสวน, ข่าวสอบสวน\nผลการปฏิบัติ: ผลการปฏิบัติงานประจำเดือน, รายงานประจำปี\nติดต่อเรา: ที่ตั้ง, เบอร์โทร, แผนที่",
 
   services: "แจ้งความออนไลน์, แจ้งเอกสารหาย, หนังสือรับรองความประพฤติ, ร้องเรียน/ร้องทุกข์"
 
@@ -252,7 +252,7 @@ const defaultMenuFallbacks = {
 
   "เกี่ยวกับ สภ.": ["ประวัติความเป็นมา", "วิสัยทัศน์ พันธกิจ", "โครงสร้างองค์กร"],
 
-  "บริการประชาชน": ["แจ้งความออนไลน์", "แจ้งเอกสารหาย", "หนังสือรับรองความประพฤติ", "ร้องเรียน/ร้องทุกข์", "คู่มือการให้บริการประชาชน"],
+  "บริการประชาชน": ["แจ้งความออนไลน์", "แจ้งเอกสารหาย", "หนังสือรับรองความประพฤติ", "ร้องเรียน/ร้องทุกข์", "คู่มือการให้บริการประชาชน", "ชำระค่าปรับออนไลน์"],
 
   "ประเมิน ITA": ["OIT", "แบบวัดการรับรู้ IIT", "แบบวัดการรับรู้ EIT"],
 
@@ -357,6 +357,8 @@ const subMenuItemMap = {
   "ร้องเรียน/ร้องทุกข์": "services.html#complaint",
 
   "คู่มือการให้บริการประชาชน": "services.html#service-guide",
+
+  "ชำระค่าปรับออนไลน์": "services.html#fine-payment",
 
   "ขอใช้เสียง": "services.html#permits",
 
@@ -752,6 +754,8 @@ function getNewsData() {
 function saveNewsData(data) {
 
   storage.setItem(NEWS_STORAGE_KEY, JSON.stringify(data));
+
+  renderAdminDashboardStats();
 
 }
 
@@ -1263,6 +1267,17 @@ function getDocumentData() {
 
       if (merged.mainMenu) {
         const menuMap = parseMainMenuMap(merged.mainMenu);
+        const servicesLabel = Object.keys(menuPageMap).find((label) => menuPageMap[label] === "services.html");
+        const finePaymentItem = Object.keys(subMenuItemMap).find((item) => subMenuItemMap[item] === "services.html#fine-payment");
+        if (servicesLabel && finePaymentItem) {
+          const serviceItems = String(menuMap[servicesLabel] || "").split(",").map((item) => item.trim()).filter(Boolean);
+          if (!serviceItems.includes(finePaymentItem)) {
+            menuMap[servicesLabel] = [...serviceItems, finePaymentItem].join(", ");
+            merged.mainMenu = buildMainMenuText(menuMap);
+            saveDocumentData(merged);
+          }
+        }
+
         const aboutLabel = Object.keys(menuPageMap).find((label) => menuPageMap[label] === "about.html");
         const organizationLabel = Object.keys(menuPageMap).find((label) => menuPageMap[label] === "organization.html");
         const commandersItem = Object.keys(subMenuItemMap).find((item) => subMenuItemMap[item] === "about.html#commanders");
@@ -1354,6 +1369,8 @@ const pageContentMetadata = {
       { id: "complaint", label: "ร้องเรียน / ร้องทุกข์" },
 
       { id: "permits", label: "อนุญาตใช้เสียง / โดรน" },
+
+      { id: "fine-payment", label: "ชำระค่าปรับออนไลน์" },
 
       { id: "service-guide", label: "คู่มือการให้บริการประชาชน" }
 
@@ -2218,6 +2235,91 @@ function saveReportData(data) {
 
   storage.setItem(REPORT_STORAGE_KEY, JSON.stringify(data));
 
+  renderAdminDashboardStats();
+
+}
+
+
+function parseThaiNewsDate(value) {
+
+  if (!value) return null;
+
+  const directDate = new Date(value);
+
+  if (!Number.isNaN(directDate.getTime())) return directDate;
+
+  const match = String(value).trim().match(/^(\d{1,2})\s+([^\s]+)\s+(\d{4})$/u);
+
+  if (!match) return null;
+
+  const monthAliases = [
+    ["ม.ค.", "มกราคม"], ["ก.พ.", "กุมภาพันธ์"], ["มี.ค.", "มีนาคม"], ["เม.ย.", "เมษายน"],
+    ["พ.ค.", "พฤษภาคม"], ["มิ.ย.", "มิถุนายน"], ["ก.ค.", "กรกฎาคม"], ["ส.ค.", "สิงหาคม"],
+    ["ก.ย.", "กันยายน"], ["ต.ค.", "ตุลาคม"], ["พ.ย.", "พฤศจิกายน"], ["ธ.ค.", "ธันวาคม"]
+  ];
+
+  const monthToken = match[2];
+  const monthIndex = monthAliases.findIndex((aliases) => aliases.some((alias) => monthToken === alias || monthToken === alias.replace(/\.$/, "")));
+
+  if (monthIndex < 0) return null;
+
+  let year = Number(match[3]);
+
+  if (year > 2400) year -= 543;
+
+  const parsed = new Date(year, monthIndex, Number(match[1]));
+
+  return Number.isNaN(parsed.getTime()) ? null : parsed;
+
+}
+
+
+function renderAdminDashboardStats() {
+
+  const statNodes = document.querySelectorAll("[data-admin-stat]");
+
+  if (!statNodes.length) return;
+
+  const entries = getReportData().flatMap((category) => category.entries || []);
+
+  const completedStatuses = [reportStatuses[2], "เสร็จสิ้น", "เสร็จสิ้นแล้ว"];
+
+  const pendingStatuses = [reportStatuses[0], reportStatuses[1], reportStatuses[3]];
+
+  const completed = entries.filter((entry) => completedStatuses.includes(String(entry.status || "").trim())).length;
+
+  const pending = entries.filter((entry) => pendingStatuses.includes(String(entry.status || "").trim())).length;
+
+  const now = new Date();
+
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+
+  const cutoff = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 29);
+
+  const newsCount = getNewsData().filter((item) => {
+    const publishedAt = parseThaiNewsDate(item.publishedAt || item.date);
+
+    return publishedAt && publishedAt >= cutoff && publishedAt < today;
+
+  }).length;
+
+  const percentage = entries.length ? ((completed / entries.length) * 100).toFixed(1) : "0.0";
+
+  const values = {
+    total: String(entries.length),
+    completed: String(completed),
+    "completion-rate": `${percentage}%`,
+    pending: String(pending).padStart(2, "0"),
+    news: String(newsCount)
+  };
+
+  statNodes.forEach((node) => {
+    const value = values[node.dataset.adminStat];
+
+    if (value !== undefined) node.textContent = value;
+
+  });
+
 }
 
 
@@ -3043,6 +3145,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   renderReportCards();
 
+  renderAdminDashboardStats();
+
   renderServices();
   renderCommanderCards();
 
@@ -3060,6 +3164,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const refreshPublicContent = () => {
 
     renderReportCards();
+
+    renderAdminDashboardStats();
 
     renderServices();
     renderCommanderCards();
