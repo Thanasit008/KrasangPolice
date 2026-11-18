@@ -1083,6 +1083,17 @@
               <label><span>อุบัติเหตุปีก่อน (ครั้ง) สำหรับคำนวณ % เปลี่ยนแปลง</span><input type="number" min="0" step="1" id="crimeStatTrafficPrevious" placeholder="กรอกจำนวนปีก่อน" /></label>
             </div>
           </div>
+          <div id="aboutFactsEditor" class="crime-stats-admin-editor" hidden>
+            <p class="crime-stats-admin-hint">แก้ไขป้ายกำกับและข้อมูลทั้ง 3 ช่องได้ที่นี่ โดยรูปแบบการ์ดบนหน้าเว็บจะคงเดิม</p>
+            <div class="crime-stats-admin-grid">
+              <label><span>หัวข้อช่องที่ 1</span><input id="aboutFactLabel1" type="text" /></label>
+              <label><span>ข้อมูลช่องที่ 1</span><input id="aboutFactValue1" type="text" /></label>
+              <label><span>หัวข้อช่องที่ 2</span><input id="aboutFactLabel2" type="text" /></label>
+              <label><span>ข้อมูลช่องที่ 2</span><input id="aboutFactValue2" type="text" /></label>
+              <label><span>หัวข้อช่องที่ 3</span><input id="aboutFactLabel3" type="text" /></label>
+              <label><span>ข้อมูลช่องที่ 3</span><input id="aboutFactValue3" type="text" /></label>
+            </div>
+          </div>
           <label id="pageContentEditBodyField" hidden><span>เนื้อหา</span><textarea id="pageContentEditBody" rows="12"></textarea></label>
           <div class="modal-actions">
             <button type="button" class="btn btn-secondary" data-close-modal="pageContentEditModal">ยกเลิก</button>
@@ -1092,7 +1103,7 @@
       </div>
     </div>
 
-    <script src="script.js?v=4.8"></script>
+    <script src="script.js?v=5.1"></script>
 
     <!-- Patch: wire ปุ่ม publishNewsButton2 ให้เปิด modal เดียวกัน -->
     <script>

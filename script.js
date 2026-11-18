@@ -242,6 +242,8 @@ const defaultDocumentData = {
 
   mainMenu: "เกี่ยวกับ สภ.: ประวัติความเป็นมา, วิสัยทัศน์ พันธกิจ, โครงสร้างองค์กร\nบริการประชาชน: แจ้งความออนไลน์, แจ้งเอกสารหาย, หนังสือรับรองความประพฤติ, ร้องเรียน/ร้องทุกข์, คู่มือการให้บริการประชาชน, ชำระค่าปรับออนไลน์\nประเมิน ITA: OIT, แบบวัดการรับรู้ IIT, แบบวัดการรับรู้ EIT\nข้อมูลหน่วยงาน: สถิติคดี, ข้อมูลงบประมาณ, ข้อมูลบุคลากร, ทำเนียบผู้บังคับบัญชา\nข่าวสาร: ข่าวป้องกันปราบปราม, ข่าวอำนวยการ, ข่าวจราจร, ข่าวสืบสวน, ข่าวสอบสวน\nผลการปฏิบัติ: ผลการปฏิบัติงานประจำเดือน, รายงานประจำปี\nติดต่อเรา: ที่ตั้ง, เบอร์โทร, แผนที่",
 
+  menuMigrationVersion: 2,
+
   services: "แจ้งความออนไลน์, แจ้งเอกสารหาย, หนังสือรับรองความประพฤติ, ร้องเรียน/ร้องทุกข์"
 
 };
@@ -342,7 +344,7 @@ const subMenuItemMap = {
 
   "โครงสร้างองค์กร": "about.html#structure",
 
-  "ทำเนียบผู้บังคับบัญชา": "about.html#commanders",
+  "ทำเนียบผู้บังคับบัญชา": "commanders.html",
 
 
 
@@ -1280,7 +1282,7 @@ function getDocumentData() {
 
         const aboutLabel = Object.keys(menuPageMap).find((label) => menuPageMap[label] === "about.html");
         const organizationLabel = Object.keys(menuPageMap).find((label) => menuPageMap[label] === "organization.html");
-        const commandersItem = Object.keys(subMenuItemMap).find((item) => subMenuItemMap[item] === "about.html#commanders");
+        const commandersItem = Object.keys(subMenuItemMap).find((item) => subMenuItemMap[item] === "commanders.html");
 
         if (aboutLabel && organizationLabel && commandersItem) {
           const aboutItems = String(menuMap[aboutLabel] || "").split(",").map((item) => item.trim()).filter(Boolean);
@@ -1294,6 +1296,20 @@ function getDocumentData() {
             merged.mainMenu = buildMainMenuText(menuMap);
             saveDocumentData(merged);
           }
+        }
+
+        if (Number(cached.menuMigrationVersion || 0) < 2) {
+          const organizationLabel = Object.keys(menuPageMap).find((label) => menuPageMap[label] === "organization.html");
+          const defaultOrganizationItems = organizationLabel ? (defaultMenuFallbacks[organizationLabel] || []) : [];
+
+          if (organizationLabel && defaultOrganizationItems.length) {
+            const organizationItems = String(menuMap[organizationLabel] || "").split(",").map((item) => item.trim()).filter(Boolean);
+            menuMap[organizationLabel] = [...defaultOrganizationItems.filter((item) => !organizationItems.includes(item)), ...organizationItems].join(", ");
+            merged.mainMenu = buildMainMenuText(menuMap);
+          }
+
+          merged.menuMigrationVersion = 2;
+          saveDocumentData(merged);
         }
       }
 
@@ -1513,6 +1529,167 @@ function normalizeSectionOverride(value) {
   }
 
   return { title: "", body: "" };
+
+}
+
+
+function getMarkupTextLines(markup = "") {
+
+  const withBreaks = String(markup)
+    .replace(/<br\s*\/?\s*>/gi, "\n")
+    .replace(/<\/(?:p|div|li|h[1-6]|span|strong|small|em|a|label|td|th)\s*>/gi, "\n");
+
+  const holder = document.createElement("div");
+
+  holder.innerHTML = withBreaks;
+
+  return (holder.textContent || "").split(/\r?\n+/).map((line) => line.trim()).filter(Boolean);
+
+}
+
+
+function replaceFirstMarkupText(markup, oldText, newText) {
+
+  if (!oldText || oldText === newText) return markup;
+
+  const escapedOld = escapeHtml(oldText);
+
+  const escapedNew = escapeHtml(newText);
+
+  const textIndex = markup.indexOf(escapedOld);
+
+  if (textIndex >= 0) return `${markup.slice(0, textIndex)}${escapedNew}${markup.slice(textIndex + escapedOld.length)}`;
+
+  const holder = document.createElement("div");
+
+  holder.innerHTML = markup;
+
+  const walker = document.createTreeWalker(holder, NodeFilter.SHOW_TEXT);
+
+  let node;
+
+  while ((node = walker.nextNode())) {
+
+    const index = node.nodeValue.indexOf(oldText);
+
+    if (index >= 0) {
+
+      node.nodeValue = `${node.nodeValue.slice(0, index)}${newText}${node.nodeValue.slice(index + oldText.length)}`;
+
+      return holder.innerHTML;
+
+    }
+
+  }
+
+  return markup;
+
+}
+
+
+function mergeEditedTextIntoMarkup(templateHtml, sourceText, editedText) {
+
+  const sourceLines = String(sourceText || "").split(/\r?\n+/).map((line) => line.trim()).filter(Boolean);
+
+  const editedLines = String(editedText || "").split(/\r?\n+/).map((line) => line.trim()).filter(Boolean);
+
+  const rows = sourceLines.length + 1;
+
+  const cols = editedLines.length + 1;
+
+  const lcs = Array.from({ length: rows }, () => Array(cols).fill(0));
+
+  for (let i = sourceLines.length - 1; i >= 0; i -= 1) {
+
+    for (let j = editedLines.length - 1; j >= 0; j -= 1) {
+
+      lcs[i][j] = sourceLines[i] === editedLines[j]
+        ? 1 + lcs[i + 1][j + 1]
+        : Math.max(lcs[i + 1][j], lcs[i][j + 1]);
+
+    }
+
+  }
+
+  const edits = [];
+
+  const additions = [];
+
+  let i = 0;
+
+  let j = 0;
+
+  while (i < sourceLines.length || j < editedLines.length) {
+
+    if (i < sourceLines.length && j < editedLines.length && sourceLines[i] === editedLines[j]) {
+
+      i += 1;
+
+      j += 1;
+
+    } else if (i < sourceLines.length && j < editedLines.length && lcs[i + 1][j] === lcs[i][j + 1]) {
+
+      edits.push([sourceLines[i], editedLines[j]]);
+
+      i += 1;
+
+      j += 1;
+
+    } else if (j < editedLines.length && (i >= sourceLines.length || lcs[i][j + 1] > lcs[i + 1][j])) {
+
+      additions.push(editedLines[j]);
+
+      j += 1;
+
+    } else if (i < sourceLines.length) {
+
+      edits.push([sourceLines[i], ""]);
+
+      i += 1;
+
+    }
+
+  }
+
+  let result = String(templateHtml || "");
+
+  edits.forEach(([oldText, newText]) => {
+
+    result = replaceFirstMarkupText(result, oldText, newText);
+
+  });
+
+  if (additions.length) {
+
+    result += additions.map((line) => `<p>${escapeHtml(line)}</p>`).join("");
+
+  }
+
+  return result;
+
+}
+
+
+function markupStructureScore(markup = "") {
+
+  const holder = document.createElement("div");
+
+  holder.innerHTML = String(markup || "");
+
+  return holder.querySelectorAll("[class], [style], table, ul, ol, figure, img, iframe").length;
+
+}
+
+
+function restoreLostMarkup(templateHtml, editedHtml) {
+
+  const templateScore = markupStructureScore(templateHtml);
+
+  const editedScore = markupStructureScore(editedHtml);
+
+  if (templateScore < 2 || editedScore >= templateScore * 0.45) return editedHtml;
+
+  return mergeEditedTextIntoMarkup(templateHtml, getMarkupTextLines(templateHtml).join("\n"), getMarkupTextLines(editedHtml).join("\n"));
 
 }
 
@@ -1746,6 +1923,10 @@ function applyPageContentOverrides() {
         return (holder.textContent || "").replace(/\s+/g, "");
       };
       if (plainText(override.body) === plainText(defaultSection.innerHTML)) bodyHtml = defaultSection.innerHTML;
+    }
+
+    if (override.body && sectionId !== "crime-stats") {
+      bodyHtml = restoreLostMarkup(defaultSection.innerHTML, bodyHtml);
     }
 
     if (sectionId === "crime-stats" && bodyHtml && !bodyHtml.includes("crime-stat-card")) {
@@ -4180,10 +4361,23 @@ document.addEventListener("DOMContentLoaded", () => {
   async function loadPageContentEditor(pageKey = pageContentSelect?.value || "about") {
     if (!pageContentTitleInput || !pageContentDescriptionInput || !pageContentSectionList) return;
     const saved = getPageContentData()[pageKey] || {};
-    const template = Object.keys(saved).length ? saved : await fetchPageContentTemplate(pageKey);
-    const sections = template.sections || {};
+    const baseTemplate = await fetchPageContentTemplate(pageKey);
+    const hasSavedContent = Object.keys(saved).length > 0;
+    const template = hasSavedContent ? saved : baseTemplate;
+    const sections = { ...(template.sections || {}) };
     const meta = pageContentMetadata[pageKey];
     if (!meta) return;
+
+    if (hasSavedContent && baseTemplate.sections) {
+      meta.sections.forEach(({ id }) => {
+        if (id === "crime-stats" || !baseTemplate.sections[id] || !sections[id]) return;
+        const baseSection = normalizeSectionOverride(baseTemplate.sections[id]);
+        const savedSection = normalizeSectionOverride(sections[id]);
+        if (baseSection.body && savedSection.body) {
+          sections[id] = { ...savedSection, body: restoreLostMarkup(baseSection.body, savedSection.body) };
+        }
+      });
+    }
 
     pageContentTitleInput.value = template.pageTitle || "";
     pageContentDescriptionInput.value = template.pageDescription || "";
@@ -4243,6 +4437,7 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("pageContentEditHeadingField").hidden = false;
     document.getElementById("pageContentEditDescriptionField").hidden = false;
     document.getElementById("crimeStatsEditor").hidden = true;
+    document.getElementById("aboutFactsEditor").hidden = true;
     document.getElementById("pageContentEditBodyField").hidden = true;
     document.getElementById("pageContentEditHeading").value = pageContentTitleInput.value;
     document.getElementById("pageContentEditDescription").value = pageContentDescriptionInput.value;
@@ -4257,15 +4452,27 @@ document.addEventListener("DOMContentLoaded", () => {
     const bodyPreview = card.querySelector(".page-content-summary-copy p").textContent === "ยังไม่มีเนื้อหา"
       ? ""
       : card.querySelector(".page-content-summary-copy p").textContent;
-    pageContentEditTarget = { type: "section", id, card, originalBody: bodyPreview };
+    const bodyInput = card.querySelector(`textarea[name="section-body-${id}"]`);
+    pageContentEditTarget = { type: "section", id, card, originalBody: bodyPreview, originalHtml: bodyInput?.value || "" };
     document.getElementById("pageContentEditTitle").textContent = `แก้ไขเนื้อหา: ${card.querySelector(".page-content-summary-copy strong").textContent}`;
     document.getElementById("pageContentEditHeadingField").hidden = false;
     document.getElementById("pageContentEditDescriptionField").hidden = true;
     const isCrimeStats = id === "crime-stats";
+    const isAboutHistory = id === "history";
     document.getElementById("crimeStatsEditor").hidden = !isCrimeStats;
+    document.getElementById("aboutFactsEditor").hidden = !isAboutHistory;
     document.getElementById("pageContentEditBodyField").hidden = isCrimeStats;
     document.getElementById("pageContentEditHeading").value = card.querySelector(`input[name="section-title-${id}"]`).value;
     document.getElementById("pageContentEditBody").value = bodyPreview;
+    if (isAboutHistory) {
+      const holder = document.createElement("div");
+      holder.innerHTML = bodyInput?.value || "";
+      const factCards = [...holder.querySelectorAll('div[style*="background:#f8fbff"]')].slice(0, 3);
+      factCards.forEach((factCard, index) => {
+        document.getElementById(`aboutFactLabel${index + 1}`).value = factCard.querySelector("span")?.textContent.trim() || "";
+        document.getElementById(`aboutFactValue${index + 1}`).value = factCard.querySelector("strong")?.textContent.trim() || "";
+      });
+    }
     if (isCrimeStats) {
       const statsField = card.querySelector(`input[name="section-stats-${id}"]`);
       let stats = {};
@@ -4319,8 +4526,31 @@ document.addEventListener("DOMContentLoaded", () => {
         card.querySelector(`input[name="section-stats-${id}"]`).value = JSON.stringify(stats);
         const preview = `คดีอุกฉกรรจ์ ${stats.violent} · คดีทรัพย์ ${stats.propertyArrested}/${stats.propertyTotal} จับกุม · ยาเสพติด ${stats.drugProsecuted}/${stats.drugTotal} ดำเนินคดี · อุบัติเหตุ ${stats.trafficCurrent} ครั้ง${stats.trafficPrevious === null ? "" : ` (ปีก่อน ${stats.trafficPrevious} ครั้ง)`}`;
         card.querySelector(".page-content-summary-copy p").textContent = preview;
+      } else if (id === "history") {
+        const bodyField = card.querySelector(`textarea[name="section-body-${id}"]`);
+        let updatedHtml = pageContentEditTarget.originalHtml;
+        if (text !== pageContentEditTarget.originalBody) {
+          updatedHtml = mergeEditedTextIntoMarkup(updatedHtml, pageContentEditTarget.originalBody, text);
+        }
+        const holder = document.createElement("div");
+        holder.innerHTML = updatedHtml;
+        const factCards = [...holder.querySelectorAll('div[style*="background:#f8fbff"]')].slice(0, 3);
+        factCards.forEach((factCard, index) => {
+          const label = document.getElementById(`aboutFactLabel${index + 1}`).value.trim();
+          const value = document.getElementById(`aboutFactValue${index + 1}`).value.trim();
+          const labelNode = factCard.querySelector("span");
+          const valueNode = factCard.querySelector("strong");
+          if (labelNode) labelNode.textContent = label;
+          if (valueNode) valueNode.textContent = value;
+        });
+        bodyField.value = holder.innerHTML;
+        card.querySelector(".page-content-summary-copy p").textContent = getMarkupTextLines(holder.innerHTML).join(" ") || "ยังไม่มีเนื้อหา";
       } else if (text !== pageContentEditTarget.originalBody) {
-        card.querySelector(`textarea[name="section-body-${id}"]`).value = text.split(/\n{2,}/).filter(Boolean).map((paragraph) => `<p>${escapeHtml(paragraph).replace(/\n/g, "<br>")}</p>`).join("");
+        card.querySelector(`textarea[name="section-body-${id}"]`).value = mergeEditedTextIntoMarkup(
+          pageContentEditTarget.originalHtml,
+          pageContentEditTarget.originalBody,
+          text
+        );
         card.querySelector(".page-content-summary-copy p").textContent = text || "ยังไม่มีเนื้อหา";
       }
       card.querySelector(".page-content-summary-copy strong").textContent = heading;
