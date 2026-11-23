@@ -338,11 +338,11 @@ const subMenuItemMap = {
 
   // เกี่ยวกับ สภ.
 
-  "ประวัติความเป็นมา": "about.html#history",
+  "ประวัติความเป็นมา": "about-history.html",
 
-  "วิสัยทัศน์ พันธกิจ": "about.html#vision",
+  "วิสัยทัศน์ พันธกิจ": "about-vision.html",
 
-  "โครงสร้างองค์กร": "about.html#structure",
+  "โครงสร้างองค์กร": "about-structure.html",
 
   "ทำเนียบผู้บังคับบัญชา": "commanders.html",
 
@@ -350,21 +350,21 @@ const subMenuItemMap = {
 
   // บริการประชาชน
 
-  "แจ้งความออนไลน์": "services.html#online-report",
+  "แจ้งความออนไลน์": "service-online-report.html",
 
-  "แจ้งเอกสารหาย": "services.html#lost-document",
+  "แจ้งเอกสารหาย": "service-lost-document.html",
 
-  "หนังสือรับรองความประพฤติ": "services.html#conduct-certificate",
+  "หนังสือรับรองความประพฤติ": "service-conduct-certificate.html",
 
-  "ร้องเรียน/ร้องทุกข์": "services.html#complaint",
+  "ร้องเรียน/ร้องทุกข์": "service-complaint.html",
 
-  "คู่มือการให้บริการประชาชน": "services.html#service-guide",
+  "คู่มือการให้บริการประชาชน": "service-guide.html",
 
-  "ชำระค่าปรับออนไลน์": "services.html#fine-payment",
+  "ชำระค่าปรับออนไลน์": "service-fine-payment.html",
 
-  "ขอใช้เสียง": "services.html#permits",
+  "ขอใช้เสียง": "service-permits.html",
 
-  "ขออนุญาตบินโดรน": "services.html#permits",
+  "ขออนุญาตบินโดรน": "service-permits.html",
 
 
 
@@ -845,17 +845,17 @@ function renderServices() {
 
   const serviceLinks = {
 
-    "แจ้งความออนไลน์": "services.html#online-report",
+    "แจ้งความออนไลน์": "service-online-report.html",
 
-    "แจ้งเอกสารหาย": "services.html#lost-document",
+    "แจ้งเอกสารหาย": "service-lost-document.html",
 
-    "หนังสือรับรองความประพฤติ": "services.html#conduct-certificate",
+    "หนังสือรับรองความประพฤติ": "service-conduct-certificate.html",
 
-    "ร้องเรียน/ร้องทุกข์": "services.html#complaint",
+    "ร้องเรียน/ร้องทุกข์": "service-complaint.html",
 
-    "ขอใช้เสียง": "services.html#permits",
+    "ขอใช้เสียง": "service-permits.html",
 
-    "ขออนุญาตบินโดรน": "services.html#permits"
+    "ขออนุญาตบินโดรน": "service-permits.html"
 
   };
 
@@ -1270,7 +1270,7 @@ function getDocumentData() {
       if (merged.mainMenu) {
         const menuMap = parseMainMenuMap(merged.mainMenu);
         const servicesLabel = Object.keys(menuPageMap).find((label) => menuPageMap[label] === "services.html");
-        const finePaymentItem = Object.keys(subMenuItemMap).find((item) => subMenuItemMap[item] === "services.html#fine-payment");
+        const finePaymentItem = Object.keys(subMenuItemMap).find((item) => subMenuItemMap[item] === "service-fine-payment.html");
         if (servicesLabel && finePaymentItem) {
           const serviceItems = String(menuMap[servicesLabel] || "").split(",").map((item) => item.trim()).filter(Boolean);
           if (!serviceItems.includes(finePaymentItem)) {
