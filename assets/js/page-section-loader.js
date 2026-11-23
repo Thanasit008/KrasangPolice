@@ -2,14 +2,16 @@ document.addEventListener("DOMContentLoaded", async () => {
   const page = document.body;
   const isServicePage = Boolean(page.dataset.serviceSection);
   const isItaPage = Boolean(page.dataset.itaSection);
-  const sectionId = page.dataset.aboutSection || page.dataset.serviceSection || page.dataset.itaSection;
+  const isOrganizationPage = Boolean(page.dataset.organizationSection);
+  const isPerformancePage = Boolean(page.dataset.performanceSection);
+  const sectionId = page.dataset.aboutSection || page.dataset.serviceSection || page.dataset.itaSection || page.dataset.organizationSection || page.dataset.performanceSection;
   const mount = document.getElementById("aboutSectionMount") || document.getElementById("serviceSectionMount") || document.getElementById("itaSectionMount");
   const pageError = document.getElementById("aboutSectionError") || document.getElementById("serviceSectionError") || document.getElementById("itaSectionError");
 
   if (!sectionId || !mount) return;
 
   try {
-    const sourcePage = isServicePage ? "services.html" : isItaPage ? "ita.html" : "about.html";
+    const sourcePage = isServicePage ? "services.html" : isItaPage ? "ita.html" : isOrganizationPage ? "organization.html" : isPerformancePage ? "performance.html" : "about.html";
     const response = await fetch(sourcePage, { cache: "no-store" });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const source = await response.text();
@@ -18,7 +20,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (!section) throw new Error("Section not found");
 
     mount.replaceChildren(section.cloneNode(true));
-    page.dataset.page = isServicePage ? "services" : isItaPage ? "ita" : "about";
+    page.dataset.page = isServicePage ? "services" : isItaPage ? "ita" : isOrganizationPage ? "organization" : isPerformancePage ? "performance" : "about";
 
     const siteScript = document.createElement("script");
     siteScript.src = "assets/js/script.js?v=5.4";

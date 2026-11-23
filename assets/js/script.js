@@ -380,35 +380,35 @@ const subMenuItemMap = {
 
   // ข้อมูลหน่วยงาน
 
-  "สถิติคดี": "organization.html#crime-stats",
+  "สถิติคดี": "organization-crime-stats.html",
 
-  "ข้อมูลงบประมาณ": "organization.html#budget",
+  "ข้อมูลงบประมาณ": "organization-budget.html",
 
-  "ข้อมูลบุคลากร": "organization.html#personnel",
+  "ข้อมูลบุคลากร": "organization-personnel.html",
 
 
 
   // ข่าวสาร (5 ข่าวหลัก)
 
-  "ข่าวป้องกันปราบปราม": "news.html?tag=ป้องกันปราบปราม",
+  "ข่าวป้องกันปราบปราม": "news-crime-prevention.html",
 
-  "ข่าวอำนวยการ": "news.html?tag=อำนวยการ",
+  "ข่าวอำนวยการ": "news-administration.html",
 
-  "ข่าวจราจร": "news.html?tag=จราจร",
+  "ข่าวจราจร": "news-traffic.html",
 
-  "ข่าวสืบสวน": "news.html?tag=สืบสวน",
+  "ข่าวสืบสวน": "news-investigation.html",
 
-  "ข่าวสอบสวน": "news.html?tag=สอบสวน",
+  "ข่าวสอบสวน": "news-inquiry.html",
 
-  "ป้องกันปราบปราม": "news.html?tag=ป้องกันปราบปราม",
+  "ป้องกันปราบปราม": "news-crime-prevention.html",
 
-  "อำนวยการ": "news.html?tag=อำนวยการ",
+  "อำนวยการ": "news-administration.html",
 
-  "จราจร": "news.html?tag=จราจร",
+  "จราจร": "news-traffic.html",
 
-  "สืบสวน": "news.html?tag=สืบสวน",
+  "สืบสวน": "news-investigation.html",
 
-  "สอบสวน": "news.html?tag=สอบสวน",
+  "สอบสวน": "news-inquiry.html",
 
   "ข่าวประชาสัมพันธ์": "news.html",
 
@@ -416,9 +416,9 @@ const subMenuItemMap = {
 
   // ผลการปฏิบัติ
 
-  "ผลการปฏิบัติงานประจำเดือน": "performance.html#monthly",
+  "ผลการปฏิบัติงานประจำเดือน": "performance-monthly.html",
 
-  "รายงานประจำปี": "performance.html#annual",
+  "รายงานประจำปี": "performance-annual.html",
 
 
 
@@ -2073,6 +2073,13 @@ function renderNewsCards() {
 
       .join("");
 
+    const categoryFilter = String(document.body.dataset.newsCategory || "").trim();
+    if (categoryFilter) {
+      container.querySelectorAll(".news-card").forEach((card) => {
+        const tag = card.dataset.category || "";
+        card.style.display = tag.includes(categoryFilter) || categoryFilter.includes(tag) ? "" : "none";
+      });
+    }
   });
 
 
