@@ -370,11 +370,11 @@ const subMenuItemMap = {
 
   // ประเมิน ITA
 
-  "OIT": "ita.html#oit",
+  "OIT": "ita-oit.html",
 
-  "แบบวัดการรับรู้ IIT": "ita.html#iit",
+  "แบบวัดการรับรู้ IIT": "ita-iit.html",
 
-  "แบบวัดการรับรู้ EIT": "ita.html#eit",
+  "แบบวัดการรับรู้ EIT": "ita-eit.html",
 
 
 
