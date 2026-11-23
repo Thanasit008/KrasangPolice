@@ -1,18 +1,24 @@
-# Krasang Police Station Website
+# เว็บไซต์สถานีตำรวจภูธรกระสัง
 
-Static website for Krasang Police Station.
+เว็บไซต์แบบ Static สำหรับสถานีตำรวจภูธรกระสัง
 
-## Project layout
+## โครงสร้างไฟล์
 
-- HTML pages stay in the repository root so the current static routes and menu URLs remain unchanged.
-- `assets/css/` contains the site stylesheet.
-- `assets/js/` contains the site behavior and section page loader.
-- `docs/` contains the current website content guide.
+- ไฟล์หน้าเว็บ HTML อยู่ที่โฟลเดอร์หลัก เพื่อให้ URL และลิงก์เมนูเดิมยังใช้งานได้
+- `assets/css/` เก็บไฟล์รูปแบบและการตกแต่งเว็บไซต์
+- `assets/js/` เก็บ JavaScript สำหรับการทำงานของเว็บไซต์และโหลดเนื้อหาหน้าแยก
+- `docs/` เก็บเอกสารและคู่มือเนื้อหาเว็บไซต์
 
-Content guide: [docs/krasang-police-content.md](docs/krasang-police-content.md).
+อ่านคู่มือเนื้อหาได้ที่ [docs/krasang-police-content.md](docs/krasang-police-content.md)
 
-Root-level `styles.css`, `script.js`, and `about-section-page.js` are small compatibility entry points for the existing HTML pages. Keep these files when updating the project structure.
+ไฟล์ `styles.css`, `script.js` และ `about-section-page.js` ที่โฟลเดอร์หลักเป็นไฟล์ทางเข้าสำรอง เพื่อให้หน้า HTML เดิมเรียกใช้ไฟล์ใน `assets/` ได้ ควรเก็บไฟล์เหล่านี้ไว้เมื่อปรับโครงสร้างโปรเจกต์
 
-## Run locally
+## วิธีเปิดเว็บไซต์ในเครื่อง
 
-From the repository root, run `python -m http.server 8000` and open `http://localhost:8000/`.
+เปิด Terminal ที่โฟลเดอร์หลักของโปรเจกต์ แล้วรันคำสั่ง:
+
+```bash
+python -m http.server 8000
+```
+
+จากนั้นเปิด [http://localhost:8000/](http://localhost:8000/) ในเบราว์เซอร์
