@@ -234,8 +234,6 @@ const defaultDocumentData = {
 
   stationName: "สถานีตำรวจภูธรกระสัง",
 
-  language: "TH ไทย",
-
   heroText: "กระสังเมืองปลอดภัย - ตำรวจกระสังพร้อมดูแล เคียงข้างคุณ 24 ชั่วโมง",
 
   mission: "มุ่งมั่นพิทักษ์สันติราษฎร์ ป้องกันและปราบปรามอาชญากรรม อำนวยความยุติธรรม โปร่งใส เป็นธรรมตามหลักธรรมาภิบาล เพื่อความปลอดภัยของประชาชนในพื้นที่อำเภอกระสังและผู้มาเยือนทุกท่าน",
@@ -3025,13 +3023,9 @@ function renderFooterData(data) {
       descEl.innerHTML = escapeHtml(f.desc).replace(/\n/g, "<br>");
     }
 
-    // 4. Emergency hotline link
-    const emLink = footerNode.querySelector(".footer-emergency-link");
-    if (emLink && f.emergency) {
-      emLink.textContent = f.emergency;
-      const numOnly = f.emergency.replace(/[^0-9]/g, "");
-      if (numOnly) emLink.href = `tel:${numOnly}`;
-    }
+    // 4. Emergency hotline text
+    const emText = footerNode.querySelector(".footer-emergency-text");
+    if (emText && f.emergency) emText.textContent = f.emergency;
 
     // 5. Address
     const addressEl = footerNode.querySelector(".footer-address-val");
@@ -3269,15 +3263,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 
-  const langLabel = document.getElementById("languageLabel");
-
-  if (langLabel) {
-
-    langLabel.textContent = `ภาษา: ${documentData.language || "TH ไทย"}`;
-
-  }
-
-
 
   const stationNameTitle = document.getElementById("stationNameTitle");
 
@@ -3383,15 +3368,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     }
 
-
-
-    const langLabel = document.getElementById("languageLabel");
-
-    if (langLabel) {
-
-      langLabel.textContent = `ภาษา: ${documentDataFresh.language || "TH ไทย"}`;
-
-    }
 
 
 
@@ -3928,8 +3904,6 @@ document.addEventListener("DOMContentLoaded", () => {
         if (field.name === "stationPhone") field.value = source.stationPhone;
 
         if (field.name === "stationName") field.value = source.stationName;
-
-        if (field.name === "language") field.value = source.language;
 
         if (field.name === "heroText") field.value = source.heroText;
 
@@ -4819,8 +4793,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
         stationName: String(formData.get("stationName") || "สถานีตำรวจภูธรกระสัง"),
 
-        language: String(formData.get("language") || "TH ไทย"),
-
         heroText: String(formData.get("heroText") || ""),
 
         mission: String(formData.get("mission") || "")
@@ -5489,28 +5461,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
   });
-
-
-
-  // Language button feedback
-
-  const languageButton = document.getElementById("languageLabel");
-
-  if (languageButton) {
-
-    languageButton.addEventListener("click", () => {
-
-      window.alert("ระบบรองรับภาษาไทยเป็นหลัก สำหรับภาษาอังกฤษ (English) กำลังอยู่ระหว่างการพัฒนา");
-
-    });
-
-  }
-
-
-
-  
-
-  // Wire up logo & station image inputs in modal
+// Wire up logo & station image inputs in modal
 
   const modalLogoFile = document.getElementById("modalLogoFileInput");
 

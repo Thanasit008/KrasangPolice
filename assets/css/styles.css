@@ -102,7 +102,6 @@ button {
 }
 
 .topbar-right a,
-.lang-btn,
 .staff-link {
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.12);
@@ -116,7 +115,6 @@ button {
 }
 
 .topbar-right a:hover,
-.lang-btn:hover,
 .staff-link:hover {
   background: rgba(255, 255, 255, 0.12);
   transform: translateY(-1px);
@@ -414,6 +412,20 @@ button {
 .btn-danger {
   background: linear-gradient(135deg, #ff696f, #d71e2b);
   color: var(--white);
+}
+
+.hero-emergency-info {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  padding: 0 26px;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.94);
+  color: #b4232c;
+  font-weight: 700;
+  box-shadow: none;
 }
 
 .btn-outline {
@@ -4755,13 +4767,8 @@ body.admin-body {
   border-radius: 8px;
   font-weight: 800;
   font-size: 0.95rem;
-  text-decoration: none;
-  transition: background 0.2s;
 }
 
-.em-number:hover {
-  background: #b91c1c;
-}
 
 .em-note {
   font-size: 0.75rem;
