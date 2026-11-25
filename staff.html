@@ -55,11 +55,11 @@
 
         <nav class="staff-nav" aria-label="เมนูจัดการ">
           <a href="#overview" class="staff-nav-link active" data-section="overview">ภาพรวม</a>
-          <a href="#station" class="staff-nav-link" data-section="station">ข้อมูลสถานี</a>
-          <a href="#footerManager" class="staff-nav-link" data-section="footerManager">ข้อมูลท้ายเว็บ</a>
-          <a href="#services" class="staff-nav-link" data-section="services">บริการประชาชน</a>
           <a href="#content" class="staff-nav-link" data-section="content">ข่าวสาร</a>
           <a href="#requests" class="staff-nav-link" data-section="requests">รายงาน</a>
+          <a href="#station" class="staff-nav-link" data-section="station">ข้อมูลสถานี</a>
+          <a href="#services" class="staff-nav-link" data-section="services">บริการประชาชน</a>
+          <a href="#footerManager" class="staff-nav-link" data-section="footerManager">ข้อมูลท้ายเว็บ</a>
         </nav>
 
         <div class="header-actions">
@@ -149,27 +149,16 @@
           </div>
 
           <nav class="sidebar-nav">
-            <a class="active" href="#overview">
-              <span>📊</span> ภาพรวม
-            </a>
-            <a href="#station">
-              <span>🏛️</span> ข้อมูลสถานี
-            </a>
-            <a href="#footerManager">
-              <span>🌐</span> ข้อมูลท้ายเว็บ &amp; ติดต่อ
-            </a>
-            <a href="#services">
-              <span>🤝</span> บริการประชาชน
-            </a>
-            <a href="#content">
-              <span>📰</span> ข่าวสาร
-            </a>
-            <a href="#requests">
-              <span>📋</span> รายงาน/ประกาศ
-            </a>
-            <a href="#settings">
-              <span>⚙️</span> ตั้งค่า
-            </a>
+            <a class="active" href="#overview"><span>📊</span> ภาพรวม</a>
+            <a href="#content"><span>📰</span> ข่าวสาร</a>
+            <a href="#requests"><span>📋</span> รายงาน/ประกาศ</a>
+            <a href="#documentReport"><span>🗂️</span> ข้อมูลหลัก</a>
+            <a href="#documentMenuReport"><span>🧭</span> เมนูย่อย</a>
+            <a href="#pageContentManager"><span>✏️</span> แก้ไขเนื้อหาเมนู</a>
+            <a href="#station"><span>🏛️</span> ข้อมูลสถานี</a>
+            <a href="#services"><span>🤝</span> บริการประชาชน</a>
+            <a href="#commandersManager"><span>👮</span> ทำเนียบผู้บังคับบัญชา</a>
+            <a href="#footerManager"><span>🌐</span> ข้อมูลท้ายเว็บ &amp; ติดต่อ</a>
           </nav>
 
           <div class="sidebar-card-mini">
@@ -186,6 +175,8 @@
 
         <!-- ── MAIN PANELS ──────────────────────── -->
         <div class="admin-content" id="overview">
+
+
 
           <!-- SECTION: สถานการณ์ + แจ้งเตือน -->
           <section class="panel-grid" style="grid-template-columns:1fr;">
@@ -225,6 +216,46 @@
                   <span>ข้อมูลภาคสนามต้องอัปเดตภายใน 24 ชม.</span>
                 </li>
               </ul>
+            </div>
+          </section>
+
+          <!-- SECTION: ข่าวสาร + ผลการปฏิบัติ -->
+          <section class="bottom-grid" id="content" style="grid-template-columns:1fr;">
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <span class="mini-title">ข่าวสาร</span>
+                  <h3 style="margin:10px 0 0">ข่าวประชาสัมพันธ์</h3>
+                </div>
+                <button id="publishNewsButton2" class="btn btn-primary small" type="button">📢 เผยแพร่ข่าว</button>
+              </div>
+
+              <div class="news-stack"></div>
+            </div>
+
+            <div class="panel" id="reports" hidden>
+              <div class="panel-head">
+                <div>
+                  <span class="mini-title">ข้อมูลจากรายการรายงาน/ประกาศ</span>
+                  <h3 style="margin:10px 0 0">สถานะการดำเนินงาน</h3>
+                </div>
+                <span class="pill neutral">ข้อมูลปัจจุบัน</span>
+              </div>
+
+              <div class="report-metrics">
+                <div>
+                  <span>รายการทั้งหมด</span>
+                  <strong data-admin-stat="total">0</strong>
+                </div>
+                <div>
+                  <span>เสร็จสิ้น / อนุมัติแล้ว</span>
+                  <strong><span data-admin-stat="completed">0</span> <small style="font-size:0.72em;color:var(--muted);">/ <span data-admin-stat="completion-rate">0%</span></small></strong>
+                </div>
+                <div>
+                  <span>รออนุมัติ / พิจารณา</span>
+                  <strong data-admin-stat="pending">00</strong>
+                </div>
+              </div>
             </div>
           </section>
 
@@ -613,45 +644,7 @@
           </section>
 
 
-          <!-- SECTION: ข่าวสาร + ผลการปฏิบัติ -->
-          <section class="bottom-grid" id="content" style="grid-template-columns:1fr;">
-            <div class="panel">
-              <div class="panel-head">
-                <div>
-                  <span class="mini-title">ข่าวสาร</span>
-                  <h3 style="margin:10px 0 0">ข่าวประชาสัมพันธ์</h3>
-                </div>
-                <button id="publishNewsButton2" class="btn btn-primary small" type="button">📢 เผยแพร่ข่าว</button>
-              </div>
 
-              <div class="news-stack"></div>
-            </div>
-
-            <div class="panel" id="reports" hidden>
-              <div class="panel-head">
-                <div>
-                  <span class="mini-title">ข้อมูลจากรายการรายงาน/ประกาศ</span>
-                  <h3 style="margin:10px 0 0">สถานะการดำเนินงาน</h3>
-                </div>
-                <span class="pill neutral">ข้อมูลปัจจุบัน</span>
-              </div>
-
-              <div class="report-metrics">
-                <div>
-                  <span>รายการทั้งหมด</span>
-                  <strong data-admin-stat="total">0</strong>
-                </div>
-                <div>
-                  <span>เสร็จสิ้น / อนุมัติแล้ว</span>
-                  <strong><span data-admin-stat="completed">0</span> <small style="font-size:0.72em;color:var(--muted);">/ <span data-admin-stat="completion-rate">0%</span></small></strong>
-                </div>
-                <div>
-                  <span>รออนุมัติ / พิจารณา</span>
-                  <strong data-admin-stat="pending">00</strong>
-                </div>
-              </div>
-            </div>
-          </section>
 
         </div><!-- /.admin-content -->
       </div><!-- /.admin-layout -->

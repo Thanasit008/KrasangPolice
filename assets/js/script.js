@@ -4963,9 +4963,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 
-      storage.setItem("krasang_staff_logged_in", "true");
+      sessionStorage.setItem("krasang_staff_logged_in", "true");
 
-      storage.setItem("krasang_staff_user", username);
+      sessionStorage.setItem("krasang_staff_user", username);
+
+      storage.removeItem("krasang_staff_logged_in");
+
+      storage.removeItem("krasang_staff_user");
 
       window.location.href = "staff.html";
 
@@ -4980,6 +4984,10 @@ document.addEventListener("DOMContentLoaded", () => {
   if (logoutButton) {
 
     logoutButton.addEventListener("click", () => {
+
+      sessionStorage.removeItem("krasang_staff_logged_in");
+
+      sessionStorage.removeItem("krasang_staff_user");
 
       storage.removeItem("krasang_staff_logged_in");
 
@@ -5587,11 +5595,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (document.body.dataset.page === "staff") {
 
-    const isLoggedIn = storage.getItem("krasang_staff_logged_in", "false") === "true";
+    const isLoggedIn = sessionStorage.getItem("krasang_staff_logged_in") === "true";
 
     const userNameEl = document.getElementById("staffUserName");
 
-    const user = storage.getItem("krasang_staff_user", "เจ้าหน้าที่");
+    const user = (sessionStorage.getItem("krasang_staff_user") || "เจ้าหน้าที่");
 
 
 
@@ -5612,16 +5620,6 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
 
-
-  if (document.body.dataset.page === "login") {
-
-    if (storage.getItem("krasang_staff_logged_in", "false") === "true") {
-
-      window.location.href = "staff.html";
-
-    }
-
-  }
 
 });
 
