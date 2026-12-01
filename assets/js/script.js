@@ -24,6 +24,8 @@ const storage = {
 
       localStorage.setItem(key, String(value));
 
+      window.KrasangBackend?.queueWrite(key, String(value));
+
       return true;
 
     } catch (error) {
@@ -55,6 +57,8 @@ const storage = {
   }
 
 };
+
+if (document.body?.dataset.page === "staff") document.body.style.visibility = "hidden";
 
 
 
@@ -3182,7 +3186,20 @@ function initFooterManager() {
 }
 
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
+
+  if (window.KrasangBackend) await window.KrasangBackend.ready;
+
+  if (document.body.dataset.page === "staff") {
+    const adminSession = await window.KrasangBackend?.getSession();
+    if (!adminSession || !window.KrasangBackend?.isAdmin()) {
+      window.location.replace("login.html");
+      return;
+    }
+    document.body.style.visibility = "visible";
+    const staffUserName = document.getElementById("staffUserName");
+    if (staffUserName) staffUserName.textContent = adminSession.email || "Admin";
+  }
 
   const homeInfoStrip = document.querySelector("main > .info-strip");
   const homeNews = document.querySelector("main > #news.news-section");
@@ -4927,52 +4944,25 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (loginForm) {
 
-    loginForm.addEventListener("submit", (event) => {
+    const emailLabel = loginForm.querySelector("#username")?.parentElement.querySelector("span");
+    if (emailLabel) emailLabel.textContent = "อีเมลผู้ดูแล";
 
+    loginForm.addEventListener("submit", async (event) => {
       event.preventDefault();
-
-
-
-      const username = document.getElementById("username").value.trim();
-
-      const password = document.getElementById("password").value.trim();
-
+      const email = document.getElementById("username").value.trim();
+      const password = document.getElementById("password").value;
       const message = document.getElementById("loginMessage");
-
-
-
-      const validUsername = ["admin", "krasangstaff", "staff"];
-
-      const validPassword = ["1234", "admin123", "krasang123"];
-
-
-
-      const isValid = validUsername.includes(username.toLowerCase()) && validPassword.includes(password);
-
-
-
-      if (!isValid) {
-
-        message.textContent = "ชื่อผู้ใช้งานหรือรหัสผ่านไม่ถูกต้อง";
-
+      message.textContent = "";
+      message.classList.remove("error");
+      try {
+        await window.KrasangBackend?.ready;
+        const { data } = await window.KrasangBackend.signIn(email, password);
+        sessionStorage.setItem("krasang_staff_user", data.user.email || email);
+        window.location.href = "staff.html";
+      } catch (error) {
+        message.textContent = error.message || "Invalid email or password.";
         message.classList.add("error");
-
-        return;
-
       }
-
-
-
-      sessionStorage.setItem("krasang_staff_logged_in", "true");
-
-      sessionStorage.setItem("krasang_staff_user", username);
-
-      storage.removeItem("krasang_staff_logged_in");
-
-      storage.removeItem("krasang_staff_user");
-
-      window.location.href = "staff.html";
-
     });
 
   }
@@ -4983,18 +4973,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (logoutButton) {
 
-    logoutButton.addEventListener("click", () => {
-
-      sessionStorage.removeItem("krasang_staff_logged_in");
-
+    logoutButton.addEventListener("click", async () => {
       sessionStorage.removeItem("krasang_staff_user");
-
-      storage.removeItem("krasang_staff_logged_in");
-
-      storage.removeItem("krasang_staff_user");
-
+      await window.KrasangBackend?.signOut();
       window.location.href = "login.html";
-
     });
 
   }
@@ -5212,7 +5194,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const title = String(formData.get("title") || "").trim();
 
-      const detail = String(formData.get("detail") || "เพิ่มจากเมนูหลัก").trim();
+      const detail = String(formData.get("detail") || "").trim();
 
       const status = String(formData.get("status") || "เปิด").trim();
 
@@ -5469,7 +5451,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
   });
-// Wire up logo & station image inputs in modal
+  // Wire up logo & station image inputs in modal
 
   const modalLogoFile = document.getElementById("modalLogoFileInput");
 
@@ -5590,34 +5572,6 @@ document.addEventListener("DOMContentLoaded", () => {
   // Initial branding apply
 
   applyStationBranding();
-
-
-
-  if (document.body.dataset.page === "staff") {
-
-    const isLoggedIn = sessionStorage.getItem("krasang_staff_logged_in") === "true";
-
-    const userNameEl = document.getElementById("staffUserName");
-
-    const user = (sessionStorage.getItem("krasang_staff_user") || "เจ้าหน้าที่");
-
-
-
-    if (userNameEl) {
-
-      userNameEl.textContent = user;
-
-    }
-
-
-
-    if (!isLoggedIn) {
-
-      window.location.href = "login.html";
-
-    }
-
-  }
 
 
 

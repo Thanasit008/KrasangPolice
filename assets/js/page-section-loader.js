@@ -22,10 +22,21 @@ document.addEventListener("DOMContentLoaded", async () => {
     mount.replaceChildren(section.cloneNode(true));
     page.dataset.page = isServicePage ? "services" : isItaPage ? "ita" : isOrganizationPage ? "organization" : isPerformancePage ? "performance" : "about";
 
-    const siteScript = document.createElement("script");
-    siteScript.src = "assets/js/script.js?v=5.4";
-    siteScript.onload = () => document.dispatchEvent(new Event("DOMContentLoaded"));
-    document.body.append(siteScript);
+    const loadScript = (src) => new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = src;
+      script.onload = resolve;
+      script.onerror = () => reject(new Error(`Unable to load ${src}`));
+      document.body.append(script);
+    });
+    await loadScript("assets/js/backend-config.js");
+    await loadScript("https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js");
+    await loadScript("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js");
+    await loadScript("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js");
+    await loadScript("assets/js/backend.js?v=2");
+    await window.KrasangBackend?.ready;
+    await loadScript("assets/js/script.js?v=5.5");
+    document.dispatchEvent(new Event("DOMContentLoaded"));
   } catch (error) {
     if (pageError) pageError.hidden = false;
     console.error("Unable to load the requested page section", error);
