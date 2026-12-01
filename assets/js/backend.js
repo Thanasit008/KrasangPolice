@@ -26,16 +26,14 @@
 
     async verifyAdmin(user) {
       if (!db || !user) return false;
-      const uidDoc = await db.collection("admins").doc(user.uid).get();
-      let allowed = uidDoc.exists;
-
-      if (!allowed) {
-        const emailDoc = await db.collection("admins").doc(`email_${(user.email || "").trim().toLowerCase()}`).get();
-        allowed = emailDoc.exists;
+      try {
+        const uidDoc = await db.collection("admins").doc(user.uid).get();
+        adminSession = uidDoc.exists;
+      } catch (error) {
+        console.error("ตรวจสอบสิทธิ์ผู้ดูแลไม่สำเร็จ", error);
+        adminSession = false;
       }
-
-      adminSession = allowed;
-      return allowed;
+      return adminSession;
     },
 
     async getSession() {

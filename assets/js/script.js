@@ -1955,7 +1955,7 @@ function applyPageContentOverrides() {
           const start = match.index + match[0].length;
           const end = labels[index + 1]?.index ?? flattened.length;
           const detail = flattened.slice(start, end).trim();
-          const value = detail.match(/^\d[\d,.]*\s*(?:คดี|ครั้ง)/)?.[0] || "";
+          const value = detail.match(/^\d[\d,]*\s*(?:คดี|ครั้ง)/)?.[0] || "";
           groups.push({ label: match[0], value, status: detail.slice(value.length).trim() });
         });
       }
@@ -4960,7 +4960,16 @@ document.addEventListener("DOMContentLoaded", async () => {
         sessionStorage.setItem("krasang_staff_user", data.user.email || email);
         window.location.href = "staff.html";
       } catch (error) {
-        message.textContent = error.message || "Invalid email or password.";
+        const errorMessages = {
+          "auth/invalid-credential": "อีเมลหรือรหัสผ่านไม่ถูกต้อง",
+          "auth/user-not-found": "ไม่พบชื่อผู้ใช้งานนี้ใน Firebase Authentication",
+          "auth/wrong-password": "รหัสผ่านไม่ถูกต้อง",
+          "auth/invalid-email": "รูปแบบอีเมลไม่ถูกต้อง",
+          "auth/too-many-requests": "พยายามเข้าสู่ระบบบ่อยเกินไป กรุณารอสักครู่",
+          "auth/network-request-failed": "เชื่อมต่อ Firebase ไม่ได้ กรุณาตรวจสอบอินเทอร์เน็ต",
+          "auth/user-disabled": "บัญชีผู้ใช้นี้ถูกปิดใช้งาน"
+        };
+        message.textContent = errorMessages[error.code] || error.message || "ชื่อผู้ใช้งานหรือรหัสผ่านไม่ถูกต้อง";
         message.classList.add("error");
       }
     });
