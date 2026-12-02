@@ -1,0 +1,4 @@
+node_modules/
+content-data.json
+content-data.json.tmp
+.env
