@@ -29,13 +29,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       script.onerror = () => reject(new Error(`Unable to load ${src}`));
       document.body.append(script);
     });
-    await loadScript("assets/js/backend-config.js");
-    await loadScript("https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js");
-    await loadScript("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js");
-    await loadScript("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js");
-    await loadScript("assets/js/backend.js?v=2");
-    await window.KrasangBackend?.ready;
-    await loadScript("assets/js/script.js?v=5.5");
+    await loadScript("assets/js/script.js?v=6.0");
     document.dispatchEvent(new Event("DOMContentLoaded"));
   } catch (error) {
     if (pageError) pageError.hidden = false;

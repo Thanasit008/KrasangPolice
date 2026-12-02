@@ -2016,7 +2016,6 @@ function getNewsTagClass(tag = "") {
   if (tag.includes("จับกุม")) return "tag-arrest";
 
   return "tag-general";
-
 }
 
 
@@ -4192,7 +4191,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
 
 
-  async function loadPageContentEditor(pageKey = pageContentSelect?.value || "about") {
+  async function loadPageContentEditor(pageKey) {
 
     if (!pageContentTitleInput || !pageContentDescriptionInput || !pageContentSectionList) return;
 
@@ -4401,7 +4400,7 @@ document.addEventListener("DOMContentLoaded", async () => {
           if (markers.length > 1) return markers.map((match, index) => {
             const end = markers[index + 1]?.index ?? flat.length;
             const detail = flat.slice(match.index + match[0].length, end).trim();
-            const value = detail.match(/^\d[\d,.]*\s*(?:คดี|ครั้ง)/)?.[0] || "";
+            const value = detail.match(/^\d[\d,]*\s*(?:คดี|ครั้ง)/)?.[0] || "";
             return [match[0], value, detail.slice(value.length).trim()].filter(Boolean).join("\n");
           }).join("\n\n");
         }
@@ -4962,11 +4961,11 @@ document.addEventListener("DOMContentLoaded", async () => {
       } catch (error) {
         const errorMessages = {
           "auth/invalid-credential": "อีเมลหรือรหัสผ่านไม่ถูกต้อง",
-          "auth/user-not-found": "ไม่พบชื่อผู้ใช้งานนี้ใน Firebase Authentication",
+          "auth/user-not-found": "ไม่พบชื่อผู้ใช้งานนี้",
           "auth/wrong-password": "รหัสผ่านไม่ถูกต้อง",
           "auth/invalid-email": "รูปแบบอีเมลไม่ถูกต้อง",
           "auth/too-many-requests": "พยายามเข้าสู่ระบบบ่อยเกินไป กรุณารอสักครู่",
-          "auth/network-request-failed": "เชื่อมต่อ Firebase ไม่ได้ กรุณาตรวจสอบอินเทอร์เน็ต",
+          "auth/network-request-failed": "ไม่สามารถเชื่อมต่อระบบได้ กรุณาตรวจสอบอินเทอร์เน็ต",
           "auth/user-disabled": "บัญชีผู้ใช้นี้ถูกปิดใช้งาน"
         };
         message.textContent = errorMessages[error.code] || error.message || "ชื่อผู้ใช้งานหรือรหัสผ่านไม่ถูกต้อง";
