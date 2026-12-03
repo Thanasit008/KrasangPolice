@@ -34,14 +34,25 @@
         adminSession = false;
         return false;
       }
-      try {
-        await request("/api/session");
-        adminSession = true;
-      } catch (_) {
-        sessionStorage.removeItem(tokenKey);
-        adminSession = false;
+
+      for (let attempt = 0; attempt < 3; attempt += 1) {
+        try {
+          await request("/api/session");
+          adminSession = true;
+          return true;
+        } catch (error) {
+          if (error.status === 401 || error.status === 403) {
+            sessionStorage.removeItem(tokenKey);
+            sessionStorage.removeItem("krasang_staff_user");
+            adminSession = false;
+            return false;
+          }
+          if (attempt < 2) await new Promise(resolve => setTimeout(resolve, 350 * (attempt + 1)));
+        }
       }
-      return adminSession;
+
+      adminSession = true;
+      return true;
     },
 
     async getSession() {
@@ -51,8 +62,15 @@
       try {
         const data = await request("/api/session");
         return data.user;
-      } catch (_) {
-        return null;
+      } catch (error) {
+        if (error.status === 401 || error.status === 403) {
+          sessionStorage.removeItem(tokenKey);
+          sessionStorage.removeItem("krasang_staff_user");
+          adminSession = false;
+          return null;
+        }
+        const email = sessionStorage.getItem("krasang_staff_user");
+        return email ? { email } : null;
       }
     },
 
