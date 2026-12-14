@@ -322,7 +322,7 @@ const menuPageMap = {
 
   "บริการประชาชน": "services.html",
 
-  "ประเมิน ITA": "ita.html",
+  "ประเมิน ITA": "ita-2569.html",
 
   "ข้อมูลหน่วยงาน": "organization.html",
 
@@ -656,7 +656,7 @@ function renderMainNavigation() {
 
         .map((item) => {
 
-          const subHref = item === "ITA 2569" ? "ita.html" : (subMenuItemMap[item] || (mainHref + '#' + encodeURIComponent(item)));
+          const subHref = item === "ITA 2569" ? "ita-2569.html" : (subMenuItemMap[item] || (mainHref + '#' + encodeURIComponent(item)));
 
           return `<li><a href="${subHref}">${escapeHtml(item)}</a></li>`;
 
