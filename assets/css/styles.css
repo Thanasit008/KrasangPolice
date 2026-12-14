@@ -304,6 +304,7 @@ button {
 .nav-item.ita-nav .dropdown a {
   color: var(--gold);
   font-weight: 700;
+  font-weight: 700;
 }
 
 .nav-item.ita-nav .dropdown a:hover {
@@ -5312,6 +5313,7 @@ body.admin-body {
 
 .dropdown a {
   color: var(--gold);
+  font-weight: 700;
 }
 
 .dropdown a:hover {
