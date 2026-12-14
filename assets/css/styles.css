@@ -279,7 +279,7 @@ button {
 }
 
 .nav-item.ita-nav > a {
-  color: var(--gold);
+  color: rgba(255, 255, 255, 0.9);
   background: transparent;
   border-color: transparent;
   box-shadow: none;
@@ -5320,7 +5320,7 @@ body.admin-body {
 }
 
 .nav-item.ita-nav > a {
-  color: var(--gold);
+  color: rgba(255, 255, 255, 0.9);
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 12px;
