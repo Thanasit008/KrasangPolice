@@ -322,7 +322,7 @@ const menuPageMap = {
 
   "บริการประชาชน": "services.html",
 
-  "ประเมิน ITA": "ita-2569.html",
+  "ประเมิน ITA": "ita.html",
 
   "ข้อมูลหน่วยงาน": "organization.html",
 
