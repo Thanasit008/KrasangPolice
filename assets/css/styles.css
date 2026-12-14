@@ -5056,3 +5056,66 @@ body.admin-body {
 .page-submenu-grid-two {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
 }
+
+/* ITA 2569 standards and indicator list */
+.ita-standard-page .container {
+  width: min(930px, calc(100% - 32px));
+}
+
+.ita-standard-section + .ita-standard-section {
+  margin-top: 18px;
+}
+
+.ita-standard-title {
+  display: grid;
+  place-items: center;
+  min-height: 96px;
+  margin: 0;
+  padding: 20px 24px;
+  background: linear-gradient(100deg, #e8e8e8 0%, #b2c0c9 100%);
+  color: #240707;
+  font-size: clamp(1.2rem, 2.3vw, 1.55rem);
+  font-weight: 800;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.ita-standard-list {
+  margin: 34px 0 38px;
+  padding-left: 48px;
+  color: #3d0c0c;
+  font-size: 1.12rem;
+  line-height: 1.8;
+}
+
+.ita-standard-list li {
+  padding-left: 2px;
+}
+
+.ita-standard-list ul {
+  margin: 2px 0 4px;
+  padding-left: 48px;
+}
+
+.ita-standard-list a {
+  color: #8b1e24;
+  text-decoration: none;
+}
+
+.ita-standard-list a:hover,
+.ita-standard-list a:focus-visible {
+  color: #3d0c0c;
+  text-decoration: underline;
+}
+
+@media (max-width: 640px) {
+  .ita-standard-title {
+    min-height: 76px;
+    padding: 16px;
+  }
+
+  .ita-standard-list,
+  .ita-standard-list ul {
+    padding-left: 30px;
+  }
+}

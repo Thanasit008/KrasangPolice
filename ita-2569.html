@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=6.3" />
+    <link rel="stylesheet" href="styles.css?v=6.4" />
   </head>
   <body data-page="ita-2569">
     <div class="topbar">
@@ -62,116 +62,80 @@
       </div>
     </section>
 
-    <main class="page-main">
-      <div class="container">
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-bottom:24px;">
-          <a href="ita-oit.html" class="content-box" style="text-decoration:none;"><h2 class="content-box-title"><span class="icon-badge">📊</span><span>การเปิดเผยข้อมูล OIT</span></h2><p>ข้อมูลการดำเนินงานตามเกณฑ์เปิดเผยข้อมูลสาธารณะ</p><strong>ดูข้อมูล OIT →</strong></a>
-          <a href="ita-iit.html" class="content-box" style="text-decoration:none;"><h2 class="content-box-title"><span class="icon-badge">📝</span><span>แบบวัดการรับรู้ IIT</span></h2><p>สำหรับเจ้าหน้าที่และบุคลากรภายในหน่วยงาน</p><strong>ดูข้อมูล IIT →</strong></a>
-          <a href="ita-eit.html" class="content-box" style="text-decoration:none;"><h2 class="content-box-title"><span class="icon-badge">🌐</span><span>แบบวัดการรับรู้ EIT</span></h2><p>สำหรับประชาชนผู้มารับบริการ</p><strong>ดูข้อมูล EIT →</strong></a>
-        </div>
-        <div hidden>
-        <!-- Anchor Navigation Tabs -->
-        <div class="page-anchor-bar">
-          <a href="#oit" class="anchor-link">📊 การเปิดเผยข้อมูล OIT</a>
-          <a href="#iit" class="anchor-link">📝 แบบวัดภายใน IIT</a>
-          <a href="#eit" class="anchor-link">🌐 แบบวัดภายนอก EIT</a>
-        </div>
+    <main class="page-main ita-standard-page">
+  <div class="container">
+    <section class="ita-standard-section" id="basic-info">
+      <h2 class="ita-standard-title">ข้อมูลพื้นฐาน</h2>
+      <ul class="ita-standard-list">
+        <li><a href="commanders.html">ข้อมูลผู้บริหาร</a></li>
+        <li><a href="about-structure.html">โครงสร้างและอำนาจหน้าที่</a></li>
+        <li><a href="ita-oit.html">กฎหมายที่เกี่ยวข้อง</a>
+          <ul>
+            <li><a href="ita-oit.html">แนวปฏิบัติในการจับหรือค้น</a></li>
+            <li><a href="ita-oit.html">มาตรการป้องกันการแทรกแซงการใช้ดุลยพินิจ</a></li>
+            <li><a href="ita-oit.html">แนวทางปฏิบัติในการใช้ดุลยพินิจไม่รับคำร้องทุกข์ในคดีอาญา</a></li>
+            <li><a href="ita-oit.html">แนวปฏิบัติในการสอบปากคำของพนักงานสอบสวน</a></li>
+            <li><a href="ita-oit.html">สิทธิของผู้เสียหายหรือเหยื่ออาชญากรรมและสิทธิผู้ต้องหา</a></li>
+          </ul>
+        </li>
+        <li><a href="news.html">การประชาสัมพันธ์และการปฏิสัมพันธ์ข้อมูล</a></li>
+      </ul>
+    </section>
 
-        <!-- 1. OIT -->
-        <section class="content-box" id="oit" data-page-content-section="oit">
-          <h2 class="content-box-title">
-            <span class="icon-badge">📊</span>
-            <span>การเปิดเผยข้อมูลสาธารณะ (Open Data Integrity and Transparency Assessment: OIT)</span>
-          </h2>
-          <p>สภ.กระสัง เปิดเผยข้อมูลการดำเนินงาน 43 ตัวชี้วัดตามเกณฑ์สำนักงาน ป.ป.ช. เพื่อความโปร่งใสและตรวจสอบได้</p>
-          
-          <div style="overflow-x:auto;margin-top:20px;">
-            <table class="oit-table">
-              <thead>
-                <tr>
-                  <th style="width:100px;">รหัส</th>
-                  <th>รายการข้อมูลตามเกณฑ์ประเมิน OIT</th>
-                  <th style="width:180px;">หมวดหมู่</th>
-                  <th style="width:120px;">สถานะ</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><span class="oit-badge">O1</span></td>
-                  <td><a href="about-structure.html" class="oit-link">โครงสร้างและการจัดองค์กร สภ.กระสัง</a></td>
-                  <td>ข้อมูลพื้นฐาน</td>
-                  <td><span class="status-chip status-approved">เผยแพร่แล้ว</span></td>
-                </tr>
-                <tr>
-                  <td><span class="oit-badge">O2</span></td>
-                  <td><a href="commanders.html" class="oit-link">ข้อมูลผู้บริหารและทำเนียบผู้บังคับบัญชา</a></td>
-                  <td>ข้อมูลพื้นฐาน</td>
-                  <td><span class="status-chip status-approved">เผยแพร่แล้ว</span></td>
-                </tr>
-                <tr>
-                  <td><span class="oit-badge">O3</span></td>
-                  <td><a href="about-vision.html" class="oit-link">อำนาจหน้าที่ตามกฎหมาย วิสัยทัศน์ และพันธกิจ</a></td>
-                  <td>ข้อมูลพื้นฐาน</td>
-                  <td><span class="status-chip status-approved">เผยแพร่แล้ว</span></td>
-                </tr>
-                <tr>
-                  <td><span class="oit-badge">O14</span></td>
-                  <td><a href="organization.html#budget" class="oit-link">แผนการจัดซื้อจัดจ้างและแผนการใช้จ่ายงบประมาณ</a></td>
-                  <td>การบริหารงบประมาณ</td>
-                  <td><span class="status-chip status-approved">เผยแพร่แล้ว</span></td>
-                </tr>
-                <tr>
-                  <td><span class="oit-badge">O18</span></td>
-                  <td><a href="services.html" class="oit-link">คู่มือหรือมาตรฐานการให้บริการประชาชน</a></td>
-                  <td>การให้บริการ</td>
-                  <td><span class="status-chip status-approved">เผยแพร่แล้ว</span></td>
-                </tr>
-                <tr>
-                  <td><span class="oit-badge">O19</span></td>
-                  <td><a href="organization.html#crime-stats" class="oit-link">ข้อมูลเชิงสถิติการให้บริการและสถิติคดี</a></td>
-                  <td>การให้บริการ</td>
-                  <td><span class="status-chip status-approved">เผยแพร่แล้ว</span></td>
-                </tr>
-                <tr>
-                  <td><span class="oit-badge">O24</span></td>
-                  <td><a href="service-complaint.html" class="oit-link">ช่องทางการรับเรื่องร้องเรียนการทุจริตและประพฤติมิชอบ</a></td>
-                  <td>การป้องกันทุจริต</td>
-                  <td><span class="status-chip status-approved">เผยแพร่แล้ว</span></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
+    <section class="ita-standard-section" id="administration">
+      <h2 class="ita-standard-title">การบริหารงาน</h2>
+      <ul class="ita-standard-list">
+        <li><a href="performance.html">ผลการปฏิบัติงานของแต่ละสายงาน</a></li>
+        <li><a href="organization-personnel.html">คู่มือการปฏิบัติงานสำหรับเจ้าหน้าที่</a></li>
+        <li><a href="service-guide.html">คู่มือการให้บริการประชาชน</a></li>
+        <li><a href="services.html">E-Service</a></li>
+        <li><a href="organization-crime-stats.html">สถิติผลการดำเนินงาน</a></li>
+        <li><a href="organization.html">ข้อมูลคณะกรรมการตรวจสอบและติดตามการบริหารงานตำรวจ (กต.ตร.) ของสถานีตำรวจ</a></li>
+      </ul>
+    </section>
 
-        <!-- 2. IIT & EIT Survey links -->
-        <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(320px, 1fr));gap:24px;">
-          <!-- IIT -->
-          <section class="content-box" id="iit" data-page-content-section="iit" style="margin-bottom:0;">
-            <h2 class="content-box-title">
-              <span class="icon-badge">📝</span>
-              <span>แบบวัด IIT (เจ้าหน้าที่ภายใน)</span>
-            </h2>
-            <p>สำหรับข้าราชการตำรวจและบุคลากรสังกัด สภ.กระสัง ที่ปฏิบัติงานตั้งแต่ 1 ปีขึ้นไป ร่วมทำแบบวัดการรับรู้ผู้มีส่วนได้ส่วนเสียภายใน</p>
-            <div style="margin-top:20px;">
-              <a href="https://itas.nacc.go.th" target="_blank" rel="noopener" class="btn btn-primary full">เข้าสู่ระบบทำแบบวัด IIT ↗</a>
-            </div>
-          </section>
+    <section class="ita-standard-section" id="budget">
+      <h2 class="ita-standard-title">การบริหารเงินงบประมาณ</h2>
+      <ul class="ita-standard-list">
+        <li><a href="organization-budget.html">ข้อมูลกองทุนเพื่อการสืบสวน สอบสวน การป้องกัน และปราบปรามการกระทำความผิดทางอาญา</a></li>
+        <li><a href="organization-budget.html">สรุปผลการจัดซื้อจัดจ้างรายเดือน</a></li>
+        <li><a href="organization-budget.html">ประกาศต่างๆ เกี่ยวกับการจัดซื้อจัดจ้าง</a></li>
+        <li><a href="organization-budget.html">แผนการใช้จ่ายงบประมาณและการรายงานผล</a></li>
+      </ul>
+    </section>
 
-          <!-- EIT -->
-          <section class="content-box" id="eit" data-page-content-section="eit" style="margin-bottom:0;">
-            <h2 class="content-box-title">
-              <span class="icon-badge">🌐</span>
-              <span>แบบวัด EIT (ประชาชนภายนอก)</span>
-            </h2>
-            <p>ขอเชิญประชาชนผู้มารับบริการ ณ สภ.กระสัง ร่วมประเมินความพึงพอใจและความโปร่งใส เพื่อการพัฒนาบริการให้ดียิ่งขึ้น</p>
-            <div style="margin-top:20px;">
-              <a href="https://itas.nacc.go.th" target="_blank" rel="noopener" class="btn btn-gold-solid full">ร่วมทำแบบประเมิน EIT สำหรับประชาชน ↗</a>
-            </div>
-          </section>
-        </div>
-        </div>
-      </div>
-    </main>
+    <section class="ita-standard-section" id="personnel">
+      <h2 class="ita-standard-title">การบริหารและพัฒนาทรัพยากรบุคคล</h2>
+      <ul class="ita-standard-list">
+        <li><a href="organization-personnel.html">หลักเกณฑ์การบริหารและพัฒนากำลังพล</a></li>
+      </ul>
+    </section>
+
+    <section class="ita-standard-section" id="complaints">
+      <h2 class="ita-standard-title">การจัดการเรื่องร้องเรียนการทุจริต</h2>
+      <ul class="ita-standard-list">
+        <li><a href="service-complaint.html">ช่องทางการแจ้งเรื่องร้องเรียนการทุจริตและข้อมูลเชิงสถิติเรื่องร้องเรียนการทุจริต</a></li>
+      </ul>
+    </section>
+
+    <section class="ita-standard-section" id="anti-corruption">
+      <h2 class="ita-standard-title">การดำเนินการเพื่อป้องกันการทุจริต</h2>
+      <ul class="ita-standard-list">
+        <li><a href="ita-oit.html">ประกาศนโยบายต่อต้านการรับสินบน (Anti-Bribery Policy) และการมีส่วนร่วมของหัวหน้าสถานีตำรวจ</a></li>
+        <li><a href="ita-oit.html">การประเมินความเสี่ยงการทุจริต</a></li>
+        <li><a href="ita-oit.html">การรายงานผลการดำเนินการเพื่อจัดการความเสี่ยงการทุจริต</a></li>
+      </ul>
+    </section>
+
+    <section class="ita-standard-section" id="integrity-measures">
+      <h2 class="ita-standard-title">มาตรการภายในเพื่อส่งเสริมคุณธรรมและความโปร่งใส</h2>
+      <ul class="ita-standard-list">
+        <li><a href="ita-oit.html">มาตรการยกระดับคุณธรรมและความโปร่งใสภายในหน่วยงาน</a></li>
+        <li><a href="ita-oit.html">การรายงานผลการดำเนินการตามมาตรการยกระดับคุณธรรมและความโปร่งใสภายในหน่วยงาน</a></li>
+      </ul>
+    </section>
+  </div>
+</main>
 
             <footer class="site-footer">
       <div class="container footer-content">
