@@ -278,6 +278,38 @@ button {
   background: #f7e9e8;
 }
 
+.nav-item.ita-nav > a {
+  color: var(--gold);
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.nav-item.ita-nav:hover > a,
+.nav-item.ita-nav:focus-within > a {
+  color: var(--gold);
+  background: transparent;
+  border-color: transparent;
+  transform: none;
+}
+
+.nav-item.ita-nav .dropdown {
+  top: 100%;
+  min-width: 190px;
+  padding: 8px 14px;
+  background: #4b0e12;
+  border-radius: 0 0 10px 10px;
+}
+
+.nav-item.ita-nav .dropdown a {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.nav-item.ita-nav .dropdown a:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+}
 .header-actions {
   display: flex;
   align-items: center;
@@ -1601,6 +1633,8 @@ th {
     align-items: flex-start;
   }
 }
+
+.menu-toggle {
   display: none;
   width: 44px;
   height: 44px;

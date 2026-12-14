@@ -640,6 +640,9 @@ function renderMainNavigation() {
         .filter(Boolean);
 
       const menuItems = values.length ? values : defaultMenuFallbacks[label] || [];
+      const isItaMenu = label === "\u0e1b\u0e23\u0e30\u0e40\u0e21\u0e34\u0e19 ITA";
+      const displayLabel = isItaMenu ? "\u0e21\u0e32\u0e15\u0e23\u0e10\u0e32\u0e19 ITA" : label;
+      const displayMenuItems = isItaMenu ? ["ITA 2569"] : menuItems;
 
 
 
@@ -649,11 +652,11 @@ function renderMainNavigation() {
 
 
 
-      const dropdownHtml = menuItems
+      const dropdownHtml = displayMenuItems
 
         .map((item) => {
 
-          const subHref = subMenuItemMap[item] || (mainHref + '#' + encodeURIComponent(item));
+          const subHref = item === "ITA 2569" ? "ita.html" : (subMenuItemMap[item] || (mainHref + '#' + encodeURIComponent(item)));
 
           return `<li><a href="${subHref}">${escapeHtml(item)}</a></li>`;
 
@@ -665,9 +668,9 @@ function renderMainNavigation() {
 
       return `
 
-        <li class="nav-item has-menu ${isCurrentActive ? 'active-nav' : ''}">
+        <li class="nav-item has-menu ${isCurrentActive ? 'active-nav' : ''} ${isItaMenu ? 'ita-nav' : ''}">
 
-          <a href="${mainHref}">${escapeHtml(label)}</a>
+          <a href="${mainHref}">${escapeHtml(displayLabel)}</a>
 
           <ul class="dropdown">${dropdownHtml}</ul>
 
