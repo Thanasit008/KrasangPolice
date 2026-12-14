@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=6.4" />
+    <link rel="stylesheet" href="styles.css?v=6.5" />
   </head>
   <body data-page="ita-2569">
     <div class="topbar">
@@ -49,90 +49,67 @@
       </div>
     </header>
 
-    <section class="page-banner">
-      <div class="page-banner-overlay"></div>
-      <div class="container page-banner-content">
-        <div class="breadcrumb">
-          <a href="index.html">หน้าแรก</a>
-          <span class="breadcrumb-sep">/</span>
-          <span class="breadcrumb-current">ITA 2569</span>
-        </div>
-        <h1 class="page-title">การประเมินคุณธรรมและความโปร่งใส (ITA) ประจำปี 2569</h1>
-        <p class="page-desc">รวบรวมข้อมูลการดำเนินงานและการเปิดเผยข้อมูลตามเกณฑ์ ITA ประจำปี 2569 ของสถานีตำรวจภูธรกระสัง</p>
+    <section class="ita-hero">
+  <div class="ita-hero-inner">
+    <div class="ita-logo-strip" aria-label="ITA 2569 สถานีตำรวจภูธรกระสัง">
+      <span class="ita-logo-wordmark">IT<span>A</span></span>
+      <span class="ita-logo-divider"></span>
+      <span class="ita-station-mark">สภ.</span>
+      <span class="ita-station-name">KRASANG POLICE STATION</span>
+    </div>
+    <h1>มาตรฐาน ITA</h1>
+    <div class="ita-hero-year">2026</div>
+    <p>การประเมินคุณธรรมและความโปร่งใสในการดำเนินงานของ <strong>สถานีตำรวจภูธรกระสัง</strong><br>ประจำปีงบประมาณ พ.ศ. 2569</p>
+    <div class="ita-hero-actions">
+      <a class="ita-button ita-button-primary" href="#oit">เตรียมความพร้อม <span aria-hidden="true">→</span></a>
+      <button class="ita-button ita-button-outline" type="button" onclick="window.print()">ดาวน์โหลดเอกสาร <span aria-hidden="true">⬇</span></button>
+    </div>
+  </div>
+</section>
+
+<main class="page-main ita-dashboard-page">
+  <div class="container ita-dashboard-container">
+    <section class="ita-dashboard-section" id="oit">
+      <h2 class="ita-dashboard-heading">การเปิดเผยข้อมูลสาธารณะ OIT</h2>
+      <div class="ita-dashboard-rule"></div>
+      <div class="ita-card-grid ita-card-grid-three">
+        <article class="ita-indicator-card">
+          <h3><span class="ita-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span><span class="ita-card-number">8.1</span><span>ข้อมูลพื้นฐาน</span></h3>
+          <ul><li><a href="commanders.html">ข้อมูลผู้บริหาร</a></li><li><a href="news.html">การประชาสัมพันธ์และการปฏิสัมพันธ์ข้อมูล</a></li></ul>
+        </article>
+        <article class="ita-indicator-card">
+          <h3><span class="ita-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.64 5.64l1.42 1.42m9.88 9.88 1.42 1.42m0-12.72-1.42 1.42m-9.88 9.88-1.42 1.42"/><circle cx="12" cy="12" r="5"/></svg></span><span class="ita-card-number">8.2</span><span>การบริหารงาน</span></h3>
+          <ul><li><a href="performance.html">ผลการปฏิบัติงานของแต่ละสายงาน</a></li><li><a href="organization-personnel.html">คู่มือการปฏิบัติงานสำหรับเจ้าหน้าที่</a></li><li><a href="service-guide.html">คู่มือการให้บริการประชาชน</a></li><li><a href="services.html">E-Service</a></li><li><a href="organization-crime-stats.html">สถิติผลการดำเนินงาน</a></li><li><a href="organization.html">ข้อมูลคณะกรรมการตรวจสอบและติดตามการบริหารงานตำรวจ (กต.ตร.) ของสถานีตำรวจ</a></li></ul>
+        </article>
+        <article class="ita-indicator-card">
+          <h3><span class="ita-card-icon ita-card-icon-text" aria-hidden="true">฿</span><span class="ita-card-number">8.3</span><span>การบริหารเงินงบประมาณ</span></h3>
+          <ul><li><a href="organization-budget.html">ข้อมูลกองทุนเพื่อการสืบสวน สอบสวน การป้องกัน และปราบปรามการกระทำความผิดทางอาญา</a></li><li><a href="organization-budget.html">แผนการใช้จ่ายงบประมาณและการรายงานผล</a></li><li><a href="organization-budget.html">สรุปผลการจัดซื้อจัดจ้างรายเดือน</a></li></ul>
+        </article>
+      </div>
+      <div class="ita-card-grid ita-card-grid-two">
+        <article class="ita-indicator-card">
+          <h3><span class="ita-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M17 8h4m-2-2v4m-2 5h4m-2-2v4"/></svg></span><span class="ita-card-number">8.4</span><span>การบริหารและพัฒนาทรัพยากรบุคคล</span></h3>
+          <ul><li><a href="organization-personnel.html">หลักเกณฑ์การบริหารและพัฒนากำลังพล</a></li></ul>
+        </article>
+        <article class="ita-indicator-card">
+          <h3><span class="ita-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></span><span class="ita-card-number">8.5</span><span>การจัดการเรื่องร้องเรียนการทุจริต</span></h3>
+          <ul><li><a href="service-complaint.html">ช่องทางการแจ้งเรื่องร้องเรียนการทุจริตและข้อมูลเชิงสถิติเรื่องร้องเรียนการทุจริต</a></li></ul>
+        </article>
       </div>
     </section>
 
-    <main class="page-main ita-standard-page">
-  <div class="container">
-    <section class="ita-standard-section" id="basic-info">
-      <h2 class="ita-standard-title">ข้อมูลพื้นฐาน</h2>
-      <ul class="ita-standard-list">
-        <li><a href="commanders.html">ข้อมูลผู้บริหาร</a></li>
-        <li><a href="about-structure.html">โครงสร้างและอำนาจหน้าที่</a></li>
-        <li><a href="ita-oit.html">กฎหมายที่เกี่ยวข้อง</a>
-          <ul>
-            <li><a href="ita-oit.html">แนวปฏิบัติในการจับหรือค้น</a></li>
-            <li><a href="ita-oit.html">มาตรการป้องกันการแทรกแซงการใช้ดุลยพินิจ</a></li>
-            <li><a href="ita-oit.html">แนวทางปฏิบัติในการใช้ดุลยพินิจไม่รับคำร้องทุกข์ในคดีอาญา</a></li>
-            <li><a href="ita-oit.html">แนวปฏิบัติในการสอบปากคำของพนักงานสอบสวน</a></li>
-            <li><a href="ita-oit.html">สิทธิของผู้เสียหายหรือเหยื่ออาชญากรรมและสิทธิผู้ต้องหา</a></li>
-          </ul>
-        </li>
-        <li><a href="news.html">การประชาสัมพันธ์และการปฏิสัมพันธ์ข้อมูล</a></li>
-      </ul>
-    </section>
-
-    <section class="ita-standard-section" id="administration">
-      <h2 class="ita-standard-title">การบริหารงาน</h2>
-      <ul class="ita-standard-list">
-        <li><a href="performance.html">ผลการปฏิบัติงานของแต่ละสายงาน</a></li>
-        <li><a href="organization-personnel.html">คู่มือการปฏิบัติงานสำหรับเจ้าหน้าที่</a></li>
-        <li><a href="service-guide.html">คู่มือการให้บริการประชาชน</a></li>
-        <li><a href="services.html">E-Service</a></li>
-        <li><a href="organization-crime-stats.html">สถิติผลการดำเนินงาน</a></li>
-        <li><a href="organization.html">ข้อมูลคณะกรรมการตรวจสอบและติดตามการบริหารงานตำรวจ (กต.ตร.) ของสถานีตำรวจ</a></li>
-      </ul>
-    </section>
-
-    <section class="ita-standard-section" id="budget">
-      <h2 class="ita-standard-title">การบริหารเงินงบประมาณ</h2>
-      <ul class="ita-standard-list">
-        <li><a href="organization-budget.html">ข้อมูลกองทุนเพื่อการสืบสวน สอบสวน การป้องกัน และปราบปรามการกระทำความผิดทางอาญา</a></li>
-        <li><a href="organization-budget.html">สรุปผลการจัดซื้อจัดจ้างรายเดือน</a></li>
-        <li><a href="organization-budget.html">ประกาศต่างๆ เกี่ยวกับการจัดซื้อจัดจ้าง</a></li>
-        <li><a href="organization-budget.html">แผนการใช้จ่ายงบประมาณและการรายงานผล</a></li>
-      </ul>
-    </section>
-
-    <section class="ita-standard-section" id="personnel">
-      <h2 class="ita-standard-title">การบริหารและพัฒนาทรัพยากรบุคคล</h2>
-      <ul class="ita-standard-list">
-        <li><a href="organization-personnel.html">หลักเกณฑ์การบริหารและพัฒนากำลังพล</a></li>
-      </ul>
-    </section>
-
-    <section class="ita-standard-section" id="complaints">
-      <h2 class="ita-standard-title">การจัดการเรื่องร้องเรียนการทุจริต</h2>
-      <ul class="ita-standard-list">
-        <li><a href="service-complaint.html">ช่องทางการแจ้งเรื่องร้องเรียนการทุจริตและข้อมูลเชิงสถิติเรื่องร้องเรียนการทุจริต</a></li>
-      </ul>
-    </section>
-
-    <section class="ita-standard-section" id="anti-corruption">
-      <h2 class="ita-standard-title">การดำเนินการเพื่อป้องกันการทุจริต</h2>
-      <ul class="ita-standard-list">
-        <li><a href="ita-oit.html">ประกาศนโยบายต่อต้านการรับสินบน (Anti-Bribery Policy) และการมีส่วนร่วมของหัวหน้าสถานีตำรวจ</a></li>
-        <li><a href="ita-oit.html">การประเมินความเสี่ยงการทุจริต</a></li>
-        <li><a href="ita-oit.html">การรายงานผลการดำเนินการเพื่อจัดการความเสี่ยงการทุจริต</a></li>
-      </ul>
-    </section>
-
-    <section class="ita-standard-section" id="integrity-measures">
-      <h2 class="ita-standard-title">มาตรการภายในเพื่อส่งเสริมคุณธรรมและความโปร่งใส</h2>
-      <ul class="ita-standard-list">
-        <li><a href="ita-oit.html">มาตรการยกระดับคุณธรรมและความโปร่งใสภายในหน่วยงาน</a></li>
-        <li><a href="ita-oit.html">การรายงานผลการดำเนินการตามมาตรการยกระดับคุณธรรมและความโปร่งใสภายในหน่วยงาน</a></li>
-      </ul>
+    <section class="ita-dashboard-section ita-prevention-section" id="anti-corruption">
+      <h2 class="ita-prevention-heading"><span class="ita-prevention-shield" aria-hidden="true"><svg viewBox="0 0 48 56"><path d="M24 2 45 10v15c0 14-8 23-21 29C11 48 3 39 3 25V10z"/><path class="shield-cut" d="M24 8v39c9-5 15-12 15-22V14z"/></svg></span>การป้องกันการทุจริต</h2>
+      <div class="ita-card-grid ita-card-grid-two">
+        <article class="ita-indicator-card">
+          <h3><span class="ita-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7h7l2 2h9v10H3zM3 7V5h7l2 2"/></svg></span><span class="ita-card-number">9.1</span><span>การดำเนินการเพื่อป้องกันการทุจริต</span></h3>
+          <ul><li><a href="ita-oit.html">ประกาศนโยบายต่อต้านการรับสินบน (Anti-Bribery Policy) และการมีส่วนร่วมของหัวหน้าสถานีตำรวจ</a></li><li><a href="ita-oit.html">การประเมินความเสี่ยงการทุจริต</a></li><li><a href="ita-oit.html">การรายงานผลการดำเนินการเพื่อจัดการความเสี่ยงการทุจริต</a></li></ul>
+        </article>
+        <article class="ita-indicator-card">
+          <h3><span class="ita-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7h7l2 2h9v10H3zM3 7V5h7l2 2"/></svg></span><span class="ita-card-number">9.2</span><span>มาตรการภายในเพื่อส่งเสริมคุณธรรมและความโปร่งใส</span></h3>
+          <ul><li><a href="ita-oit.html">มาตรการยกระดับคุณธรรมและความโปร่งใสภายในหน่วยงาน</a></li><li><a href="ita-oit.html">การรายงานผลการดำเนินการตามมาตรการยกระดับคุณธรรมและความโปร่งใสภายในหน่วยงาน</a></li></ul>
+        </article>
+      </div>
     </section>
   </div>
 </main>
