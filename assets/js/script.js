@@ -840,6 +840,18 @@ function getServiceMeta(title = "", index = 0) {
 
 }
 
+function getServiceIconSvg(iconClass) {
+  const icons = {
+    "icon-report": '<path d="M8 3h7l4 4v14H8z"/><path d="M15 3v5h5M12 12h3M12 16h5"/><path d="M5 7H4v14h11"/>',
+    "icon-lost": '<path d="M8 3h7l4 4v14H8z"/><path d="M15 3v5h5M11 12h5M11 16h5"/><path d="M5 7H4v14h11"/>',
+    "icon-cert": '<path d="M8 3h7l4 4v11H8z"/><path d="M15 3v5h5M11 12h5M11 15h3"/><circle cx="16" cy="18" r="3"/><path d="m14.5 20.5-.5 2 2-1 2 1-.5-2"/>',
+    "icon-complaint": '<path d="M4 5h16v12H9l-5 4z"/><path d="M8 9h8M8 13h5"/>',
+    "icon-sound": '<path d="M4 10v4h4l5 4V6l-5 4z"/><path d="M16 9a5 5 0 0 1 0 6M18 6a9 9 0 0 1 0 12"/>',
+    "icon-drone": '<path d="M12 9v6M9 12h6M4 6l5 4M20 6l-5 4M4 18l5-4M20 18l-5-4"/><circle cx="4" cy="6" r="2"/><circle cx="20" cy="6" r="2"/><circle cx="4" cy="18" r="2"/><circle cx="20" cy="18" r="2"/><circle cx="12" cy="12" r="3"/>'
+  };
+  return `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${icons[iconClass] || icons["icon-report"]}</svg>`;
+}
+
 
 
 function renderServices() {
@@ -922,7 +934,7 @@ function renderServices() {
 
             <article class="service-card">
 
-              <div class="icon ${meta.iconClass}">${meta.emoji}</div>
+              <div class="icon ${meta.iconClass}">${getServiceIconSvg(meta.iconClass)}</div>
 
               <h4>${escapeHtml(service.title || "บริการประชาชน")}</h4>
 
