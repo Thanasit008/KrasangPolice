@@ -493,15 +493,15 @@ button {
   border-bottom: 1px solid rgba(107, 17, 24, 0.08);
 }
 
-.home-announcement { padding: 28px 0; background: #fbf7f6; }
-.home-announcement-image { display: block; overflow: hidden; border-radius: 16px; box-shadow: 0 8px 26px rgba(61,12,12,.12); }
+.home-announcement { padding: 16px 0; background: #fbf7f6; }
+.home-announcement-image { display: block; max-width: 900px; margin: 0 auto; overflow: hidden; border-radius: 12px; box-shadow: 0 6px 18px rgba(61,12,12,.1); }
 .home-announcement-image[hidden], .home-announcement-placeholder[hidden] { display: none; }
-.home-announcement-image img { display: block; width: 100%; max-height: 360px; object-fit: contain; background: #fff; }
+.home-announcement-image img { display: block; width: 100%; max-height: 210px; object-fit: contain; background: #fff; }
 .home-announcement-image.is-linked:hover { transform: translateY(-2px); }
-.home-announcement-placeholder { min-height: 112px; display: flex; align-items: center; justify-content: center; gap: 16px; padding: 20px; border: 1px dashed rgba(107,17,24,.3); border-radius: 16px; color: var(--primary-dark); background: linear-gradient(120deg,#fff,#f7e9e8); }
-.home-announcement-icon { font-size: 2rem; color: var(--primary); }
+.home-announcement-placeholder { max-width: 900px; min-height: 76px; margin: 0 auto; display: flex; align-items: center; justify-content: center; gap: 12px; padding: 12px; border: 1px dashed rgba(107,17,24,.3); border-radius: 12px; color: var(--primary-dark); background: linear-gradient(120deg,#fff,#f7e9e8); }
+.home-announcement-icon { font-size: 1.5rem; color: var(--primary); }
 .home-announcement-placeholder div { display: grid; gap: 4px; }
-.home-announcement-placeholder strong { font-size: 1.1rem; }
+.home-announcement-placeholder strong { font-size: 1rem; }
 .home-announcement-placeholder span { color: var(--muted); }
 .announcement-preview-box { width: 130px; height: 84px; min-width: 130px; display: grid; place-items: center; text-align: center; padding: 6px; overflow: hidden; border: 2px solid rgba(255,255,255,.6); border-radius: 14px; color: var(--primary-dark); background: #f7e9e8; font-size: .72rem; font-weight: 700; }
 .announcement-preview-box img { width: 100%; height: 100%; object-fit: cover; }
