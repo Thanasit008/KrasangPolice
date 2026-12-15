@@ -3468,7 +3468,7 @@ body.admin-body {
 /* Page Banner (Header for all inner pages) */
 .page-banner {
   position: relative !important;
-  background-image: url("https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1600&q=80") !important;
+  background-image: url("https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1600&q=80");
   background-size: cover !important;
   background-position: center !important;
   padding: 60px 0 50px !important;
