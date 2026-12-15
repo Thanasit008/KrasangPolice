@@ -14,7 +14,7 @@
       href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=7.0" />
+    <link rel="stylesheet" href="styles.css?v=7.1" />
   </head>
   <body class="admin-body" data-page="staff">
 
@@ -448,11 +448,23 @@
                     </div>
                   </div>
                 </div>
+                <div class="image-card">
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <strong style="color:var(--primary-dark);font-size:0.92rem;">แบนเนอร์ประชาสัมพันธ์</strong>
+                    <button type="button" class="btn btn-light small" data-open-modal="stationModalBackdrop" style="min-height:30px;font-size:0.75rem;">เปลี่ยนแบนเนอร์</button>
+                  </div>
+                  <div class="image-preview-wrap">
+                    <div id="stationAnnouncementPreview" class="announcement-preview-box">ภาพประชาสัมพันธ์</div>
+                    <div style="font-size:0.8rem;color:var(--muted);line-height:1.5;">ภาพอินโฟกราฟิกหรือประกาศใต้ภาพหลักหน้าแรก</div>
+                  </div>
+                </div>
               </div>
 
               <form id="stationForm" class="form-grid">
                 <input type="hidden" name="logoUrl" id="dashboardLogoUrlInput" />
                 <input type="hidden" name="stationImageUrl" id="dashboardStationImageUrlInput" />
+                <input type="hidden" name="announcementImageUrl" id="dashboardAnnouncementImageUrlInput" />
+                <input type="hidden" name="announcementLink" id="dashboardAnnouncementLinkInput" />
                 <label>
                   <span>ชื่อสถานี</span>
                   <input type="text" name="stationName" value="สถานีตำรวจภูธรกระสัง" />
@@ -1013,6 +1025,18 @@
                   </div>
                 </div>
               </div>
+              <div class="image-card">
+                <strong style="font-size:0.86rem;color:var(--primary-dark);">แบนเนอร์ประชาสัมพันธ์</strong>
+                <div class="image-preview-wrap">
+                  <div id="modalAnnouncementPreview" class="announcement-preview-box">ภาพประชาสัมพันธ์</div>
+                  <div class="image-input-group">
+                    <label class="btn-file-upload"><span>📁 เลือกภาพประชาสัมพันธ์</span><input type="file" id="modalAnnouncementFileInput" accept="image/*" style="display:none;" /></label>
+                    <input type="text" name="announcementImageUrl" id="modalAnnouncementUrlInput" placeholder="หรือวางลิงก์ URL ภาพ" style="font-size:0.82rem;padding:8px 10px;min-height:38px;" />
+                    <input type="text" name="announcementLink" id="modalAnnouncementLinkInput" placeholder="ลิงก์ปลายทาง (ไม่ใส่ก็ได้)" style="font-size:0.82rem;padding:8px 10px;min-height:38px;" />
+                    <button type="button" id="modalResetAnnouncementBtn" class="btn btn-light small" style="min-height:28px;font-size:0.75rem;">ลบภาพประชาสัมพันธ์</button>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
           <label>
@@ -1090,7 +1114,7 @@
 
     <script src="assets/js/backend-config.js?v=6.1"></script>
     <script src="assets/js/backend.js?v=6.1"></script>
-    <script src="assets/js/script.js?v=6.4"></script>
+    <script src="assets/js/script.js?v=6.5"></script>
 
     <!-- Patch: wire ปุ่ม publishNewsButton2 ให้เปิด modal เดียวกัน -->
     <script>

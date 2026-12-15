@@ -224,7 +224,11 @@ const defaultStationData = {
 
   logoUrl: "",
 
-  stationImageUrl: ""
+  stationImageUrl: "",
+
+  announcementImageUrl: "",
+
+  announcementLink: ""
 
 };
 
@@ -1175,6 +1179,44 @@ function updateStationPreviews(data) {
     modalImageUrlInput.value = bannerUrl;
 
   }
+
+  const announcementUrl = stationData.announcementImageUrl || "";
+  ["stationAnnouncementPreview", "modalAnnouncementPreview"].forEach((id) => {
+    const box = document.getElementById(id);
+    if (box) box.innerHTML = announcementUrl ? `<img src="${escapeHtml(announcementUrl)}" alt="ตัวอย่างภาพประชาสัมพันธ์" />` : "ภาพประชาสัมพันธ์";
+  });
+  const announcementUrlInput = document.getElementById("modalAnnouncementUrlInput");
+  const announcementLinkInput = document.getElementById("modalAnnouncementLinkInput");
+  if (announcementUrlInput && announcementUrlInput.value !== announcementUrl) announcementUrlInput.value = announcementUrl;
+  if (announcementLinkInput && announcementLinkInput.value !== (stationData.announcementLink || "")) announcementLinkInput.value = stationData.announcementLink || "";
+  const announcementImage = document.getElementById("homeAnnouncementImage");
+  const announcementAnchor = document.getElementById("homeAnnouncementLink");
+  const announcementPlaceholder = document.getElementById("homeAnnouncementPlaceholder");
+  if (announcementImage && announcementAnchor && announcementPlaceholder) {
+    if (announcementUrl) {
+      announcementImage.src = announcementUrl;
+      announcementAnchor.hidden = false;
+      announcementPlaceholder.hidden = true;
+      if (stationData.announcementLink) {
+        announcementAnchor.href = stationData.announcementLink;
+        announcementAnchor.classList.add("is-linked");
+        announcementAnchor.removeAttribute("aria-disabled");
+        announcementAnchor.tabIndex = 0;
+      } else {
+        announcementAnchor.removeAttribute("href");
+        announcementAnchor.classList.remove("is-linked");
+        announcementAnchor.setAttribute("aria-disabled", "true");
+        announcementAnchor.tabIndex = -1;
+      }
+    } else {
+      announcementAnchor.hidden = true;
+      announcementPlaceholder.hidden = false;
+    }
+  }
+  const dashboardAnnouncementUrl = document.getElementById("dashboardAnnouncementImageUrlInput");
+  const dashboardAnnouncementLink = document.getElementById("dashboardAnnouncementLinkInput");
+  if (dashboardAnnouncementUrl) dashboardAnnouncementUrl.value = announcementUrl;
+  if (dashboardAnnouncementLink) dashboardAnnouncementLink.value = stationData.announcementLink || "";
 
 }
 
@@ -3603,6 +3645,8 @@ document.addEventListener("DOMContentLoaded", async () => {
         if (field.name === "logoUrl") field.value = source.logoUrl || "";
 
         if (field.name === "stationImageUrl") field.value = source.stationImageUrl || "";
+        if (field.name === "announcementImageUrl") field.value = source.announcementImageUrl || "";
+        if (field.name === "announcementLink") field.value = source.announcementLink || "";
 
       });
 
@@ -3629,6 +3673,8 @@ document.addEventListener("DOMContentLoaded", async () => {
         if (field.name === "logoUrl") field.value = source.logoUrl || "";
 
         if (field.name === "stationImageUrl") field.value = source.stationImageUrl || "";
+        if (field.name === "announcementImageUrl") field.value = source.announcementImageUrl || "";
+        if (field.name === "announcementLink") field.value = source.announcementLink || "";
 
       });
 
@@ -3692,7 +3738,9 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         logoUrl: String(formData.get("logoUrl") !== null ? formData.get("logoUrl") : currentStation.logoUrl || "").trim(),
 
-        stationImageUrl: String(formData.get("stationImageUrl") !== null ? formData.get("stationImageUrl") : currentStation.stationImageUrl || "").trim()
+        stationImageUrl: String(formData.get("stationImageUrl") !== null ? formData.get("stationImageUrl") : currentStation.stationImageUrl || "").trim(),
+        announcementImageUrl: String(formData.get("announcementImageUrl") !== null ? formData.get("announcementImageUrl") : currentStation.announcementImageUrl || "").trim(),
+        announcementLink: String(formData.get("announcementLink") !== null ? formData.get("announcementLink") : currentStation.announcementLink || "").trim()
 
       };
 
@@ -3748,7 +3796,9 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         logoUrl: String(formData.get("logoUrl") !== null ? formData.get("logoUrl") : currentStation.logoUrl || "").trim(),
 
-        stationImageUrl: String(formData.get("stationImageUrl") !== null ? formData.get("stationImageUrl") : currentStation.stationImageUrl || "").trim()
+        stationImageUrl: String(formData.get("stationImageUrl") !== null ? formData.get("stationImageUrl") : currentStation.stationImageUrl || "").trim(),
+        announcementImageUrl: String(formData.get("announcementImageUrl") !== null ? formData.get("announcementImageUrl") : currentStation.announcementImageUrl || "").trim(),
+        announcementLink: String(formData.get("announcementLink") !== null ? formData.get("announcementLink") : currentStation.announcementLink || "").trim()
 
       };
 
@@ -5576,6 +5626,34 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     });
 
+  }
+
+  const modalAnnouncementFile = document.getElementById("modalAnnouncementFileInput");
+  const modalAnnouncementUrl = document.getElementById("modalAnnouncementUrlInput");
+  const modalAnnouncementLink = document.getElementById("modalAnnouncementLinkInput");
+  const modalResetAnnouncement = document.getElementById("modalResetAnnouncementBtn");
+  if (modalAnnouncementFile) {
+    modalAnnouncementFile.addEventListener("change", async (event) => {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const compressed = await compressImageFile(file, 1600, 900, 0.85);
+      if (modalAnnouncementUrl) modalAnnouncementUrl.value = compressed;
+      updateStationPreviews({ ...getStationData(), announcementImageUrl: compressed });
+    });
+  }
+  if (modalAnnouncementUrl) {
+    modalAnnouncementUrl.addEventListener("input", (event) => updateStationPreviews({ ...getStationData(), announcementImageUrl: event.target.value.trim() }));
+  }
+  if (modalAnnouncementLink) {
+    modalAnnouncementLink.addEventListener("input", (event) => updateStationPreviews({ ...getStationData(), announcementLink: event.target.value.trim() }));
+  }
+  if (modalResetAnnouncement) {
+    modalResetAnnouncement.addEventListener("click", () => {
+      if (modalAnnouncementUrl) modalAnnouncementUrl.value = "";
+      if (modalAnnouncementLink) modalAnnouncementLink.value = "";
+      if (modalAnnouncementFile) modalAnnouncementFile.value = "";
+      updateStationPreviews({ ...getStationData(), announcementImageUrl: "", announcementLink: "" });
+    });
   }
 
 
