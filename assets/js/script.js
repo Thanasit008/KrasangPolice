@@ -60,6 +60,45 @@ const storage = {
 
 if (document.body?.dataset.page === "staff") document.body.style.visibility = "hidden";
 
+const HOME_INLINE_EDITS_KEY = "krasang_home_inline_data";
+
+function applyHomeInlineEdits() {
+  let edits = {};
+  try { edits = JSON.parse(storage.getItem(HOME_INLINE_EDITS_KEY, "{}")) || {}; } catch (error) { return; }
+  Object.entries(edits).forEach(([selector, edit]) => {
+    let element;
+    try { element = document.querySelector(selector); } catch (error) { return; }
+    if (!element || element.isContentEditable) return;
+    if (edit?.type === "image") {
+      const imageUrl = String(edit.value || "");
+      if (element.matches(".hero, .news-image")) {
+        const backgroundImage = `url("${imageUrl.replaceAll('"', "%22")}")`;
+        if (element.dataset.homeInlineBackground !== element.style.backgroundImage) {
+          element.style.backgroundImage = backgroundImage;
+          element.dataset.homeInlineBackground = element.style.backgroundImage;
+        }
+      } else if (element.id === "homeAnnouncement") {
+        const image = element.querySelector("#homeAnnouncementImage");
+        const link = element.querySelector("#homeAnnouncementLink");
+        const placeholder = element.querySelector("#homeAnnouncementPlaceholder");
+        if (image && link && placeholder && imageUrl) {
+          if (image.getAttribute("src") !== imageUrl) image.setAttribute("src", imageUrl);
+          link.hidden = false;
+          placeholder.hidden = true;
+        }
+      }
+    } else if (edit?.type === "text" && element.textContent !== String(edit.value ?? "")) {
+      element.textContent = String(edit.value ?? "");
+    }
+  });
+}
+
+document.addEventListener("DOMContentLoaded", applyHomeInlineEdits);
+if (document.documentElement && typeof MutationObserver !== "undefined") {
+  const homeInlineEditObserver = new MutationObserver(() => applyHomeInlineEdits());
+  homeInlineEditObserver.observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ["style"] });
+}
+
 
 
 const defaultNewsData = [
@@ -3261,22 +3300,80 @@ document.addEventListener("DOMContentLoaded", async () => {
   if (adminHomepagePreview) {
     let homepageEditMode = false;
     let homepageEditTargets = [];
+    let pendingHomepageEdits = new Map();
+    let selectedImageSelector = "";
     const toggleHomepageEditMode = document.getElementById("toggleHomepageEditMode");
-    const adminTools = document.getElementById("adminTools");
-    const toggleAdminTools = document.getElementById("toggleAdminTools");
-    const setAdminToolsVisible = (visible) => {
-      if (!adminTools) return;
-      adminTools.hidden = !visible;
-      if (toggleAdminTools) {
-        toggleAdminTools.setAttribute("aria-expanded", String(visible));
-        toggleAdminTools.textContent = visible ? "ซ่อนเครื่องมือจัดการ" : "เครื่องมือจัดการเพิ่มเติม";
+    const editActions = document.getElementById("homepageInlineEditActions");
+    const saveHomepageInlineEdits = document.getElementById("saveHomepageInlineEdits");
+    const cancelHomepageInlineEdits = document.getElementById("cancelHomepageInlineEdits");
+    const selectHomepageInlineImage = document.getElementById("selectHomepageInlineImage");
+    const homepageInlineImageFile = document.getElementById("homepageInlineImageFile");
+    const homepageInlineImageUrl = document.getElementById("homepageInlineImageUrl");
+    const applyHomepageInlineImageUrl = document.getElementById("applyHomepageInlineImageUrl");
+    const editableTextSelector = "#heroTitle,#heroSubtitle,#heroDescription,.brand-lg,.brand-sub,.main-nav a,.eyebrow,.hero-notes span,.hero-emergency-info,.hero-actions a,.home-announcement-placeholder strong,.home-announcement-placeholder span,.section-title h3,.section-title p,.mini-title,.info-card .label,.info-card strong,.service-card h4,.service-card p,.service-link-label,.news-card h4,.news-card p,.news-tag,.news-date,.about-section h3,.about-section p,.contact-section h3,.contact-section p,.footer-col h3,.footer-col h4,.footer-col p,.footer-col strong,.footer-col span,h1,h2,h3,h4,p,span,strong,a";
+
+    const setEditorControls = ({ showSave = false, showImage = false } = {}) => {
+      if (editActions) editActions.hidden = !homepageEditMode;
+      if (saveHomepageInlineEdits) saveHomepageInlineEdits.hidden = !homepageEditMode || !showSave;
+      if (cancelHomepageInlineEdits) cancelHomepageInlineEdits.hidden = !homepageEditMode || !showSave;
+      if (selectHomepageInlineImage) selectHomepageInlineImage.hidden = !homepageEditMode || !showImage;
+      if (homepageInlineImageUrl) homepageInlineImageUrl.hidden = !homepageEditMode || !showImage;
+      if (applyHomepageInlineImageUrl) applyHomepageInlineImageUrl.hidden = !homepageEditMode || !showImage;
+    };
+
+    const cssSelectorFor = (element, previewDocument) => {
+      const root = element.closest("[id],header.site-header,footer.site-footer,section.hero,section.home-announcement,section.public-report-section,section.about-section,section.contact-section") || previewDocument.body;
+      const rootSelector = root.id
+        ? `#${CSS.escape(root.id)}`
+        : `${root.tagName.toLowerCase()}${Array.from(root.classList).map((className) => `.${CSS.escape(className)}`).join("")}`;
+      if (element === root) return rootSelector;
+      const path = [];
+      let current = element;
+      while (current && current !== root) {
+        const siblings = Array.from(current.parentElement?.children || []).filter((sibling) => sibling.tagName === current.tagName);
+        if (!current.parentElement || !siblings.length) return "";
+        path.unshift(`${current.tagName.toLowerCase()}:nth-of-type(${siblings.indexOf(current) + 1})`);
+        current = current.parentElement;
+      }
+      return current === root ? `${rootSelector} > ${path.join(" > ")}` : "";
+    };
+
+    const applyInlineEditToPreview = (selector, edit) => {
+      const previewDocument = adminHomepagePreview.contentDocument;
+      let element;
+      try { element = previewDocument?.querySelector(selector); } catch (error) { return; }
+      if (!element) return;
+      if (edit.type === "text") {
+        element.textContent = edit.value;
+      } else if (edit.type === "image") {
+        if (element.matches(".hero, .news-image")) element.style.backgroundImage = `url("${edit.value.replaceAll('"', "%22")}")`;
+        if (element.id === "homeAnnouncement") {
+          const image = element.querySelector("#homeAnnouncementImage");
+          const link = element.querySelector("#homeAnnouncementLink");
+          const placeholder = element.querySelector("#homeAnnouncementPlaceholder");
+          if (image && link && placeholder) {
+            image.src = edit.value;
+            link.hidden = false;
+            placeholder.hidden = true;
+          }
+        }
       }
     };
-    toggleAdminTools?.addEventListener("click", () => {
-      const shouldShow = Boolean(adminTools?.hidden);
-      setAdminToolsVisible(shouldShow);
-      if (shouldShow) adminTools?.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
+
+    const finishHomepageEdit = (reloadPreview) => {
+      homepageEditMode = false;
+      pendingHomepageEdits = new Map();
+      selectedImageSelector = "";
+      if (toggleHomepageEditMode) {
+        toggleHomepageEditMode.textContent = "เข้าโหมดแก้ไข";
+        toggleHomepageEditMode.setAttribute("aria-pressed", "false");
+      }
+      if (homepageInlineImageFile) homepageInlineImageFile.value = "";
+      if (homepageInlineImageUrl) homepageInlineImageUrl.value = "";
+      setEditorControls();
+      if (reloadPreview && adminHomepagePreview.contentWindow) adminHomepagePreview.contentWindow.location.reload();
+    };
+
     toggleHomepageEditMode?.addEventListener("click", () => {
       homepageEditMode = !homepageEditMode;
       toggleHomepageEditMode.textContent = homepageEditMode ? "ออกจากโหมดแก้ไข" : "เข้าโหมดแก้ไข";
@@ -3291,7 +3388,50 @@ document.addEventListener("DOMContentLoaded", async () => {
           else target.removeAttribute("tabindex");
         });
       }
+      if (!homepageEditMode && pendingHomepageEdits.size) {
+        finishHomepageEdit(true);
+        return;
+      }
+      setEditorControls({ showSave: pendingHomepageEdits.size > 0, showImage: Boolean(selectedImageSelector) });
     });
+
+    saveHomepageInlineEdits?.addEventListener("click", () => {
+      const previewDocument = adminHomepagePreview.contentDocument;
+      previewDocument?.querySelectorAll('[contenteditable="true"]').forEach((element) => {
+        const selector = element.dataset.homeInlineSelector;
+        if (selector) pendingHomepageEdits.set(selector, { type: "text", value: element.innerText.trim() });
+      });
+      if (!pendingHomepageEdits.size) return;
+      let savedEdits = {};
+      try { savedEdits = JSON.parse(storage.getItem(HOME_INLINE_EDITS_KEY, "{}")) || {}; } catch (error) { savedEdits = {}; }
+      pendingHomepageEdits.forEach((edit, selector) => { savedEdits[selector] = edit; });
+      if (!storage.setItem(HOME_INLINE_EDITS_KEY, JSON.stringify(savedEdits))) {
+        window.alert("บันทึกไม่ได้ กรุณาตรวจสอบพื้นที่จัดเก็บข้อมูล");
+        return;
+      }
+      finishHomepageEdit(true);
+    });
+
+    cancelHomepageInlineEdits?.addEventListener("click", () => finishHomepageEdit(true));
+    selectHomepageInlineImage?.addEventListener("click", () => homepageInlineImageFile?.click());
+    homepageInlineImageFile?.addEventListener("change", async (event) => {
+      const file = event.target.files?.[0];
+      if (!file || !selectedImageSelector) return;
+      const imageData = await compressImageFile(file, 1600, 900, 0.85);
+      const edit = { type: "image", value: imageData };
+      pendingHomepageEdits.set(selectedImageSelector, edit);
+      applyInlineEditToPreview(selectedImageSelector, edit);
+      setEditorControls({ showSave: true, showImage: true });
+    });
+    applyHomepageInlineImageUrl?.addEventListener("click", () => {
+      const imageUrl = homepageInlineImageUrl?.value.trim();
+      if (!imageUrl || !selectedImageSelector) return;
+      const edit = { type: "image", value: imageUrl };
+      pendingHomepageEdits.set(selectedImageSelector, edit);
+      applyInlineEditToPreview(selectedImageSelector, edit);
+      setEditorControls({ showSave: true, showImage: true });
+    });
+
     const initializeHomepagePreview = () => {
       let previewDocument;
       try { previewDocument = adminHomepagePreview.contentDocument; } catch (error) { return; }
@@ -3303,53 +3443,52 @@ document.addEventListener("DOMContentLoaded", async () => {
         style.id = "adminPreviewEditStyles";
         style.textContent = `
           body.admin-preview-edit-mode .admin-preview-editable { position: relative !important; cursor: pointer !important; }
-          body.admin-preview-edit-mode .admin-preview-editable:focus-visible { outline: 2px solid #8b1e24 !important; outline-offset: 3px; }
           body.admin-preview-edit-mode .admin-preview-editable.admin-preview-selected { outline: 2px dashed #8b1e24 !important; outline-offset: -3px; }
-          .admin-preview-edit-action { position: absolute; z-index: 99999; top: 12px; right: 12px; display: none; padding: 9px 14px; border: 0; border-radius: 8px; color: #fff; background: #6b1118; font: 700 14px Anuphan, sans-serif; box-shadow: 0 4px 14px rgba(61,12,12,.2); cursor: pointer; }
+          body.admin-preview-edit-mode [contenteditable="true"] { min-width: 2em; outline: 2px solid #d5a321 !important; outline-offset: 2px; cursor: text !important; background: rgba(255,250,220,.14); }
           .topbar[hidden], .floating-chat[hidden] { display: none !important; }
-          body.admin-preview-edit-mode .admin-preview-editable.admin-preview-selected > .admin-preview-edit-action { display: inline-flex; }
         `;
         previewDocument.head.appendChild(style);
       }
       previewDocument.body.classList.toggle("admin-preview-edit-mode", homepageEditMode);
       const editTargets = [
-        [".site-header", "pageContentManager", "เมนูเว็บไซต์"],
-        [".hero", "station", "ภาพและข้อความหลัก"],
-        ["#homeAnnouncement", "station", "แบนเนอร์ประชาสัมพันธ์"],
-        [".service-grid", "services", "บริการประชาชน"],
-        [".public-report-section", "requests", "รายงานและประกาศ"],
-        [".news-section", "news", "ข่าวประชาสัมพันธ์"],
-        [".about-section", "about", "ข้อมูลเกี่ยวกับสถานี"],
-        [".contact-section", "contact", "ข้อมูลติดต่อ"],
-        [".site-footer", "footerManager", "ข้อมูลท้ายเว็บ"]
+        ".site-header", ".hero", "#homeAnnouncement", ".info-strip", ".service-grid",
+        ".public-report-section", ".news-section", ".about-section", ".contact-section", ".site-footer"
       ];
       homepageEditTargets = [];
-      editTargets.forEach(([selector, destination, label]) => {
+      editTargets.forEach((selector) => {
         previewDocument.querySelectorAll(selector).forEach((target) => {
           if (target.dataset.adminEditBound) return;
           target.dataset.adminEditBound = "true";
           target.classList.toggle("admin-preview-editable", homepageEditMode);
           if (homepageEditMode) target.tabIndex = 0;
           homepageEditTargets.push(target);
-          const action = previewDocument.createElement("button");
-          action.type = "button";
-          action.className = "admin-preview-edit-action";
-          action.textContent = `✎ แก้ไข${label}`;
-          target.appendChild(action);
-          action.addEventListener("click", (event) => {
-            if (!homepageEditMode) return;
-            event.preventDefault();
-            event.stopPropagation();
-            window.parent.postMessage({ type: "krasang-admin-edit", destination }, window.location.origin);
-          });
           target.addEventListener("click", (event) => {
             if (!homepageEditMode) return;
-            if (event.target.closest(".admin-preview-edit-action")) return;
+            if (event.target.closest('[contenteditable="true"]')) return;
             event.preventDefault();
             event.stopPropagation();
             previewDocument.querySelectorAll(".admin-preview-selected").forEach((selected) => selected.classList.remove("admin-preview-selected"));
             target.classList.add("admin-preview-selected");
-            action.focus();
+            const textTarget = event.target.closest(editableTextSelector);
+            if (textTarget && target.contains(textTarget)) {
+              const selector = cssSelectorFor(textTarget, previewDocument);
+              if (!selector) return;
+              textTarget.dataset.homeInlineSelector = selector;
+              textTarget.contentEditable = "true";
+              textTarget.spellcheck = true;
+              pendingHomepageEdits.set(selector, { type: "text", value: textTarget.innerText.trim() });
+              textTarget.focus();
+              setEditorControls({ showSave: true });
+              return;
+            }
+            const imageTarget = event.target.closest(".news-image") || (target.matches(".hero, #homeAnnouncement") ? target : null);
+            if (imageTarget) {
+              selectedImageSelector = cssSelectorFor(imageTarget, previewDocument);
+              setEditorControls({ showSave: pendingHomepageEdits.size > 0, showImage: true });
+            } else {
+              selectedImageSelector = "";
+              setEditorControls({ showSave: pendingHomepageEdits.size > 0 });
+            }
           });
           target.addEventListener("keydown", (event) => {
             if ((event.key === "Enter" || event.key === " ") && event.target === target) {
@@ -3364,6 +3503,11 @@ document.addEventListener("DOMContentLoaded", async () => {
         adminHomepagePreview.style.height = `${pageHeight}px`;
       };
       updatePreviewHeight();
+      if (previewDocument.defaultView.ResizeObserver) {
+        const previewResizeObserver = new previewDocument.defaultView.ResizeObserver(updatePreviewHeight);
+        previewResizeObserver.observe(previewDocument.documentElement);
+        adminHomepagePreview._contentResizeObserver = previewResizeObserver;
+      }
       previewDocument.defaultView.addEventListener("resize", updatePreviewHeight);
       if (previewDocument.fonts?.ready) previewDocument.fonts.ready.then(updatePreviewHeight);
       previewDocument.querySelectorAll("img").forEach((image) => image.addEventListener("load", updatePreviewHeight, { once: true }));
@@ -3371,34 +3515,6 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     adminHomepagePreview.addEventListener("load", initializeHomepagePreview);
     if (adminHomepagePreview.contentDocument?.readyState === "complete") initializeHomepagePreview();
-    window.addEventListener("message", (event) => {
-      if (event.source !== adminHomepagePreview.contentWindow || event.origin !== window.location.origin || event.data?.type !== "krasang-admin-edit") return;
-      const destination = event.data.destination;
-      if (destination === "station") {
-        document.getElementById("editStationData")?.click();
-        return;
-      }
-      if (destination === "news") {
-        document.getElementById("publishNewsButton2")?.click();
-        return;
-      }
-      if (destination === "about" || destination === "contact") {
-        const pageSelect = document.getElementById("pageContentSelect");
-        if (pageSelect) {
-          pageSelect.value = destination;
-          pageSelect.dispatchEvent(new Event("change", { bubbles: true }));
-          document.getElementById("editPageDetailsButton")?.click();
-          return;
-        }
-      }
-      const target = document.getElementById(destination);
-      if (target) {
-        setAdminToolsVisible(true);
-        window.setTimeout(() => target.scrollIntoView({ behavior: "smooth", block: "start" }), 30);
-        target.classList.add("admin-edit-focus");
-        window.setTimeout(() => target.classList.remove("admin-edit-focus"), 1800);
-      }
-    });
   }
 
   const homeInfoStrip = document.querySelector("main > .info-strip");
