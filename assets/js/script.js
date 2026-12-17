@@ -3257,6 +3257,111 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (staffUserName) staffUserName.textContent = adminSession.email || "Admin";
   }
 
+  const adminHomepagePreview = document.getElementById("adminHomepagePreview");
+  if (adminHomepagePreview) {
+    const initializeHomepagePreview = () => {
+      let previewDocument;
+      try { previewDocument = adminHomepagePreview.contentDocument; } catch (error) { return; }
+      if (!previewDocument || !previewDocument.body) return;
+      previewDocument.querySelector(".topbar")?.setAttribute("hidden", "hidden");
+      previewDocument.querySelector(".floating-chat")?.setAttribute("hidden", "hidden");
+      if (!previewDocument.getElementById("adminPreviewEditStyles")) {
+        const style = previewDocument.createElement("style");
+        style.id = "adminPreviewEditStyles";
+        style.textContent = `
+          .admin-preview-editable { position: relative !important; cursor: pointer !important; }
+          .admin-preview-editable:focus-visible { outline: 2px solid #8b1e24 !important; outline-offset: 3px; }
+          .admin-preview-editable.admin-preview-selected { outline: 2px dashed #8b1e24 !important; outline-offset: -3px; }
+          .admin-preview-edit-action { position: absolute; z-index: 99999; top: 12px; right: 12px; display: none; padding: 9px 14px; border: 0; border-radius: 8px; color: #fff; background: #6b1118; font: 700 14px Anuphan, sans-serif; box-shadow: 0 4px 14px rgba(61,12,12,.2); cursor: pointer; }
+          .topbar[hidden], .floating-chat[hidden] { display: none !important; }
+          .admin-preview-editable.admin-preview-selected > .admin-preview-edit-action { display: inline-flex; }
+        `;
+        previewDocument.head.appendChild(style);
+      }
+      const editTargets = [
+        [".site-header", "pageContentManager", "เมนูเว็บไซต์"],
+        [".hero", "station", "ภาพและข้อความหลัก"],
+        ["#homeAnnouncement", "station", "แบนเนอร์ประชาสัมพันธ์"],
+        [".service-grid", "services", "บริการประชาชน"],
+        [".public-report-section", "requests", "รายงานและประกาศ"],
+        [".news-section", "news", "ข่าวประชาสัมพันธ์"],
+        [".about-section", "about", "ข้อมูลเกี่ยวกับสถานี"],
+        [".contact-section", "contact", "ข้อมูลติดต่อ"],
+        [".site-footer", "footerManager", "ข้อมูลท้ายเว็บ"]
+      ];
+      editTargets.forEach(([selector, destination, label]) => {
+        previewDocument.querySelectorAll(selector).forEach((target) => {
+          if (target.dataset.adminEditBound) return;
+          target.dataset.adminEditBound = "true";
+          target.classList.add("admin-preview-editable");
+          target.tabIndex = 0;
+          const action = previewDocument.createElement("button");
+          action.type = "button";
+          action.className = "admin-preview-edit-action";
+          action.textContent = `✎ แก้ไข${label}`;
+          target.appendChild(action);
+          action.addEventListener("click", (event) => {
+            event.preventDefault();
+            event.stopPropagation();
+            window.parent.postMessage({ type: "krasang-admin-edit", destination }, window.location.origin);
+          });
+          target.addEventListener("click", (event) => {
+            if (event.target.closest(".admin-preview-edit-action")) return;
+            event.preventDefault();
+            event.stopPropagation();
+            previewDocument.querySelectorAll(".admin-preview-selected").forEach((selected) => selected.classList.remove("admin-preview-selected"));
+            target.classList.add("admin-preview-selected");
+            action.focus();
+          });
+          target.addEventListener("keydown", (event) => {
+            if ((event.key === "Enter" || event.key === " ") && event.target === target) {
+              event.preventDefault();
+              target.click();
+            }
+          });
+        });
+      });
+      const updatePreviewHeight = () => {
+        const pageHeight = Math.max(previewDocument.documentElement.scrollHeight, previewDocument.body.scrollHeight);
+        adminHomepagePreview.style.height = `${pageHeight}px`;
+      };
+      updatePreviewHeight();
+      previewDocument.defaultView.addEventListener("resize", updatePreviewHeight);
+      if (previewDocument.fonts?.ready) previewDocument.fonts.ready.then(updatePreviewHeight);
+      previewDocument.querySelectorAll("img").forEach((image) => image.addEventListener("load", updatePreviewHeight, { once: true }));
+    };
+
+    adminHomepagePreview.addEventListener("load", initializeHomepagePreview);
+    if (adminHomepagePreview.contentDocument?.readyState === "complete") initializeHomepagePreview();
+    window.addEventListener("message", (event) => {
+      if (event.source !== adminHomepagePreview.contentWindow || event.origin !== window.location.origin || event.data?.type !== "krasang-admin-edit") return;
+      const destination = event.data.destination;
+      if (destination === "station") {
+        document.getElementById("editStationData")?.click();
+        return;
+      }
+      if (destination === "news") {
+        document.getElementById("publishNewsButton2")?.click();
+        return;
+      }
+      if (destination === "about" || destination === "contact") {
+        const pageSelect = document.getElementById("pageContentSelect");
+        if (pageSelect) {
+          pageSelect.value = destination;
+          pageSelect.dispatchEvent(new Event("change", { bubbles: true }));
+          document.getElementById("editPageDetailsButton")?.click();
+          return;
+        }
+      }
+      const target = document.getElementById(destination);
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+        target.classList.add("admin-edit-focus");
+        window.setTimeout(() => target.classList.remove("admin-edit-focus"), 1800);
+      }
+    });
+  }
+
   const homeInfoStrip = document.querySelector("main > .info-strip");
   const homeNews = document.querySelector("main > #news.news-section");
   if (homeInfoStrip && homeNews) homeInfoStrip.insertAdjacentElement("afterend", homeNews);

@@ -14,9 +14,9 @@
       href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=7.2" />
+    <link rel="stylesheet" href="styles.css?v=7.3" />
   </head>
-  <body class="admin-body" data-page="staff">
+  <body class="admin-body admin-home-preview-mode" data-page="staff">
 
     <!-- ═══════════════════════════════════════════
          TOPBAR — เหมือนหน้าแรกทุกประการ
@@ -70,8 +70,16 @@
       </div>
     </header>
 
+    <section class="admin-home-editor" aria-label="ตัวอย่างหน้าแรกสำหรับแก้ไข">
+      <div class="admin-home-editor-bar">
+        <div><strong>แก้ไขหน้าเว็บไซต์</strong><span>คลิกส่วนที่ต้องการ แล้วเลือก “แก้ไขส่วนนี้”</span></div>
+        <a class="btn btn-light small" href="#adminTools">เครื่องมือจัดการ</a>
+      </div>
+      <iframe id="adminHomepagePreview" src="index.html?adminPreview=1" title="ตัวอย่างหน้าแรกของเว็บไซต์"></iframe>
+    </section>
+
     <!-- ═══════════════════════════════════════════
-         HERO — เหมือนหน้าแรก แต่โทน Admin
+         HERO — สถิติสำหรับเจ้าหน้าที่
     ════════════════════════════════════════════════ -->
     <section class="admin-hero">
       <div class="admin-hero-overlay"></div>
@@ -135,7 +143,7 @@
     <!-- ═══════════════════════════════════════════
          MAIN CONTENT
     ════════════════════════════════════════════════ -->
-    <main class="admin-main-area">
+    <main class="admin-main-area" id="adminTools">
       <div class="container admin-layout">
 
         <!-- ── SIDEBAR ──────────────────────────── -->
@@ -1114,7 +1122,7 @@
 
     <script src="assets/js/backend-config.js?v=6.1"></script>
     <script src="assets/js/backend.js?v=6.1"></script>
-    <script src="assets/js/script.js?v=6.5"></script>
+    <script src="assets/js/script.js?v=6.6"></script>
 
     <!-- Patch: wire ปุ่ม publishNewsButton2 ให้เปิด modal เดียวกัน -->
     <script>
