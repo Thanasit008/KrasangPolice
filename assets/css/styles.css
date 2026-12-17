@@ -1797,7 +1797,8 @@ body.admin-body {
 
 body.admin-home-preview-mode > .site-header,
 body.admin-home-preview-mode > .admin-hero,
-body.admin-home-preview-mode > .info-strip { display: none !important; }
+body.admin-home-preview-mode > .info-strip,
+body.admin-home-preview-mode > footer.site-footer { display: none !important; }
 .admin-home-editor { background: #f7f4f3; border-bottom: 1px solid rgba(107,17,24,.12); }
 .admin-home-editor-bar { min-height: 62px; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:10px max(20px, calc((100% - 1240px)/2)); background:#fff; border-bottom:1px solid rgba(107,17,24,.1); }
 .admin-home-editor-bar > div { display:flex; align-items:center; flex-wrap:wrap; gap:12px; color:var(--primary-dark); }
