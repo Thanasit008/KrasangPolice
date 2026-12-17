@@ -3300,26 +3300,9 @@ document.addEventListener("DOMContentLoaded", async () => {
   if (adminHomepagePreview) {
     let homepageEditMode = false;
     let homepageEditTargets = [];
-    let pendingHomepageEdits = new Map();
-    let selectedImageSelector = "";
+    let closeInlineContextEditor = null;
     const toggleHomepageEditMode = document.getElementById("toggleHomepageEditMode");
-    const editActions = document.getElementById("homepageInlineEditActions");
-    const saveHomepageInlineEdits = document.getElementById("saveHomepageInlineEdits");
-    const cancelHomepageInlineEdits = document.getElementById("cancelHomepageInlineEdits");
-    const selectHomepageInlineImage = document.getElementById("selectHomepageInlineImage");
-    const homepageInlineImageFile = document.getElementById("homepageInlineImageFile");
-    const homepageInlineImageUrl = document.getElementById("homepageInlineImageUrl");
-    const applyHomepageInlineImageUrl = document.getElementById("applyHomepageInlineImageUrl");
     const editableTextSelector = "#heroTitle,#heroSubtitle,#heroDescription,.brand-lg,.brand-sub,.main-nav a,.eyebrow,.hero-notes span,.hero-emergency-info,.hero-actions a,.home-announcement-placeholder strong,.home-announcement-placeholder span,.section-title h3,.section-title p,.mini-title,.info-card .label,.info-card strong,.service-card h4,.service-card p,.service-link-label,.news-card h4,.news-card p,.news-tag,.news-date,.about-section h3,.about-section p,.contact-section h3,.contact-section p,.footer-col h3,.footer-col h4,.footer-col p,.footer-col strong,.footer-col span,h1,h2,h3,h4,p,span,strong,a";
-
-    const setEditorControls = ({ showSave = false, showImage = false } = {}) => {
-      if (editActions) editActions.hidden = !homepageEditMode;
-      if (saveHomepageInlineEdits) saveHomepageInlineEdits.hidden = !homepageEditMode || !showSave;
-      if (cancelHomepageInlineEdits) cancelHomepageInlineEdits.hidden = !homepageEditMode || !showSave;
-      if (selectHomepageInlineImage) selectHomepageInlineImage.hidden = !homepageEditMode || !showImage;
-      if (homepageInlineImageUrl) homepageInlineImageUrl.hidden = !homepageEditMode || !showImage;
-      if (applyHomepageInlineImageUrl) applyHomepageInlineImageUrl.hidden = !homepageEditMode || !showImage;
-    };
 
     const cssSelectorFor = (element, previewDocument) => {
       const root = element.closest("[id],header.site-header,footer.site-footer,section.hero,section.home-announcement,section.public-report-section,section.about-section,section.contact-section") || previewDocument.body;
@@ -3338,46 +3321,25 @@ document.addEventListener("DOMContentLoaded", async () => {
       return current === root ? `${rootSelector} > ${path.join(" > ")}` : "";
     };
 
-    const applyInlineEditToPreview = (selector, edit) => {
-      const previewDocument = adminHomepagePreview.contentDocument;
-      let element;
-      try { element = previewDocument?.querySelector(selector); } catch (error) { return; }
-      if (!element) return;
-      if (edit.type === "text") {
-        element.textContent = edit.value;
-      } else if (edit.type === "image") {
-        if (element.matches(".hero, .news-image")) element.style.backgroundImage = `url("${edit.value.replaceAll('"', "%22")}")`;
-        if (element.id === "homeAnnouncement") {
-          const image = element.querySelector("#homeAnnouncementImage");
-          const link = element.querySelector("#homeAnnouncementLink");
-          const placeholder = element.querySelector("#homeAnnouncementPlaceholder");
-          if (image && link && placeholder) {
-            image.src = edit.value;
-            link.hidden = false;
-            placeholder.hidden = true;
-          }
-        }
+    const persistInlineEdit = (selector, edit) => {
+      let savedEdits = {};
+      try { savedEdits = JSON.parse(storage.getItem(HOME_INLINE_EDITS_KEY, "{}")) || {}; } catch (error) { savedEdits = {}; }
+      savedEdits[selector] = edit;
+      if (!storage.setItem(HOME_INLINE_EDITS_KEY, JSON.stringify(savedEdits))) {
+        window.alert("บันทึกไม่ได้ กรุณาตรวจสอบพื้นที่จัดเก็บข้อมูล");
+        return false;
       }
-    };
-
-    const finishHomepageEdit = (reloadPreview) => {
-      homepageEditMode = false;
-      pendingHomepageEdits = new Map();
-      selectedImageSelector = "";
-      if (toggleHomepageEditMode) {
-        toggleHomepageEditMode.textContent = "เข้าโหมดแก้ไข";
-        toggleHomepageEditMode.setAttribute("aria-pressed", "false");
-      }
-      if (homepageInlineImageFile) homepageInlineImageFile.value = "";
-      if (homepageInlineImageUrl) homepageInlineImageUrl.value = "";
-      setEditorControls();
-      if (reloadPreview && adminHomepagePreview.contentWindow) adminHomepagePreview.contentWindow.location.reload();
+      return true;
     };
 
     toggleHomepageEditMode?.addEventListener("click", () => {
       homepageEditMode = !homepageEditMode;
       toggleHomepageEditMode.textContent = homepageEditMode ? "ออกจากโหมดแก้ไข" : "เข้าโหมดแก้ไข";
       toggleHomepageEditMode.setAttribute("aria-pressed", String(homepageEditMode));
+      if (!homepageEditMode && closeInlineContextEditor) {
+        closeInlineContextEditor();
+        closeInlineContextEditor = null;
+      }
       const previewDocument = adminHomepagePreview.contentDocument;
       if (previewDocument?.body) {
         previewDocument.body.classList.toggle("admin-preview-edit-mode", homepageEditMode);
@@ -3388,48 +3350,6 @@ document.addEventListener("DOMContentLoaded", async () => {
           else target.removeAttribute("tabindex");
         });
       }
-      if (!homepageEditMode && pendingHomepageEdits.size) {
-        finishHomepageEdit(true);
-        return;
-      }
-      setEditorControls({ showSave: pendingHomepageEdits.size > 0, showImage: Boolean(selectedImageSelector) });
-    });
-
-    saveHomepageInlineEdits?.addEventListener("click", () => {
-      const previewDocument = adminHomepagePreview.contentDocument;
-      previewDocument?.querySelectorAll('[contenteditable="true"]').forEach((element) => {
-        const selector = element.dataset.homeInlineSelector;
-        if (selector) pendingHomepageEdits.set(selector, { type: "text", value: element.innerText.trim() });
-      });
-      if (!pendingHomepageEdits.size) return;
-      let savedEdits = {};
-      try { savedEdits = JSON.parse(storage.getItem(HOME_INLINE_EDITS_KEY, "{}")) || {}; } catch (error) { savedEdits = {}; }
-      pendingHomepageEdits.forEach((edit, selector) => { savedEdits[selector] = edit; });
-      if (!storage.setItem(HOME_INLINE_EDITS_KEY, JSON.stringify(savedEdits))) {
-        window.alert("บันทึกไม่ได้ กรุณาตรวจสอบพื้นที่จัดเก็บข้อมูล");
-        return;
-      }
-      finishHomepageEdit(true);
-    });
-
-    cancelHomepageInlineEdits?.addEventListener("click", () => finishHomepageEdit(true));
-    selectHomepageInlineImage?.addEventListener("click", () => homepageInlineImageFile?.click());
-    homepageInlineImageFile?.addEventListener("change", async (event) => {
-      const file = event.target.files?.[0];
-      if (!file || !selectedImageSelector) return;
-      const imageData = await compressImageFile(file, 1600, 900, 0.85);
-      const edit = { type: "image", value: imageData };
-      pendingHomepageEdits.set(selectedImageSelector, edit);
-      applyInlineEditToPreview(selectedImageSelector, edit);
-      setEditorControls({ showSave: true, showImage: true });
-    });
-    applyHomepageInlineImageUrl?.addEventListener("click", () => {
-      const imageUrl = homepageInlineImageUrl?.value.trim();
-      if (!imageUrl || !selectedImageSelector) return;
-      const edit = { type: "image", value: imageUrl };
-      pendingHomepageEdits.set(selectedImageSelector, edit);
-      applyInlineEditToPreview(selectedImageSelector, edit);
-      setEditorControls({ showSave: true, showImage: true });
     });
 
     const initializeHomepagePreview = () => {
@@ -3445,11 +3365,166 @@ document.addEventListener("DOMContentLoaded", async () => {
           body.admin-preview-edit-mode .admin-preview-editable { position: relative !important; cursor: pointer !important; }
           body.admin-preview-edit-mode .admin-preview-editable.admin-preview-selected { outline: 2px dashed #8b1e24 !important; outline-offset: -3px; }
           body.admin-preview-edit-mode [contenteditable="true"] { min-width: 2em; outline: 2px solid #d5a321 !important; outline-offset: 2px; cursor: text !important; background: rgba(255,250,220,.14); }
+          .admin-inline-editor { position: fixed; z-index: 2147483000; width: 320px; max-width: calc(100vw - 24px); padding: 16px; border: 1px solid rgba(107,17,24,.2); border-top: 4px solid #6b1118; border-radius: 12px; color: #3d0c0c; background: #fff; box-shadow: 0 12px 36px rgba(31,12,12,.24); font: 500 14px Anuphan, sans-serif; }
+          .admin-inline-editor h3 { margin: 0 0 10px; color: #3d0c0c; font: 700 16px Anuphan, sans-serif; }
+          .admin-inline-editor textarea, .admin-inline-editor input[type=url] { box-sizing: border-box; width: 100%; margin: 0 0 10px; padding: 9px 10px; border: 1px solid #d6c7c5; border-radius: 8px; color: #3d0c0c; background: #fff; font: 500 14px Anuphan, sans-serif; }
+          .admin-inline-editor textarea { min-height: 90px; resize: vertical; }
+          .admin-inline-editor-actions { display:flex; justify-content:flex-end; gap:8px; margin-top:8px; }
+          .admin-inline-editor button { min-height:36px; padding:7px 12px; border:1px solid #6b1118; border-radius:8px; color:#fff; background:#6b1118; font:700 13px Anuphan,sans-serif; cursor:pointer; }
+          .admin-inline-editor button.secondary { color:#6b1118; background:#fff; }
+          .admin-inline-editor .image-row { display:flex; gap:8px; align-items:center; margin-bottom:8px; }
+          .admin-inline-editor .image-row button { flex:0 0 auto; }
           .topbar[hidden], .floating-chat[hidden] { display: none !important; }
         `;
         previewDocument.head.appendChild(style);
       }
       previewDocument.body.classList.toggle("admin-preview-edit-mode", homepageEditMode);
+
+      const closeContextEditor = (restore = true) => {
+        const active = previewDocument._activeInlineEditor;
+        if (!active) return;
+        if (active.kind === "text") {
+          if (restore) active.target.textContent = active.originalText;
+          active.target.removeAttribute("contenteditable");
+        } else if (restore) {
+          if (active.targetStyle === null) active.target.removeAttribute("style");
+          else active.target.setAttribute("style", active.targetStyle);
+          if (active.announcementImage) {
+            if (active.announcementImageSrc === null) active.announcementImage.removeAttribute("src");
+            else active.announcementImage.setAttribute("src", active.announcementImageSrc);
+            active.announcementLink.hidden = active.announcementLinkHidden;
+            active.announcementPlaceholder.hidden = active.announcementPlaceholderHidden;
+          }
+        }
+        previewDocument.querySelectorAll(".admin-preview-selected").forEach((selected) => selected.classList.remove("admin-preview-selected"));
+        active.panel.remove();
+        previewDocument._activeInlineEditor = null;
+        closeInlineContextEditor = null;
+      };
+
+      const placeContextEditor = (panel, target) => {
+        previewDocument.body.appendChild(panel);
+        const box = target.getBoundingClientRect();
+        const width = panel.getBoundingClientRect().width;
+        const height = panel.getBoundingClientRect().height;
+        let left = box.right + 12;
+        if (left + width > previewDocument.defaultView.innerWidth - 12) left = box.left - width - 12;
+        left = Math.max(12, Math.min(left, previewDocument.defaultView.innerWidth - width - 12));
+        const top = Math.max(12, Math.min(box.top, previewDocument.defaultView.innerHeight - height - 12));
+        panel.style.left = `${left}px`;
+        panel.style.top = `${top}px`;
+      };
+
+      const makeContextPanel = (title, target) => {
+        if (previewDocument._activeInlineEditor) closeContextEditor(true);
+        const panel = previewDocument.createElement("aside");
+        panel.className = "admin-inline-editor";
+        panel.setAttribute("role", "dialog");
+        panel.setAttribute("aria-label", title);
+        panel.innerHTML = `<h3>${title}</h3><div class="admin-inline-editor-content"></div><div class="admin-inline-editor-actions"><button type="button" class="secondary admin-inline-cancel">ยกเลิก</button><button type="button" class="admin-inline-save">บันทึก</button></div>`;
+        placeContextEditor(panel, target);
+        panel.querySelector(".admin-inline-cancel").addEventListener("click", () => closeContextEditor(true));
+        panel.addEventListener("keydown", (event) => {
+          if (event.key === "Escape") closeContextEditor(true);
+          if ((event.ctrlKey || event.metaKey) && event.key === "Enter") panel.querySelector(".admin-inline-save").click();
+        });
+        const active = { panel, target };
+        previewDocument._activeInlineEditor = active;
+        closeInlineContextEditor = () => closeContextEditor(true);
+        return { panel, content: panel.querySelector(".admin-inline-editor-content"), active };
+      };
+
+      const openTextEditor = (textTarget) => {
+        const selector = cssSelectorFor(textTarget, previewDocument);
+        if (!selector) return;
+        const originalText = textTarget.innerText.trim();
+        const { panel, content, active } = makeContextPanel("แก้ไขข้อความ", textTarget);
+        active.kind = "text";
+        active.originalText = originalText;
+        active.selector = selector;
+        active.target = textTarget;
+        textTarget.contentEditable = "true";
+        const textarea = previewDocument.createElement("textarea");
+        textarea.value = originalText;
+        textarea.setAttribute("aria-label", "ข้อความที่แก้ไข");
+        content.appendChild(textarea);
+        const save = () => {
+          const value = textTarget.innerText.trim();
+          textTarget.contentEditable = "false";
+          if (!persistInlineEdit(selector, { type: "text", value })) {
+            textTarget.contentEditable = "true";
+            return;
+          }
+          closeContextEditor(false);
+        };
+        panel.querySelector(".admin-inline-save").addEventListener("click", save);
+        textarea.addEventListener("input", () => { textTarget.textContent = textarea.value; });
+        textTarget.addEventListener("input", () => { textarea.value = textTarget.innerText; });
+        textarea.focus();
+        textarea.select();
+      };
+
+      const openImageEditor = (imageTarget) => {
+        const selector = cssSelectorFor(imageTarget, previewDocument);
+        if (!selector) return;
+        const { panel, content, active } = makeContextPanel("เปลี่ยนภาพ", imageTarget);
+        active.kind = "image";
+        active.selector = selector;
+        active.target = imageTarget;
+        active.targetStyle = imageTarget.getAttribute("style");
+        if (imageTarget.id === "homeAnnouncement") {
+          active.announcementImage = imageTarget.querySelector("#homeAnnouncementImage");
+          active.announcementLink = imageTarget.querySelector("#homeAnnouncementLink");
+          active.announcementPlaceholder = imageTarget.querySelector("#homeAnnouncementPlaceholder");
+          active.announcementImageSrc = active.announcementImage?.getAttribute("src") ?? null;
+          active.announcementLinkHidden = active.announcementLink?.hidden ?? true;
+          active.announcementPlaceholderHidden = active.announcementPlaceholder?.hidden ?? false;
+        }
+        const file = previewDocument.createElement("input");
+        file.type = "file";
+        file.accept = "image/*";
+        file.hidden = true;
+        const url = previewDocument.createElement("input");
+        url.type = "url";
+        url.placeholder = "วาง URL ภาพ";
+        const pickRow = previewDocument.createElement("div");
+        pickRow.className = "image-row";
+        const pick = previewDocument.createElement("button");
+        pick.type = "button";
+        pick.textContent = "เลือกรูปจากเครื่อง";
+        pick.addEventListener("click", () => file.click());
+        pickRow.append(pick, file);
+        const applyUrl = previewDocument.createElement("button");
+        applyUrl.type = "button";
+        applyUrl.className = "secondary";
+        applyUrl.textContent = "แสดงตัวอย่าง URL";
+        const contentApply = (imageUrl) => {
+          if (imageTarget.matches(".hero, .news-image")) imageTarget.style.backgroundImage = `url("${imageUrl.replaceAll('"', "%22")}")`;
+          if (imageTarget.id === "homeAnnouncement") {
+            if (active.announcementImage && active.announcementLink && active.announcementPlaceholder) {
+              active.announcementImage.src = imageUrl;
+              active.announcementLink.hidden = false;
+              active.announcementPlaceholder.hidden = true;
+            }
+          }
+          active.imageValue = imageUrl;
+        };
+        file.addEventListener("change", async () => {
+          const selectedFile = file.files?.[0];
+          if (!selectedFile) return;
+          const imageData = await compressImageFile(selectedFile, 1600, 900, 0.85);
+          contentApply(imageData);
+        });
+        applyUrl.addEventListener("click", () => { if (url.value.trim()) contentApply(url.value.trim()); });
+        content.append(pickRow, url, applyUrl);
+        panel.querySelector(".admin-inline-save").addEventListener("click", () => {
+          if (!active.imageValue) return;
+          if (!persistInlineEdit(selector, { type: "image", value: active.imageValue })) return;
+          closeContextEditor(false);
+        });
+        url.focus();
+      };
+
       const editTargets = [
         ".site-header", ".hero", "#homeAnnouncement", ".info-strip", ".service-grid",
         ".public-report-section", ".news-section", ".about-section", ".contact-section", ".site-footer"
@@ -3471,23 +3546,12 @@ document.addEventListener("DOMContentLoaded", async () => {
             target.classList.add("admin-preview-selected");
             const textTarget = event.target.closest(editableTextSelector);
             if (textTarget && target.contains(textTarget)) {
-              const selector = cssSelectorFor(textTarget, previewDocument);
-              if (!selector) return;
-              textTarget.dataset.homeInlineSelector = selector;
-              textTarget.contentEditable = "true";
-              textTarget.spellcheck = true;
-              pendingHomepageEdits.set(selector, { type: "text", value: textTarget.innerText.trim() });
-              textTarget.focus();
-              setEditorControls({ showSave: true });
+              openTextEditor(textTarget);
               return;
             }
             const imageTarget = event.target.closest(".news-image") || (target.matches(".hero, #homeAnnouncement") ? target : null);
             if (imageTarget) {
-              selectedImageSelector = cssSelectorFor(imageTarget, previewDocument);
-              setEditorControls({ showSave: pendingHomepageEdits.size > 0, showImage: true });
-            } else {
-              selectedImageSelector = "";
-              setEditorControls({ showSave: pendingHomepageEdits.size > 0 });
+              openImageEditor(imageTarget);
             }
           });
           target.addEventListener("keydown", (event) => {

@@ -74,14 +74,6 @@
       <div class="admin-home-editor-bar">
         <div><strong>หน้าเว็บไซต์</strong><span>เปิดโหมดแก้ไข แล้วคลิกข้อความหรือภาพที่ต้องการเปลี่ยน</span></div>
         <button class="btn btn-primary small" id="toggleHomepageEditMode" type="button" aria-pressed="false">เข้าโหมดแก้ไข</button>
-        <div class="admin-home-edit-actions" id="homepageInlineEditActions" hidden>
-          <button class="btn btn-light small" id="selectHomepageInlineImage" type="button" hidden>เลือกรูปภาพ</button>
-          <input id="homepageInlineImageFile" type="file" accept="image/*" hidden />
-          <input id="homepageInlineImageUrl" type="url" placeholder="วาง URL ภาพ" aria-label="URL ภาพใหม่" hidden />
-          <button class="btn btn-light small" id="applyHomepageInlineImageUrl" type="button" hidden>ใช้ URL</button>
-          <button class="btn btn-primary small" id="saveHomepageInlineEdits" type="button" hidden>บันทึก</button>
-          <button class="btn btn-light small" id="cancelHomepageInlineEdits" type="button" hidden>ยกเลิก</button>
-        </div>
       </div>
       <iframe id="adminHomepagePreview" src="index.html?adminPreview=1" title="ตัวอย่างหน้าแรกของเว็บไซต์"></iframe>
     </section>
@@ -1130,7 +1122,7 @@
 
     <script src="assets/js/backend-config.js?v=6.1"></script>
     <script src="assets/js/backend.js?v=6.1"></script>
-    <script src="assets/js/script.js?v=6.11"></script>
+    <script src="assets/js/script.js?v=6.12"></script>
 
     <!-- Patch: wire ปุ่ม publishNewsButton2 ให้เปิด modal เดียวกัน -->
     <script>
