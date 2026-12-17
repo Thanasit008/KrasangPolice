@@ -3259,6 +3259,9 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   const adminHomepagePreview = document.getElementById("adminHomepagePreview");
   if (adminHomepagePreview) {
+    let homepageEditMode = false;
+    let homepageEditTargets = [];
+    const toggleHomepageEditMode = document.getElementById("toggleHomepageEditMode");
     const adminTools = document.getElementById("adminTools");
     const toggleAdminTools = document.getElementById("toggleAdminTools");
     const setAdminToolsVisible = (visible) => {
@@ -3274,6 +3277,21 @@ document.addEventListener("DOMContentLoaded", async () => {
       setAdminToolsVisible(shouldShow);
       if (shouldShow) adminTools?.scrollIntoView({ behavior: "smooth", block: "start" });
     });
+    toggleHomepageEditMode?.addEventListener("click", () => {
+      homepageEditMode = !homepageEditMode;
+      toggleHomepageEditMode.textContent = homepageEditMode ? "ออกจากโหมดแก้ไข" : "เข้าโหมดแก้ไข";
+      toggleHomepageEditMode.setAttribute("aria-pressed", String(homepageEditMode));
+      const previewDocument = adminHomepagePreview.contentDocument;
+      if (previewDocument?.body) {
+        previewDocument.body.classList.toggle("admin-preview-edit-mode", homepageEditMode);
+        homepageEditTargets.forEach((target) => {
+          target.classList.remove("admin-preview-selected");
+          target.classList.toggle("admin-preview-editable", homepageEditMode);
+          if (homepageEditMode) target.tabIndex = 0;
+          else target.removeAttribute("tabindex");
+        });
+      }
+    });
     const initializeHomepagePreview = () => {
       let previewDocument;
       try { previewDocument = adminHomepagePreview.contentDocument; } catch (error) { return; }
@@ -3284,15 +3302,16 @@ document.addEventListener("DOMContentLoaded", async () => {
         const style = previewDocument.createElement("style");
         style.id = "adminPreviewEditStyles";
         style.textContent = `
-          .admin-preview-editable { position: relative !important; cursor: pointer !important; }
-          .admin-preview-editable:focus-visible { outline: 2px solid #8b1e24 !important; outline-offset: 3px; }
-          .admin-preview-editable.admin-preview-selected { outline: 2px dashed #8b1e24 !important; outline-offset: -3px; }
+          body.admin-preview-edit-mode .admin-preview-editable { position: relative !important; cursor: pointer !important; }
+          body.admin-preview-edit-mode .admin-preview-editable:focus-visible { outline: 2px solid #8b1e24 !important; outline-offset: 3px; }
+          body.admin-preview-edit-mode .admin-preview-editable.admin-preview-selected { outline: 2px dashed #8b1e24 !important; outline-offset: -3px; }
           .admin-preview-edit-action { position: absolute; z-index: 99999; top: 12px; right: 12px; display: none; padding: 9px 14px; border: 0; border-radius: 8px; color: #fff; background: #6b1118; font: 700 14px Anuphan, sans-serif; box-shadow: 0 4px 14px rgba(61,12,12,.2); cursor: pointer; }
           .topbar[hidden], .floating-chat[hidden] { display: none !important; }
-          .admin-preview-editable.admin-preview-selected > .admin-preview-edit-action { display: inline-flex; }
+          body.admin-preview-edit-mode .admin-preview-editable.admin-preview-selected > .admin-preview-edit-action { display: inline-flex; }
         `;
         previewDocument.head.appendChild(style);
       }
+      previewDocument.body.classList.toggle("admin-preview-edit-mode", homepageEditMode);
       const editTargets = [
         [".site-header", "pageContentManager", "เมนูเว็บไซต์"],
         [".hero", "station", "ภาพและข้อความหลัก"],
@@ -3304,23 +3323,27 @@ document.addEventListener("DOMContentLoaded", async () => {
         [".contact-section", "contact", "ข้อมูลติดต่อ"],
         [".site-footer", "footerManager", "ข้อมูลท้ายเว็บ"]
       ];
+      homepageEditTargets = [];
       editTargets.forEach(([selector, destination, label]) => {
         previewDocument.querySelectorAll(selector).forEach((target) => {
           if (target.dataset.adminEditBound) return;
           target.dataset.adminEditBound = "true";
-          target.classList.add("admin-preview-editable");
-          target.tabIndex = 0;
+          target.classList.toggle("admin-preview-editable", homepageEditMode);
+          if (homepageEditMode) target.tabIndex = 0;
+          homepageEditTargets.push(target);
           const action = previewDocument.createElement("button");
           action.type = "button";
           action.className = "admin-preview-edit-action";
           action.textContent = `✎ แก้ไข${label}`;
           target.appendChild(action);
           action.addEventListener("click", (event) => {
+            if (!homepageEditMode) return;
             event.preventDefault();
             event.stopPropagation();
             window.parent.postMessage({ type: "krasang-admin-edit", destination }, window.location.origin);
           });
           target.addEventListener("click", (event) => {
+            if (!homepageEditMode) return;
             if (event.target.closest(".admin-preview-edit-action")) return;
             event.preventDefault();
             event.stopPropagation();

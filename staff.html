@@ -72,7 +72,8 @@
 
     <section class="admin-home-editor" aria-label="ตัวอย่างหน้าแรกสำหรับแก้ไข">
       <div class="admin-home-editor-bar">
-        <div><strong>แก้ไขหน้าเว็บไซต์</strong><span>คลิกส่วนที่ต้องการ แล้วเลือก “แก้ไขส่วนนี้”</span></div>
+        <div><strong>หน้าเว็บไซต์</strong><span>ใช้งานได้เหมือนหน้าแรก · เปิดโหมดแก้ไขเพื่อปรับเนื้อหา</span></div>
+        <button class="btn btn-primary small" id="toggleHomepageEditMode" type="button" aria-pressed="false">เข้าโหมดแก้ไข</button>
         <button class="btn btn-light small" id="toggleAdminTools" type="button" aria-expanded="false">เครื่องมือจัดการเพิ่มเติม</button>
       </div>
       <iframe id="adminHomepagePreview" src="index.html?adminPreview=1" title="ตัวอย่างหน้าแรกของเว็บไซต์"></iframe>
@@ -1122,7 +1123,7 @@
 
     <script src="assets/js/backend-config.js?v=6.1"></script>
     <script src="assets/js/backend.js?v=6.1"></script>
-    <script src="assets/js/script.js?v=6.7"></script>
+    <script src="assets/js/script.js?v=6.8"></script>
 
     <!-- Patch: wire ปุ่ม publishNewsButton2 ให้เปิด modal เดียวกัน -->
     <script>
