@@ -3259,6 +3259,21 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   const adminHomepagePreview = document.getElementById("adminHomepagePreview");
   if (adminHomepagePreview) {
+    const adminTools = document.getElementById("adminTools");
+    const toggleAdminTools = document.getElementById("toggleAdminTools");
+    const setAdminToolsVisible = (visible) => {
+      if (!adminTools) return;
+      adminTools.hidden = !visible;
+      if (toggleAdminTools) {
+        toggleAdminTools.setAttribute("aria-expanded", String(visible));
+        toggleAdminTools.textContent = visible ? "ซ่อนเครื่องมือจัดการ" : "เครื่องมือจัดการเพิ่มเติม";
+      }
+    };
+    toggleAdminTools?.addEventListener("click", () => {
+      const shouldShow = Boolean(adminTools?.hidden);
+      setAdminToolsVisible(shouldShow);
+      if (shouldShow) adminTools?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
     const initializeHomepagePreview = () => {
       let previewDocument;
       try { previewDocument = adminHomepagePreview.contentDocument; } catch (error) { return; }
@@ -3355,7 +3370,8 @@ document.addEventListener("DOMContentLoaded", async () => {
       }
       const target = document.getElementById(destination);
       if (target) {
-        target.scrollIntoView({ behavior: "smooth", block: "start" });
+        setAdminToolsVisible(true);
+        window.setTimeout(() => target.scrollIntoView({ behavior: "smooth", block: "start" }), 30);
         target.classList.add("admin-edit-focus");
         window.setTimeout(() => target.classList.remove("admin-edit-focus"), 1800);
       }
