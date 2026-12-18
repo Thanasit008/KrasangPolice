@@ -3302,7 +3302,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     let homepageEditTargets = [];
     let closeInlineContextEditor = null;
     const toggleHomepageEditMode = document.getElementById("toggleHomepageEditMode");
-    const editableTextSelector = "#heroTitle,#heroSubtitle,#heroDescription,.brand-lg,.brand-sub,.main-nav a,.eyebrow,.hero-notes span,.hero-emergency-info,.hero-actions a,.home-announcement-placeholder strong,.home-announcement-placeholder span,.section-title h3,.section-title p,.mini-title,.info-card .label,.info-card strong,.service-card h4,.service-card p,.service-link-label,.news-card h4,.news-card p,.news-tag,.news-date,.about-section h3,.about-section p,.contact-section h3,.contact-section p,.footer-col h3,.footer-col h4,.footer-col p,.footer-col strong,.footer-col span,h1,h2,h3,h4,p,span,strong,a";
+    const editableTextSelector = "#heroTitle,#heroSubtitle,#heroDescription,.brand-lg,.brand-sub,.main-nav a,.eyebrow,.hero-notes span,.hero-emergency-info,.hero-actions a,.section-title h3,.section-title p,.mini-title,.info-card .label,.info-card strong,.service-card h4,.service-card p,.service-link-label,.news-card h4,.news-card p,.news-tag,.news-date,.about-section h3,.about-section p,.contact-section h3,.contact-section p,.footer-col h3,.footer-col h4,.footer-col p,.footer-col strong,.footer-col span,h1,h2,h3,h4,p,span,strong,a";
 
     const cssSelectorFor = (element, previewDocument) => {
       const root = element.closest("[id],header.site-header,footer.site-footer,section.hero,section.home-announcement,section.public-report-section,section.about-section,section.contact-section") || previewDocument.body;
@@ -3545,7 +3545,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             previewDocument.querySelectorAll(".admin-preview-selected").forEach((selected) => selected.classList.remove("admin-preview-selected"));
             target.classList.add("admin-preview-selected");
             const textTarget = event.target.closest(editableTextSelector);
-            if (textTarget && target.contains(textTarget)) {
+            if (textTarget && target.contains(textTarget) && !textTarget.closest(".home-announcement-placeholder")) {
               openTextEditor(textTarget);
               return;
             }
