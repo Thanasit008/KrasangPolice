@@ -3526,7 +3526,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       };
 
       const editTargets = [
-        ".site-header", ".hero", "#homeAnnouncement", ".info-strip", ".service-grid",
+        ".site-header", ".hero", "#homeAnnouncement", ".info-strip", ".main-sections", ".service-grid",
         ".public-report-section", ".news-section", ".about-section", ".contact-section", ".site-footer"
       ];
       homepageEditTargets = [];
