@@ -2623,7 +2623,8 @@ function createEmptyReportRow(key = "sound") {
 
     time: "",
 
-    status: "รออนุมัติ"
+    status: "รออนุมัติ",
+    image: ""
 
   };
 
@@ -2809,6 +2810,18 @@ function renderReportRows(rows) {
 
           </div>
 
+          <div class="field-item col-image">
+
+            <label>
+
+              <span class="field-label">รูปภาพประกอบ (URL)</span>
+
+              <input data-field="image" value="${(row.image || "").replace(/"/g, '&quot;')}" placeholder="วางลิงก์รูปภาพ หรือเว้นว่างได้" />
+
+            </label>
+
+          </div>
+
         </div>
 
       </div>
@@ -2841,7 +2854,8 @@ function readReportRows() {
 
     time: row.querySelector('[data-field="time"]').value.trim(),
 
-    status: row.querySelector('[data-field="status"]').value.trim()
+    status: row.querySelector('[data-field="status"]').value.trim(),
+    image: row.querySelector('[data-field="image"]')?.value.trim() || ""
 
   }));
 
@@ -3542,6 +3556,10 @@ document.addEventListener("DOMContentLoaded", async () => {
             if (event.target.closest('[contenteditable="true"]')) return;
             event.preventDefault();
             event.stopPropagation();
+            if (target.matches(".public-report-section")) {
+              document.getElementById("editReportData")?.click();
+              return;
+            }
             previewDocument.querySelectorAll(".admin-preview-selected").forEach((selected) => selected.classList.remove("admin-preview-selected"));
             target.classList.add("admin-preview-selected");
             const textTarget = event.target.closest(editableTextSelector);
@@ -3868,7 +3886,8 @@ document.addEventListener("DOMContentLoaded", async () => {
 
           time: entry.time && entry.time !== "-" ? entry.time : "",
 
-          status: entry.status || "รออนุมัติ"
+          status: entry.status || "รออนุมัติ",
+          image: entry.image || ""
 
         });
 
@@ -5751,7 +5770,9 @@ document.addEventListener("DOMContentLoaded", async () => {
 
               time: row.time || "-",
 
-              status: row.status || "รออนุมัติ"
+              status: row.status || "รออนุมัติ",
+
+              image: row.image || ""
 
             }))
 
