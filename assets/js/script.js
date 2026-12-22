@@ -87,6 +87,9 @@ function applyHomeInlineEdits() {
           placeholder.hidden = true;
         }
       }
+    } else if (edit?.type === "link" && element.matches("a.footer-fb-btn")) {
+      const linkUrl = String(edit.value || "");
+      if (linkUrl) element.href = linkUrl;
     } else if (edit?.type === "text" && element.textContent !== String(edit.value ?? "")) {
       element.textContent = String(edit.value ?? "");
     }
@@ -3400,6 +3403,9 @@ document.addEventListener("DOMContentLoaded", async () => {
         if (active.kind === "text") {
           if (restore) active.target.textContent = active.originalText;
           active.target.removeAttribute("contenteditable");
+        } else if (active.kind === "link" && restore) {
+          if (active.originalHref === null) active.target.removeAttribute("href");
+          else active.target.setAttribute("href", active.originalHref);
         } else if (restore) {
           if (active.targetStyle === null) active.target.removeAttribute("style");
           else active.target.setAttribute("style", active.targetStyle);
@@ -3476,6 +3482,37 @@ document.addEventListener("DOMContentLoaded", async () => {
         textTarget.addEventListener("input", () => { textarea.value = textTarget.innerText; });
         textarea.focus();
         textarea.select();
+      };
+
+      const openLinkEditor = (linkTarget) => {
+        const selector = cssSelectorFor(linkTarget, previewDocument);
+        if (!selector) return;
+        const { panel, content, active } = makeContextPanel("แก้ไขลิงก์ Facebook", linkTarget);
+        active.kind = "link";
+        active.selector = selector;
+        active.target = linkTarget;
+        active.originalHref = linkTarget.getAttribute("href");
+        const url = previewDocument.createElement("input");
+        url.type = "url";
+        url.value = active.originalHref || "";
+        url.placeholder = "https://www.facebook.com/ชื่อเพจ";
+        url.setAttribute("aria-label", "ลิงก์เพจ Facebook");
+        content.appendChild(url);
+        panel.querySelector(".admin-inline-save").addEventListener("click", () => {
+          const value = url.value.trim();
+          if (!value || !url.checkValidity()) {
+            url.reportValidity();
+            return;
+          }
+          linkTarget.href = value;
+          if (!persistInlineEdit(selector, { type: "link", value })) {
+            linkTarget.setAttribute("href", active.originalHref || "");
+            return;
+          }
+          closeContextEditor(false);
+        });
+        url.focus();
+        url.select();
       };
 
       const openImageEditor = (imageTarget) => {
@@ -3562,6 +3599,11 @@ document.addEventListener("DOMContentLoaded", async () => {
             }
             previewDocument.querySelectorAll(".admin-preview-selected").forEach((selected) => selected.classList.remove("admin-preview-selected"));
             target.classList.add("admin-preview-selected");
+            const linkTarget = event.target.closest("a.footer-fb-btn");
+            if (linkTarget && target.matches(".site-footer")) {
+              openLinkEditor(linkTarget);
+              return;
+            }
             const textTarget = event.target.closest(editableTextSelector);
             if (textTarget && target.contains(textTarget) && !textTarget.closest(".home-announcement-placeholder")) {
               openTextEditor(textTarget);
