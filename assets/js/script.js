@@ -65,13 +65,17 @@ const HOME_INLINE_EDITS_KEY = "krasang_home_inline_data";
 function applyHomeInlineEdits() {
   let edits = {};
   try { edits = JSON.parse(storage.getItem(HOME_INLINE_EDITS_KEY, "{}")) || {}; } catch (error) { return; }
+  const pageKey = decodeURIComponent(window.location.pathname.split("/").pop() || "index.html");
+  document.body.dataset.adminEditPage = pageKey;
   Object.entries(edits).forEach(([selector, edit]) => {
     let element;
     try { element = document.querySelector(selector); } catch (error) { return; }
     if (!element || element.isContentEditable) return;
     if (edit?.type === "image") {
       const imageUrl = String(edit.value || "");
-      if (element.matches(".hero, .news-image")) {
+      if (element instanceof HTMLImageElement) {
+        if (imageUrl && element.getAttribute("src") !== imageUrl) element.setAttribute("src", imageUrl);
+      } else if (element.matches(".hero, .page-banner, .news-image")) {
         const backgroundImage = `url("${imageUrl.replaceAll('"', "%22")}")`;
         if (element.dataset.homeInlineBackground !== element.style.backgroundImage) {
           element.style.backgroundImage = backgroundImage;
@@ -3319,14 +3323,19 @@ document.addEventListener("DOMContentLoaded", async () => {
     let homepageEditTargets = [];
     let closeInlineContextEditor = null;
     const toggleHomepageEditMode = document.getElementById("toggleHomepageEditMode");
+    const previewPageSelect = document.getElementById("adminPreviewPageSelect");
     const editableTextSelector = "#heroTitle,#heroSubtitle,#heroDescription,.brand-lg,.brand-sub,.main-nav a,.eyebrow,.hero-notes span,.hero-emergency-info,.hero-actions a,.section-title h3,.section-title p,.mini-title,.info-card .label,.info-card strong,.service-card h4,.service-card p,.service-link-label,.news-card h4,.news-card p,.news-tag,.news-date,.about-section h3,.about-section p,.contact-section h3,.contact-section p,.footer-col h3,.footer-col h4,.footer-col p,.footer-col strong,.footer-col span,h1,h2,h3,h4,p,span,strong,a";
 
     const cssSelectorFor = (element, previewDocument) => {
+      const pageKey = decodeURIComponent(previewDocument.location.pathname.split("/").pop() || "index.html");
+      const sharedElement = element.closest("header.site-header,footer.site-footer");
+      const pageScope = sharedElement ? "body" : `body[data-admin-edit-page="${pageKey}"]`;
       const root = element.closest("[id],header.site-header,footer.site-footer,section.hero,section.home-announcement,section.public-report-section,section.about-section,section.contact-section") || previewDocument.body;
       const rootSelector = root.id
         ? `#${CSS.escape(root.id)}`
         : `${root.tagName.toLowerCase()}${Array.from(root.classList).map((className) => `.${CSS.escape(className)}`).join("")}`;
-      if (element === root) return rootSelector;
+      const selectorPrefix = root === previewDocument.body ? pageScope : `${pageScope} ${rootSelector}`;
+      if (element === root) return selectorPrefix;
       const path = [];
       let current = element;
       while (current && current !== root) {
@@ -3335,7 +3344,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         path.unshift(`${current.tagName.toLowerCase()}:nth-of-type(${siblings.indexOf(current) + 1})`);
         current = current.parentElement;
       }
-      return current === root ? `${rootSelector} > ${path.join(" > ")}` : "";
+      return current === root ? `${selectorPrefix} > ${path.join(" > ")}` : "";
     };
 
     const persistInlineEdit = (selector, edit) => {
@@ -3369,10 +3378,19 @@ document.addEventListener("DOMContentLoaded", async () => {
       }
     });
 
+    previewPageSelect?.addEventListener("change", () => {
+      if (closeInlineContextEditor) {
+        closeInlineContextEditor();
+        closeInlineContextEditor = null;
+      }
+      adminHomepagePreview.src = `${previewPageSelect.value}?adminPreview=1`;
+    });
+
     const initializeHomepagePreview = () => {
       let previewDocument;
       try { previewDocument = adminHomepagePreview.contentDocument; } catch (error) { return; }
       if (!previewDocument || !previewDocument.body) return;
+      previewDocument.body.dataset.adminEditPage = decodeURIComponent(previewDocument.location.pathname.split("/").pop() || "index.html");
       previewDocument.querySelector(".topbar")?.setAttribute("hidden", "hidden");
       previewDocument.querySelector(".floating-chat")?.setAttribute("hidden", "hidden");
       if (!previewDocument.getElementById("adminPreviewEditStyles")) {
@@ -3409,6 +3427,10 @@ document.addEventListener("DOMContentLoaded", async () => {
         } else if (restore) {
           if (active.targetStyle === null) active.target.removeAttribute("style");
           else active.target.setAttribute("style", active.targetStyle);
+          if (active.originalImageSrc !== undefined) {
+            if (active.originalImageSrc === null) active.target.removeAttribute("src");
+            else active.target.setAttribute("src", active.originalImageSrc);
+          }
           if (active.announcementImage) {
             if (active.announcementImageSrc === null) active.announcementImage.removeAttribute("src");
             else active.announcementImage.setAttribute("src", active.announcementImageSrc);
@@ -3523,6 +3545,9 @@ document.addEventListener("DOMContentLoaded", async () => {
         active.selector = selector;
         active.target = imageTarget;
         active.targetStyle = imageTarget.getAttribute("style");
+        if (imageTarget instanceof previewDocument.defaultView.HTMLImageElement) {
+          active.originalImageSrc = imageTarget.getAttribute("src");
+        }
         if (imageTarget.id === "homeAnnouncement") {
           active.announcementImage = imageTarget.querySelector("#homeAnnouncementImage");
           active.announcementLink = imageTarget.querySelector("#homeAnnouncementLink");
@@ -3550,7 +3575,8 @@ document.addEventListener("DOMContentLoaded", async () => {
         applyUrl.className = "secondary";
         applyUrl.textContent = "แสดงตัวอย่าง URL";
         const contentApply = (imageUrl) => {
-          if (imageTarget.matches(".hero, .news-image")) imageTarget.style.backgroundImage = `url("${imageUrl.replaceAll('"', "%22")}")`;
+          if (imageTarget instanceof previewDocument.defaultView.HTMLImageElement) imageTarget.src = imageUrl;
+          else if (imageTarget.matches(".hero, .page-banner, .news-image")) imageTarget.style.backgroundImage = `url("${imageUrl.replaceAll('"', "%22")}")`;
           if (imageTarget.id === "homeAnnouncement") {
             if (active.announcementImage && active.announcementLink && active.announcementPlaceholder) {
               active.announcementImage.src = imageUrl;
@@ -3577,11 +3603,11 @@ document.addEventListener("DOMContentLoaded", async () => {
       };
 
       const editTargets = [
-        ".site-header", ".hero", "#homeAnnouncement", ".info-strip", ".main-sections", ".service-grid",
-        ".public-report-section", ".news-section", ".about-section", ".contact-section", ".site-footer"
+        ".site-header", ".hero", ".page-banner", "#homeAnnouncement", ".info-strip", ".main-sections", ".service-grid",
+        ".public-report-section", ".news-section", ".about-section", ".contact-section", "main.page-main", ".content-box", ".site-footer"
       ];
       homepageEditTargets = [];
-      editTargets.forEach((selector) => {
+      const bindPreviewEditTargets = () => editTargets.forEach((selector) => {
         previewDocument.querySelectorAll(selector).forEach((target) => {
           if (target.dataset.adminEditBound) return;
           target.dataset.adminEditBound = "true";
@@ -3609,7 +3635,7 @@ document.addEventListener("DOMContentLoaded", async () => {
               openTextEditor(textTarget);
               return;
             }
-            const imageTarget = event.target.closest(".news-image") || (target.matches(".hero, #homeAnnouncement") ? target : null);
+            const imageTarget = event.target.closest("img, .news-image") || (target.matches(".hero, .page-banner, #homeAnnouncement") ? target : null);
             if (imageTarget) {
               openImageEditor(imageTarget);
             }
@@ -3622,6 +3648,11 @@ document.addEventListener("DOMContentLoaded", async () => {
           });
         });
       });
+      bindPreviewEditTargets();
+      const editTargetObserver = new previewDocument.defaultView.MutationObserver(bindPreviewEditTargets);
+      editTargetObserver.observe(previewDocument.body, { childList: true, subtree: true });
+      adminHomepagePreview._adminEditTargetObserver?.disconnect();
+      adminHomepagePreview._adminEditTargetObserver = editTargetObserver;
       const updatePreviewHeight = () => {
         const pageHeight = Math.max(previewDocument.documentElement.scrollHeight, previewDocument.body.scrollHeight);
         adminHomepagePreview.style.height = `${pageHeight}px`;
