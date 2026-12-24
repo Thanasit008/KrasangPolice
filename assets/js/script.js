@@ -3368,6 +3368,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       const previewDocument = adminHomepagePreview.contentDocument;
       if (previewDocument?.body) {
         previewDocument.body.classList.toggle("admin-preview-edit-mode", homepageEditMode);
+        adminHomepagePreview._updatePreviewHeight?.();
         homepageEditTargets.forEach((target) => {
           target.classList.remove("admin-preview-selected");
           target.classList.toggle("admin-preview-editable", homepageEditMode);
@@ -3391,6 +3392,9 @@ document.addEventListener("DOMContentLoaded", async () => {
           body.admin-preview-edit-mode .admin-preview-editable { position: relative !important; cursor: pointer !important; }
           body.admin-preview-edit-mode .admin-preview-editable.admin-preview-selected { outline: 2px dashed #8b1e24 !important; outline-offset: -3px; }
           body.admin-preview-edit-mode [contenteditable="true"] { min-width: 2em; outline: 2px solid #d5a321 !important; outline-offset: 2px; cursor: text !important; background: rgba(255,250,220,.14); }
+          body.admin-preview-edit-mode { min-height: 100vh; display: flex; flex-direction: column; }
+          body.admin-preview-edit-mode > main, body.admin-preview-edit-mode > .page-main { flex: 1 0 auto; }
+          body.admin-preview-edit-mode > footer.site-footer { margin-top: auto; }
           .admin-inline-editor { position: fixed; z-index: 2147483000; width: 320px; max-width: calc(100vw - 24px); padding: 16px; border: 1px solid rgba(107,17,24,.2); border-top: 4px solid #6b1118; border-radius: 12px; color: #3d0c0c; background: #fff; box-shadow: 0 12px 36px rgba(31,12,12,.24); font: 500 14px Anuphan, sans-serif; }
           .admin-inline-editor h3 { margin: 0 0 10px; color: #3d0c0c; font: 700 16px Anuphan, sans-serif; }
           .admin-inline-editor textarea, .admin-inline-editor input[type=url] { box-sizing: border-box; width: 100%; margin: 0 0 10px; padding: 9px 10px; border: 1px solid #d6c7c5; border-radius: 8px; color: #3d0c0c; background: #fff; font: 500 14px Anuphan, sans-serif; }
@@ -3661,9 +3665,12 @@ document.addEventListener("DOMContentLoaded", async () => {
       adminHomepagePreview._adminEditTargetObserver?.disconnect();
       adminHomepagePreview._adminEditTargetObserver = editTargetObserver;
       const updatePreviewHeight = () => {
+        if (homepageEditMode) previewDocument.body.style.minHeight = `${window.innerHeight}px`;
+        else previewDocument.body.style.removeProperty("min-height");
         const pageHeight = Math.max(previewDocument.documentElement.scrollHeight, previewDocument.body.scrollHeight);
         adminHomepagePreview.style.height = `${pageHeight}px`;
       };
+      adminHomepagePreview._updatePreviewHeight = updatePreviewHeight;
       updatePreviewHeight();
       if (previewDocument.defaultView.ResizeObserver) {
         const previewResizeObserver = new previewDocument.defaultView.ResizeObserver(updatePreviewHeight);
@@ -3671,6 +3678,10 @@ document.addEventListener("DOMContentLoaded", async () => {
         adminHomepagePreview._contentResizeObserver = previewResizeObserver;
       }
       previewDocument.defaultView.addEventListener("resize", updatePreviewHeight);
+      if (!adminHomepagePreview._adminOuterResizeBound) {
+        window.addEventListener("resize", () => adminHomepagePreview._updatePreviewHeight?.());
+        adminHomepagePreview._adminOuterResizeBound = true;
+      }
       if (previewDocument.fonts?.ready) previewDocument.fonts.ready.then(updatePreviewHeight);
       previewDocument.querySelectorAll("img").forEach((image) => image.addEventListener("load", updatePreviewHeight, { once: true }));
     };
