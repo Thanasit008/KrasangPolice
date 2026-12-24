@@ -3323,7 +3323,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     let homepageEditTargets = [];
     let closeInlineContextEditor = null;
     const toggleHomepageEditMode = document.getElementById("toggleHomepageEditMode");
-    const previewPageSelect = document.getElementById("adminPreviewPageSelect");
     const editableTextSelector = "#heroTitle,#heroSubtitle,#heroDescription,.brand-lg,.brand-sub,.main-nav a,.eyebrow,.hero-notes span,.hero-emergency-info,.hero-actions a,.section-title h3,.section-title p,.mini-title,.info-card .label,.info-card strong,.service-card h4,.service-card p,.service-link-label,.news-card h4,.news-card p,.news-tag,.news-date,.about-section h3,.about-section p,.contact-section h3,.contact-section p,.footer-col h3,.footer-col h4,.footer-col p,.footer-col strong,.footer-col span,h1,h2,h3,h4,p,span,strong,a";
 
     const cssSelectorFor = (element, previewDocument) => {
@@ -3376,14 +3375,6 @@ document.addEventListener("DOMContentLoaded", async () => {
           else target.removeAttribute("tabindex");
         });
       }
-    });
-
-    previewPageSelect?.addEventListener("change", () => {
-      if (closeInlineContextEditor) {
-        closeInlineContextEditor();
-        closeInlineContextEditor = null;
-      }
-      adminHomepagePreview.src = `${previewPageSelect.value}?adminPreview=1`;
     });
 
     const initializeHomepagePreview = () => {
@@ -3625,6 +3616,22 @@ document.addEventListener("DOMContentLoaded", async () => {
             }
             previewDocument.querySelectorAll(".admin-preview-selected").forEach((selected) => selected.classList.remove("admin-preview-selected"));
             target.classList.add("admin-preview-selected");
+            const navigationLink = event.target.closest(".main-nav a, .site-header a");
+            const navigationHref = navigationLink?.getAttribute("href")?.trim();
+            if (navigationLink && navigationHref) {
+              if (navigationHref === "#" || navigationHref.startsWith("#")) return;
+              if (!/^(?:https?:|mailto:|tel:)/i.test(navigationHref) && /\.html(?:[?#]|$)/i.test(navigationHref)) {
+                const nextPageUrl = new URL(navigationHref, previewDocument.location.href);
+                if (nextPageUrl.origin !== previewDocument.location.origin) return;
+                if (closeInlineContextEditor) {
+                  closeInlineContextEditor();
+                  closeInlineContextEditor = null;
+                }
+                nextPageUrl.searchParams.set("adminPreview", "1");
+                adminHomepagePreview.src = nextPageUrl.href;
+                return;
+              }
+            }
             const linkTarget = event.target.closest("a.footer-fb-btn");
             if (linkTarget && target.matches(".site-footer")) {
               openLinkEditor(linkTarget);

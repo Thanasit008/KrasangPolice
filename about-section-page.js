@@ -1,1 +1,1 @@
-document.write('<script src="assets/js/page-section-loader.js?v=2"><\/script>');
+document.write('<script src="assets/js/page-section-loader.js?v=3"><\/script>');

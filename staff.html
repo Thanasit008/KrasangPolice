@@ -72,16 +72,7 @@
 
     <section class="admin-home-editor" aria-label="ตัวอย่างหน้าเว็บไซต์สำหรับแก้ไข">
       <div class="admin-home-editor-bar">
-        <div><strong>หน้าเว็บไซต์</strong><span>เปิดโหมดแก้ไข แล้วคลิกข้อความหรือภาพที่ต้องการเปลี่ยน</span></div>
-        <label class="admin-preview-page-picker" style="display:flex;align-items:center;gap:8px;white-space:nowrap;"><span>เลือกหน้า</span><select id="adminPreviewPageSelect" aria-label="เลือกหน้าเว็บไซต์สำหรับแก้ไข" style="max-width:240px;padding:8px 10px;border:1px solid rgba(107,17,24,.2);border-radius:8px;background:#fff;color:var(--primary-dark);font:inherit;">
-          <option value="index.html">หน้าแรก</option>
-          <option value="about.html">เกี่ยวกับ สภ.</option><option value="about-history.html">ประวัติความเป็นมา</option><option value="about-vision.html">วิสัยทัศน์ / พันธกิจ</option><option value="about-structure.html">โครงสร้างองค์กร</option><option value="commanders.html">ทำเนียบผู้บังคับบัญชา</option>
-          <option value="services.html">บริการประชาชน</option><option value="service-online-report.html">แจ้งความออนไลน์</option><option value="service-lost-document.html">แจ้งเอกสารหาย</option><option value="service-conduct-certificate.html">หนังสือรับรองความประพฤติ</option><option value="service-complaint.html">ร้องเรียน / ร้องทุกข์</option><option value="service-permits.html">การขออนุญาต</option><option value="service-fine-payment.html">ชำระค่าปรับออนไลน์</option><option value="service-guide.html">คู่มือบริการประชาชน</option>
-          <option value="organization.html">ข้อมูลหน่วยงาน</option><option value="organization-budget.html">ข้อมูลงบประมาณ</option><option value="organization-personnel.html">ข้อมูลบุคลากร</option><option value="organization-crime-stats.html">สถิติคดี</option>
-          <option value="performance.html">ผลการปฏิบัติ</option><option value="performance-monthly.html">ผลปฏิบัติงานประจำเดือน</option><option value="performance-annual.html">รายงานประจำปี</option>
-          <option value="news.html">ข่าวสาร</option><option value="news-administration.html">ข่าวอำนวยการ</option><option value="news-crime-prevention.html">ข่าวป้องกันปราบปราม</option><option value="news-investigation.html">ข่าวสืบสวน</option><option value="news-inquiry.html">ข่าวสอบสวน</option><option value="news-traffic.html">ข่าวจราจร</option>
-          <option value="contact.html">ติดต่อเรา</option><option value="ita.html">มาตรฐาน ITA</option><option value="ita-2569.html">ITA 2569</option><option value="ita-eit.html">แบบวัด EIT</option><option value="ita-iit.html">แบบวัด IIT</option><option value="ita-oit.html">เปิดเผยข้อมูล OIT</option>
-        </select></label>
+        <div><strong>หน้าเว็บไซต์</strong><span>เข้าโหมดแก้ไข แล้วคลิกส่วนที่ต้องการแก้ หรือใช้แถบเมนูเพื่อไปหน้าอื่น</span></div>
         <button class="btn btn-primary small" id="toggleHomepageEditMode" type="button" aria-pressed="false">เข้าโหมดแก้ไข</button>
       </div>
       <iframe id="adminHomepagePreview" src="index.html?adminPreview=1" title="ตัวอย่างหน้าเว็บไซต์สำหรับแก้ไข"></iframe>
@@ -1131,7 +1122,7 @@
 
     <script src="assets/js/backend-config.js?v=6.1"></script>
     <script src="assets/js/backend.js?v=6.1"></script>
-    <script src="assets/js/script.js?v=6.17"></script>
+    <script src="assets/js/script.js?v=6.18"></script>
 
     <!-- Patch: wire ปุ่ม publishNewsButton2 ให้เปิด modal เดียวกัน -->
     <script>
