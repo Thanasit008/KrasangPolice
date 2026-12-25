@@ -3770,21 +3770,44 @@ body.admin-home-preview-mode #adminTools[hidden] { display:none !important; }
 /* Commander Profiles Grid */
 .commander-grid {
   display: grid !important;
-  grid-template-columns: 1fr !important;
   gap: 22px !important;
+}
+
+.commander-featured-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.commander-rank-grid {
+  display: grid;
+  gap: 18px;
+}
+
+.commander-deputy-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.commander-other-grid {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
 }
 
 .commander-card {
   background: #fbf7f6 !important;
   border: 1px solid rgba(107, 17, 24, 0.08) !important;
   border-radius: 18px !important;
-  padding: 20px 24px !important;
-  display: grid !important;
-  grid-template-columns: 100px minmax(0, 1fr) !important;
+  padding: 18px 16px !important;
+  display: flex !important;
+  flex-direction: column !important;
   align-items: center !important;
-  gap: 4px 22px !important;
-  text-align: left !important;
+  text-align: center !important;
   transition: all 0.2s ease !important;
+}
+
+.commander-card-featured {
+  width: min(100%, 360px);
+  padding: 22px !important;
+  background: #fff !important;
+  border-color: rgba(107, 17, 24, 0.18) !important;
 }
 
 .commander-card:hover {
@@ -3795,16 +3818,20 @@ body.admin-home-preview-mode #adminTools[hidden] { display:none !important; }
 }
 
 .commander-avatar {
-  width: 100px !important;
-  height: 100px !important;
-  border-radius: 50% !important;
-  margin: 0 !important;
-  grid-row: 1 / span 3 !important;
+  width: min(100%, 170px) !important;
+  height: 190px !important;
+  border-radius: 10px !important;
+  margin: 0 auto 12px !important;
   object-fit: cover !important;
   display: block !important;
   background: linear-gradient(135deg, #6b1118, #8b1e24) !important;
-  border: 3px solid rgba(107, 17, 24, 0.08) !important;
+  border: 2px solid rgba(107, 17, 24, 0.12) !important;
   box-shadow: 0 8px 20px rgba(107, 17, 24, 0.15) !important;
+}
+
+.commander-card-featured .commander-avatar {
+  width: min(100%, 280px) !important;
+  height: 300px !important;
 }
 
 .commander-name {
@@ -3815,8 +3842,14 @@ body.admin-home-preview-mode #adminTools[hidden] { display:none !important; }
 }
 
 @media (max-width: 520px) {
-  .commander-card { grid-template-columns: 72px minmax(0, 1fr) !important; gap: 4px 14px !important; padding: 16px !important; }
-  .commander-avatar { width: 72px !important; height: 72px !important; }
+  .commander-deputy-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .commander-other-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .commander-avatar { height: 160px !important; }
+  .commander-card-featured .commander-avatar { height: 250px !important; }
+}
+
+@media (max-width: 380px) {
+  .commander-deputy-grid, .commander-other-grid { grid-template-columns: 1fr; }
 }
 
 .commander-position {

@@ -29,7 +29,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       script.onerror = () => reject(new Error(`Unable to load ${src}`));
       document.body.append(script);
     });
-    await loadScript("assets/js/script.js?v=6.22");
+    await loadScript("assets/js/script.js?v=6.23");
     document.dispatchEvent(new Event("DOMContentLoaded"));
   } catch (error) {
     if (pageError) pageError.hidden = false;

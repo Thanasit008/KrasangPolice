@@ -549,22 +549,33 @@ function renderCommanderCards() {
   if (!commandersList) return;
 
   const commanders = getCommanderData();
+  const leaderIndex = commanders.findIndex((person) => getCommanderRank(person) === 0);
+  const featuredLeaderIndex = leaderIndex >= 0 ? leaderIndex : (commanders.length ? 0 : -1);
+  const leader = featuredLeaderIndex >= 0 ? commanders[featuredLeaderIndex] : null;
+  const deputies = commanders.filter((person, index) => index !== featuredLeaderIndex && getCommanderRank(person) === 1);
+  const otherCommanders = commanders.filter((person, index) => index !== featuredLeaderIndex && getCommanderRank(person) !== 1);
 
-  commandersList.innerHTML = commanders.map((person) => {
+  const makeCommanderCard = (person, cardClass = "") => {
     const name = person.name || "พ.ต.อ. ... ...";
     const position = person.position || "ผู้บังคับบัญชา";
     const status = person.status ? `<span class="status-chip status-approved" style="margin-top:12px;">${escapeHtml(person.status)}</span>` : "";
     const image = person.image || "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=500&q=80";
 
     return `
-      <div class="commander-card">
+      <div class="commander-card ${cardClass}">
         <img class="commander-avatar" src="${escapeHtml(image)}" alt="${escapeHtml(position)}" loading="lazy" />
         <div class="commander-name">${escapeHtml(name)}</div>
         <div class="commander-position">${escapeHtml(position)}</div>
         ${status}
       </div>
     `;
-  }).join("");
+  };
+
+  commandersList.innerHTML = `
+    <div class="commander-featured-wrap">${leader ? makeCommanderCard(leader, "commander-card-featured") : ""}</div>
+    ${deputies.length ? `<div class="commander-rank-grid commander-deputy-grid">${deputies.map((person) => makeCommanderCard(person)).join("")}</div>` : ""}
+    ${otherCommanders.length ? `<div class="commander-rank-grid commander-other-grid">${otherCommanders.map((person) => makeCommanderCard(person)).join("")}</div>` : ""}
+  `;
 }
 
 
