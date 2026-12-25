@@ -1,1 +1,1 @@
-document.write('<script src="assets/js/script.js?v=6.20"><\/script>');
+document.write('<script src="assets/js/script.js?v=6.21"><\/script>');

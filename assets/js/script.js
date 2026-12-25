@@ -3509,9 +3509,17 @@ document.addEventListener("DOMContentLoaded", async () => {
         active.kind = "commanders";
         active.target = target;
         panel.style.width = "min(440px, calc(100vw - 24px))";
+        const fallbackImage = "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=500&q=80";
 
         const makeRow = (person = {}, originalIndex = -1) => `
           <div class="commander-inline-row" data-original-index="${originalIndex}" style="display:grid;gap:8px;padding:12px;margin-bottom:10px;border:1px solid #eadcda;border-radius:10px;background:#fbf8f7;">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <img data-field="image-preview" src="${escapeHtml(person.image || fallbackImage)}" alt="ตัวอย่างรูปผู้บังคับบัญชา" style="width:58px;height:58px;object-fit:cover;border-radius:50%;border:2px solid #8b1e24;background:#fff;" />
+              <div style="display:grid;gap:6px;flex:1;min-width:0;">
+                <input type="url" data-field="image" value="${escapeHtml(person.image || "")}" placeholder="วาง URL รูปภาพ" aria-label="URL รูปผู้บังคับบัญชา" />
+                <input type="file" data-field="image-file" accept="image/*" aria-label="เลือกรูปจากเครื่อง" />
+              </div>
+            </div>
             <label style="display:grid;gap:4px;"><span style="font-size:12px;font-weight:700;">ชื่อ</span><input type="text" data-field="name" value="${escapeHtml(person.name || "")}" placeholder="ระบุชื่อและยศ" /></label>
             <label style="display:grid;gap:4px;"><span style="font-size:12px;font-weight:700;">ตำแหน่ง</span><input type="text" data-field="position" value="${escapeHtml(person.position || "")}" placeholder="ระบุตำแหน่ง" /></label>
             <label style="display:grid;gap:4px;"><span style="font-size:12px;font-weight:700;">สถานะ (ถ้ามี)</span><input type="text" data-field="status" value="${escapeHtml(person.status || "")}" placeholder="เช่น หัวหน้าสถานี" /></label>
@@ -3531,6 +3539,25 @@ document.addEventListener("DOMContentLoaded", async () => {
           input.style.border = "1px solid #d6c7c5";
           input.style.borderRadius = "7px";
         });
+        content.addEventListener("input", (event) => {
+          if (event.target.matches('[data-field="image"]')) {
+            const row = event.target.closest(".commander-inline-row");
+            const image = row?.querySelector('[data-field="image-preview"]');
+            if (image && event.target.value.trim()) image.src = event.target.value.trim();
+          }
+        });
+        content.addEventListener("change", async (event) => {
+          const fileInput = event.target.closest('[data-field="image-file"]');
+          const file = fileInput?.files?.[0];
+          if (!file) return;
+          const compressedImage = await compressImageFile(file, 480, 480, 0.84);
+          if (!compressedImage) return;
+          const row = fileInput.closest(".commander-inline-row");
+          const imageInput = row?.querySelector('[data-field="image"]');
+          const imagePreview = row?.querySelector('[data-field="image-preview"]');
+          if (imageInput) imageInput.value = compressedImage;
+          if (imagePreview) imagePreview.src = compressedImage;
+        });
         content.addEventListener("click", (event) => {
           if (event.target.closest(".commander-inline-add")) {
             content.querySelector(".commander-inline-list").insertAdjacentHTML("beforeend", makeRow());
@@ -3544,6 +3571,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             const original = originalIndex >= 0 ? initialCommanders[originalIndex] || {} : {};
             return {
               ...original,
+              image: row.querySelector('[data-field="image"]').value.trim(),
               name: row.querySelector('[data-field="name"]').value.trim(),
               position: row.querySelector('[data-field="position"]').value.trim(),
               status: row.querySelector('[data-field="status"]').value.trim()
