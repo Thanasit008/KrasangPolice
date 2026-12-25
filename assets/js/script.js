@@ -214,26 +214,35 @@ const COMMANDERS_STORAGE_KEY = "krasang_commanders_data";
 
 const defaultCommanderData = [
   {
-    name: "พ.ต.อ. ... ...",
-    position: "ผู้กำกับการ สถานีตำรวจภูธรกระสัง",
+    name: "พ.ต.อ.ยรรยง ทองใบใหญ่",
+    nameEn: "Pol.Col. Yanyong Tongbaiyai",
+    position: "ผู้กำกับการสถานีตำรวจภูธรกระสัง",
+    positionEn: "Superintendent of Krasang Police Station",
+    phone: "08-8059-8880",
     image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=500&q=80",
     status: "หัวหน้าสถานี"
   },
   {
     name: "พ.ต.ท. ... ...",
+    nameEn: "",
     position: "รองผู้กำกับการ (ป้องกันปราบปราม)",
+    positionEn: "Deputy Superintendent (Prevention and Suppression)",
     image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=500&q=80",
     status: ""
   },
   {
     name: "พ.ต.ท. ... ...",
+    nameEn: "",
     position: "รองผู้กำกับการ (สืบสวน)",
+    positionEn: "Deputy Superintendent (Investigation)",
     image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=500&q=80",
     status: ""
   },
   {
     name: "พ.ต.ท. ... ...",
+    nameEn: "",
     position: "รองผู้กำกับการ (สอบสวน)",
+    positionEn: "Deputy Superintendent (Inquiry)",
     image: "https://images.unsplash.com/photo-1504593811423-6dd665756598?auto=format&fit=crop&w=500&q=80",
     status: ""
   }
@@ -507,12 +516,21 @@ function getCommanderData() {
     const parsed = JSON.parse(saved);
 
     if (Array.isArray(parsed) && parsed.length) {
-      return sortCommanderData(parsed.map((person) => ({
-        name: String(person.name || ""),
-        position: String(person.position || ""),
-        image: String(person.image || ""),
-        status: String(person.status || "")
-      })));
+      return sortCommanderData(parsed.map((person, index) => {
+        const position = String(person.position || "");
+        const fallback = defaultCommanderData.find((item) => item.position === position) || defaultCommanderData[index] || {};
+        const savedName = String(person.name || "");
+        const isPlaceholderName = !savedName || savedName.includes("...");
+        return {
+          name: isPlaceholderName && fallback.name ? fallback.name : savedName,
+          nameEn: String(person.nameEn ?? (isPlaceholderName ? fallback.nameEn : "") ?? ""),
+          position,
+          positionEn: String(person.positionEn ?? fallback.positionEn ?? ""),
+          phone: String(person.phone ?? fallback.phone ?? ""),
+          image: String(person.image || ""),
+          status: String(person.status || "")
+        };
+      }));
     }
   } catch (error) {
     console.warn("Unable to parse commander data", error);
@@ -525,10 +543,13 @@ function getCommanderData() {
 function saveCommanderData(commanders) {
   const normalized = Array.isArray(commanders)
     ? commanders
-        .filter((person) => person && (person.name || person.position || person.image || person.status))
+        .filter((person) => person && (person.name || person.nameEn || person.position || person.positionEn || person.phone || person.image || person.status))
         .map((person) => ({
           name: String(person.name || ""),
+          nameEn: String(person.nameEn || ""),
           position: String(person.position || ""),
+          positionEn: String(person.positionEn || ""),
+          phone: String(person.phone || ""),
           image: String(person.image || ""),
           status: String(person.status || "")
         }))
@@ -557,7 +578,10 @@ function renderCommanderCards() {
 
   const makeCommanderCard = (person, cardClass = "") => {
     const name = person.name || "พ.ต.อ. ... ...";
+    const nameEn = person.nameEn ? `<div class="commander-name-en">${escapeHtml(person.nameEn)}</div>` : "";
     const position = person.position || "ผู้บังคับบัญชา";
+    const positionEn = person.positionEn ? `<div class="commander-position-en">${escapeHtml(person.positionEn)}</div>` : "";
+    const phone = person.phone ? `<a class="commander-phone" href="tel:${escapeHtml(person.phone.replace(/[^+\d]/g, ""))}">☎ ${escapeHtml(person.phone)}</a>` : "";
     const status = person.status ? `<span class="status-chip status-approved" style="margin-top:12px;">${escapeHtml(person.status)}</span>` : "";
     const image = person.image || "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=500&q=80";
 
@@ -565,7 +589,10 @@ function renderCommanderCards() {
       <div class="commander-card ${cardClass}">
         <img class="commander-avatar" src="${escapeHtml(image)}" alt="${escapeHtml(position)}" loading="lazy" />
         <div class="commander-name">${escapeHtml(name)}</div>
+        ${nameEn}
         <div class="commander-position">${escapeHtml(position)}</div>
+        ${positionEn}
+        ${phone}
         ${status}
       </div>
     `;
@@ -597,8 +624,16 @@ function renderCommanderEditorList() {
             <input type="text" data-field="name" value="${escapeHtml(person.name || "")}" style="min-height:40px;" />
           </label>
           <label style="display:grid;gap:6px;">
+            <span style="font-size:0.8rem;color:var(--muted);font-weight:700;">ชื่อภาษาอังกฤษ</span>
+            <input type="text" data-field="nameEn" value="${escapeHtml(person.nameEn || "")}" style="min-height:40px;" placeholder="English name" />
+          </label>
+          <label style="display:grid;gap:6px;">
             <span style="font-size:0.8rem;color:var(--muted);font-weight:700;">ตำแหน่ง</span>
             <input type="text" data-field="position" value="${escapeHtml(person.position || "")}" style="min-height:40px;" />
+          </label>
+          <label style="display:grid;gap:6px;">
+            <span style="font-size:0.8rem;color:var(--muted);font-weight:700;">ตำแหน่งภาษาอังกฤษ</span>
+            <input type="text" data-field="positionEn" value="${escapeHtml(person.positionEn || "")}" style="min-height:40px;" placeholder="English position" />
           </label>
           <label style="display:grid;gap:6px;grid-column:1 / -1;">
             <span style="font-size:0.8rem;color:var(--muted);font-weight:700;">รูปภาพ</span>
@@ -613,6 +648,10 @@ function renderCommanderEditorList() {
           <label style="display:grid;gap:6px;">
             <span style="font-size:0.8rem;color:var(--muted);font-weight:700;">สถานะ</span>
             <input type="text" data-field="status" value="${escapeHtml(person.status || "")}" style="min-height:40px;" placeholder="หัวหน้าสถานี" />
+          </label>
+          <label style="display:grid;gap:6px;">
+            <span style="font-size:0.8rem;color:var(--muted);font-weight:700;">เบอร์โทรศัพท์ (ถ้ามี)</span>
+            <input type="tel" data-field="phone" value="${escapeHtml(person.phone || "")}" style="min-height:40px;" placeholder="08-8059-8880" />
           </label>
         </div>
         <div style="display:flex;justify-content:flex-end;">
@@ -3547,8 +3586,11 @@ document.addEventListener("DOMContentLoaded", async () => {
               </div>
             </div>
             <label style="display:grid;gap:4px;"><span style="font-size:12px;font-weight:700;">ชื่อ</span><input type="text" data-field="name" value="${escapeHtml(person.name || "")}" placeholder="ระบุชื่อและยศ" /></label>
+            <label style="display:grid;gap:4px;"><span style="font-size:12px;font-weight:700;">ชื่อภาษาอังกฤษ</span><input type="text" data-field="nameEn" value="${escapeHtml(person.nameEn || "")}" placeholder="English name" /></label>
             <label style="display:grid;gap:4px;"><span style="font-size:12px;font-weight:700;">ตำแหน่ง</span><input type="text" data-field="position" value="${escapeHtml(person.position || "")}" placeholder="ระบุตำแหน่ง" /></label>
+            <label style="display:grid;gap:4px;"><span style="font-size:12px;font-weight:700;">ตำแหน่งภาษาอังกฤษ</span><input type="text" data-field="positionEn" value="${escapeHtml(person.positionEn || "")}" placeholder="English position" /></label>
             <label style="display:grid;gap:4px;"><span style="font-size:12px;font-weight:700;">สถานะ (ถ้ามี)</span><input type="text" data-field="status" value="${escapeHtml(person.status || "")}" placeholder="เช่น หัวหน้าสถานี" /></label>
+            <label style="display:grid;gap:4px;"><span style="font-size:12px;font-weight:700;">เบอร์โทรศัพท์ (ถ้ามี)</span><input type="tel" data-field="phone" value="${escapeHtml(person.phone || "")}" placeholder="08-8059-8880" /></label>
             <button type="button" class="secondary commander-inline-remove" style="justify-self:end;">ลบรายชื่อ</button>
           </div>`;
 
@@ -3599,10 +3641,13 @@ document.addEventListener("DOMContentLoaded", async () => {
               ...original,
               image: row.querySelector('[data-field="image"]').value.trim(),
               name: row.querySelector('[data-field="name"]').value.trim(),
+              nameEn: row.querySelector('[data-field="nameEn"]').value.trim(),
               position: row.querySelector('[data-field="position"]').value.trim(),
+              positionEn: row.querySelector('[data-field="positionEn"]').value.trim(),
+              phone: row.querySelector('[data-field="phone"]').value.trim(),
               status: row.querySelector('[data-field="status"]').value.trim()
             };
-          }).filter((person) => person.name || person.position || person.image || person.status);
+          }).filter((person) => person.name || person.nameEn || person.position || person.positionEn || person.image || person.phone || person.status);
           saveCommanderData(nextCommanders);
           renderCommanderEditorList();
           previewDocument.defaultView.renderCommanderCards?.();
@@ -3844,7 +3889,10 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         return {
           name: values.name || "",
+          nameEn: values.nameEn || "",
           position: values.position || "",
+          positionEn: values.positionEn || "",
+          phone: values.phone || "",
           image: values.image || "",
           status: values.status || ""
         };
