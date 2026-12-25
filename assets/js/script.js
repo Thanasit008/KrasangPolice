@@ -3419,6 +3419,8 @@ document.addEventListener("DOMContentLoaded", async () => {
         } else if (active.kind === "link" && restore) {
           if (active.originalHref === null) active.target.removeAttribute("href");
           else active.target.setAttribute("href", active.originalHref);
+        } else if (active.kind === "commanders") {
+          // Commander fields are staged in the editor and only saved on explicit submit.
         } else if (restore) {
           if (active.targetStyle === null) active.target.removeAttribute("style");
           else active.target.setAttribute("style", active.targetStyle);
@@ -3499,6 +3501,60 @@ document.addEventListener("DOMContentLoaded", async () => {
         textTarget.addEventListener("input", () => { textarea.value = textTarget.innerText; });
         textarea.focus();
         textarea.select();
+      };
+
+      const openCommandersEditor = (target) => {
+        const initialCommanders = getCommanderData().map((person) => ({ ...person }));
+        const { panel, content, active } = makeContextPanel("แก้ไขทำเนียบผู้บังคับบัญชา", target);
+        active.kind = "commanders";
+        active.target = target;
+        panel.style.width = "min(440px, calc(100vw - 24px))";
+
+        const makeRow = (person = {}, originalIndex = -1) => `
+          <div class="commander-inline-row" data-original-index="${originalIndex}" style="display:grid;gap:8px;padding:12px;margin-bottom:10px;border:1px solid #eadcda;border-radius:10px;background:#fbf8f7;">
+            <label style="display:grid;gap:4px;"><span style="font-size:12px;font-weight:700;">ชื่อ</span><input type="text" data-field="name" value="${escapeHtml(person.name || "")}" placeholder="ระบุชื่อและยศ" /></label>
+            <label style="display:grid;gap:4px;"><span style="font-size:12px;font-weight:700;">ตำแหน่ง</span><input type="text" data-field="position" value="${escapeHtml(person.position || "")}" placeholder="ระบุตำแหน่ง" /></label>
+            <label style="display:grid;gap:4px;"><span style="font-size:12px;font-weight:700;">สถานะ (ถ้ามี)</span><input type="text" data-field="status" value="${escapeHtml(person.status || "")}" placeholder="เช่น หัวหน้าสถานี" /></label>
+            <button type="button" class="secondary commander-inline-remove" style="justify-self:end;">ลบรายชื่อ</button>
+          </div>`;
+
+        content.innerHTML = `
+          <p style="margin:0 0 10px;color:#64748b;">แก้ชื่อและตำแหน่ง หรือเพิ่มรายชื่อใหม่ แล้วกดบันทึก</p>
+          <div class="commander-inline-list">${initialCommanders.map((person, index) => makeRow(person, index)).join("")}</div>
+          <button type="button" class="secondary commander-inline-add">+ เพิ่มรายชื่อ</button>`;
+        content.style.maxHeight = "58vh";
+        content.style.overflowY = "auto";
+        content.querySelectorAll("input").forEach((input) => {
+          input.style.boxSizing = "border-box";
+          input.style.width = "100%";
+          input.style.padding = "8px 9px";
+          input.style.border = "1px solid #d6c7c5";
+          input.style.borderRadius = "7px";
+        });
+        content.addEventListener("click", (event) => {
+          if (event.target.closest(".commander-inline-add")) {
+            content.querySelector(".commander-inline-list").insertAdjacentHTML("beforeend", makeRow());
+            content.querySelector(".commander-inline-list .commander-inline-row:last-child input")?.focus();
+          }
+          if (event.target.closest(".commander-inline-remove")) event.target.closest(".commander-inline-row")?.remove();
+        });
+        panel.querySelector(".admin-inline-save").addEventListener("click", () => {
+          const nextCommanders = Array.from(content.querySelectorAll(".commander-inline-row")).map((row) => {
+            const originalIndex = Number(row.dataset.originalIndex);
+            const original = originalIndex >= 0 ? initialCommanders[originalIndex] || {} : {};
+            return {
+              ...original,
+              name: row.querySelector('[data-field="name"]').value.trim(),
+              position: row.querySelector('[data-field="position"]').value.trim(),
+              status: row.querySelector('[data-field="status"]').value.trim()
+            };
+          }).filter((person) => person.name || person.position || person.image || person.status);
+          saveCommanderData(nextCommanders);
+          renderCommanderEditorList();
+          previewDocument.defaultView.renderCommanderCards?.();
+          closeContextEditor(false);
+        });
+        placeContextEditor(panel, target);
       };
 
       const openLinkEditor = (linkTarget) => {
@@ -3616,6 +3672,12 @@ document.addEventListener("DOMContentLoaded", async () => {
             event.stopPropagation();
             if (target.matches(".public-report-section")) {
               document.getElementById("editReportData")?.click();
+              return;
+            }
+            if (target.matches(".content-box") && target.querySelector("#commandersList")) {
+              previewDocument.querySelectorAll(".admin-preview-selected").forEach((selected) => selected.classList.remove("admin-preview-selected"));
+              target.classList.add("admin-preview-selected");
+              openCommandersEditor(target);
               return;
             }
             previewDocument.querySelectorAll(".admin-preview-selected").forEach((selected) => selected.classList.remove("admin-preview-selected"));
