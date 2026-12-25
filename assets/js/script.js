@@ -239,6 +239,21 @@ const defaultCommanderData = [
   }
 ];
 
+function getCommanderRank(person) {
+  const position = String(person?.position || "");
+  if (/รอง\s*(?:ผู้กำกับ|ผกก)/.test(position)) return 1;
+  if (/(?:ผู้กำกับ|ผกก)/.test(position)) return 0;
+  if (/สารวัตร|สว\.?/.test(position)) return 2;
+  return 3;
+}
+
+function sortCommanderData(commanders) {
+  return commanders
+    .map((person, index) => ({ person, index }))
+    .sort((a, b) => getCommanderRank(a.person) - getCommanderRank(b.person) || a.index - b.index)
+    .map(({ person }) => person);
+}
+
 
 const defaultServiceData = [
 
@@ -492,18 +507,18 @@ function getCommanderData() {
     const parsed = JSON.parse(saved);
 
     if (Array.isArray(parsed) && parsed.length) {
-      return parsed.map((person) => ({
+      return sortCommanderData(parsed.map((person) => ({
         name: String(person.name || ""),
         position: String(person.position || ""),
         image: String(person.image || ""),
         status: String(person.status || "")
-      }));
+      })));
     }
   } catch (error) {
     console.warn("Unable to parse commander data", error);
   }
 
-  return defaultCommanderData.map((person) => ({ ...person }));
+  return sortCommanderData(defaultCommanderData.map((person) => ({ ...person })));
 }
 
 
@@ -524,7 +539,7 @@ function saveCommanderData(commanders) {
     return;
   }
 
-  storage.setItem(COMMANDERS_STORAGE_KEY, JSON.stringify(normalized));
+  storage.setItem(COMMANDERS_STORAGE_KEY, JSON.stringify(sortCommanderData(normalized)));
 }
 
 
