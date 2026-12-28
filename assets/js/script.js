@@ -3659,23 +3659,28 @@ document.addEventListener("DOMContentLoaded", async () => {
       const openLinkEditor = (linkTarget) => {
         const selector = cssSelectorFor(linkTarget, previewDocument);
         if (!selector) return;
-        const { panel, content, active } = makeContextPanel("แก้ไขลิงก์ Facebook", linkTarget);
+        const isItaDownload = linkTarget.matches(".ita-download-link");
+        const { panel, content, active } = makeContextPanel(isItaDownload ? "เพิ่มลิงก์เอกสาร PDF" : "แก้ไขลิงก์ Facebook", linkTarget);
         active.kind = "link";
         active.selector = selector;
         active.target = linkTarget;
         active.originalHref = linkTarget.getAttribute("href");
         const url = previewDocument.createElement("input");
-        url.type = "url";
+        url.type = "text";
         url.value = active.originalHref || "";
-        url.placeholder = "https://www.facebook.com/ชื่อเพจ";
-        url.setAttribute("aria-label", "ลิงก์เพจ Facebook");
+        url.placeholder = isItaDownload ? "วางลิงก์ไฟล์ PDF" : "https://www.facebook.com/ชื่อเพจ";
+        url.setAttribute("aria-label", isItaDownload ? "ลิงก์เอกสาร PDF" : "ลิงก์เพจ Facebook");
         content.appendChild(url);
         panel.querySelector(".admin-inline-save").addEventListener("click", () => {
           const value = url.value.trim();
-          if (!value || !url.checkValidity()) {
+          let parsedUrl;
+          try { parsedUrl = new URL(value, previewDocument.location.href); } catch (error) { parsedUrl = null; }
+          if (!value || !parsedUrl || !["http:", "https:"].includes(parsedUrl.protocol)) {
+            url.setCustomValidity("ใส่ URL ของไฟล์ PDF หรือที่อยู่ไฟล์ที่ถูกต้อง");
             url.reportValidity();
             return;
           }
+          url.setCustomValidity("");
           linkTarget.href = value;
           if (!persistInlineEdit(selector, { type: "link", value })) {
             linkTarget.setAttribute("href", active.originalHref || "");
@@ -3754,7 +3759,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
       const editTargets = [
         ".site-header", ".hero", ".page-banner", "#homeAnnouncement", ".info-strip", ".main-sections", ".service-grid",
-        ".public-report-section", ".news-section", ".about-section", ".contact-section", "main.page-main", ".content-box", ".site-footer"
+        ".public-report-section", ".news-section", ".about-section", ".contact-section", ".ita-hero", "main.page-main", ".content-box", ".site-footer"
       ];
       homepageEditTargets = [];
       const bindPreviewEditTargets = () => editTargets.forEach((selector) => {
@@ -3797,8 +3802,8 @@ document.addEventListener("DOMContentLoaded", async () => {
                 return;
               }
             }
-            const linkTarget = event.target.closest("a.footer-fb-btn");
-            if (linkTarget && target.matches(".site-footer")) {
+            const linkTarget = event.target.closest("a.footer-fb-btn, a.ita-download-link");
+            if (linkTarget && (target.matches(".site-footer") || target.matches(".ita-hero"))) {
               openLinkEditor(linkTarget);
               return;
             }
