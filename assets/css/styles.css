@@ -2342,6 +2342,24 @@ body.admin-home-preview-mode #adminTools[hidden] { display:none !important; }
   min-width: 0;
 }
 
+.news-item-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+
+.news-delete-button {
+  border-color: rgba(180, 35, 45, 0.2);
+  color: #a51f2b;
+}
+
+@media (max-width: 640px) {
+  .news-item-actions {
+    flex-direction: column;
+  }
+}
+
 .tag {
   display: inline-block;
   margin-bottom: 8px;

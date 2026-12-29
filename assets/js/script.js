@@ -2276,7 +2276,7 @@ function renderNewsCards() {
 
             </div>
 
-            ${document.body.dataset.page === "staff" ? `<button class="btn btn-secondary small news-edit-button" type="button" data-edit-news-index="${newsIndex}">แก้ไขโพสต์</button>` : ""}
+            ${document.body.dataset.page === "staff" ? `<div class="news-item-actions"><button class="btn btn-secondary small news-edit-button" type="button" data-edit-news-index="${newsIndex}">แก้ไข</button><button class="btn btn-danger small news-delete-button" type="button" data-delete-news-index="${newsIndex}">ลบ</button></div>` : ""}
 
           </div>
 
@@ -5753,6 +5753,15 @@ document.addEventListener("DOMContentLoaded", async () => {
     stack.addEventListener("click", (event) => {
       const editButton = event.target.closest("[data-edit-news-index]");
       if (editButton) openNewsModal(Number(editButton.dataset.editNewsIndex));
+      const deleteButton = event.target.closest("[data-delete-news-index]");
+      if (!deleteButton) return;
+      const newsIndex = Number(deleteButton.dataset.deleteNewsIndex);
+      const items = getNewsData();
+      const item = items[newsIndex];
+      if (!item || !window.confirm(`ลบข่าว “${item.title || "ข่าวนี้"}” ใช่หรือไม่`)) return;
+      items.splice(newsIndex, 1);
+      saveNewsData(items);
+      renderNewsCards();
     });
   });
 
