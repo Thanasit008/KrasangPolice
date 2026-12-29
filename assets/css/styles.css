@@ -2378,6 +2378,25 @@ body.admin-home-preview-mode #adminTools[hidden] { display:none !important; }
   scrollbar-gutter: stable;
 }
 
+.news-post-editor {
+  width: min(100%, 820px);
+}
+
+.news-editor-help {
+  margin: -8px 0 18px;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.news-editor-image-preview {
+  min-height: 180px;
+  border: 1px solid rgba(107, 17, 24, 0.12);
+  border-radius: 14px;
+  background-color: #fbf7f6;
+  background-position: center;
+  background-size: cover;
+}
+
 .news-modal-head {
   display: flex;
   align-items: center;

@@ -879,13 +879,14 @@
 
     <!-- Modal: เผยแพร่ข่าว -->
     <div class="news-modal-backdrop" id="newsModalBackdrop" hidden>
-      <div class="news-modal" role="dialog" aria-modal="true" aria-labelledby="newsModalTitle">
+      <div class="news-modal news-post-editor" role="dialog" aria-modal="true" aria-labelledby="newsModalTitle">
         <div class="news-modal-head">
           <h3 id="newsModalTitle">เผยแพร่ข่าว</h3>
           <button type="button" class="modal-close" data-close-news-modal aria-label="ปิดหน้าต่างเผยแพร่ข่าว">×</button>
         </div>
 
         <form id="newsForm">
+          <p class="news-editor-help">กรอกข้อมูลข่าวเหมือนเขียนโพสต์ ระบบจะแสดงรูป หัวข้อ รายละเอียด และเนื้อหาในหน้าอ่านข่าว</p>
           <label>
             <span>หมวดหมู่ข่าวสาร</span>
             <select name="tag">
@@ -903,14 +904,25 @@
           </label>
 
           <label>
-            <span>รายละเอียด</span>
-            <textarea name="description" rows="4" placeholder="กรอกรายละเอียดข่าว" required></textarea>
+            <span>ข้อความสรุปสำหรับหน้ารวมข่าว</span>
+            <textarea name="description" rows="3" placeholder="สรุปข่าวสั้น ๆ ให้แสดงในการ์ดข่าว"></textarea>
+          </label>
+
+          <label>
+            <span>เนื้อหาโพสต์</span>
+            <textarea name="content" rows="10" placeholder="เขียนเนื้อหาข่าว โดยเว้นบรรทัดเพื่อแยกย่อหน้า" required></textarea>
+          </label>
+
+          <label>
+            <span>ชื่อผู้เผยแพร่</span>
+            <input name="author" type="text" maxlength="80" value="Admin" placeholder="เช่น Admin" />
           </label>
 
           <label>
             <span>ภาพประกอบ</span>
             <input name="image" type="file" accept="image/*" />
           </label>
+          <div id="newsImagePreview" class="news-editor-image-preview" hidden aria-label="ภาพประกอบข่าวปัจจุบัน"></div>
 
           <div class="modal-actions">
             <button type="button" class="btn btn-secondary" data-close-news-modal>ยกเลิก</button>
@@ -1122,7 +1134,7 @@
 
     <script src="assets/js/backend-config.js?v=6.1"></script>
     <script src="assets/js/backend.js?v=6.1"></script>
-    <script src="assets/js/script.js?v=6.25"></script>
+    <script src="assets/js/script.js?v=6.26"></script>
 
     <!-- Patch: wire ปุ่ม publishNewsButton2 ให้เปิด modal เดียวกัน -->
     <script>

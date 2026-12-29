@@ -2255,13 +2255,12 @@ function renderNewsCards() {
 
   document.querySelectorAll(".news-stack").forEach((container) => {
 
-    container.innerHTML = newsData
-
-      .slice(0, 5)
+    const stackItems = document.body.dataset.page === "staff" ? newsData : newsData.slice(0, 5);
+    container.innerHTML = stackItems
 
       .map(
 
-        (item) => `
+        (item, newsIndex) => `
 
           <div class="news-item ${item.image ? "news-item-with-image" : ""}">
 
@@ -2273,7 +2272,11 @@ function renderNewsCards() {
 
               <strong>${escapeHtml(item.title || "หัวข้อข่าว")}</strong>
 
+              ${item.date ? `<small>${escapeHtml(item.date)}</small>` : ""}
+
             </div>
+
+            ${document.body.dataset.page === "staff" ? `<button class="btn btn-secondary small news-edit-button" type="button" data-edit-news-index="${newsIndex}">แก้ไขโพสต์</button>` : ""}
 
           </div>
 
@@ -2323,7 +2326,7 @@ function renderNewsArticle() {
       <h1>${escapeHtml(item.title || "ข่าวประชาสัมพันธ์")}</h1>
       <div class="news-article-meta">
         <span class="news-article-author">ตราสัญลักษณ์ สภ.กระสัง</span>
-        <span>By Admin</span><span aria-hidden="true">&bull;</span>
+        <span>By ${escapeHtml(item.author || "Admin")}</span><span aria-hidden="true">&bull;</span>
         <time>${escapeHtml(item.date || "ล่าสุด")}</time><span aria-hidden="true">&bull;</span>
         <span>${escapeHtml(tag)}</span>
       </div>
@@ -5671,16 +5674,45 @@ document.addEventListener("DOMContentLoaded", async () => {
   const newsModal = document.getElementById("newsModalBackdrop");
 
   const newsForm = document.getElementById("newsForm");
+  const newsModalTitle = document.getElementById("newsModalTitle");
+  const newsImagePreview = document.getElementById("newsImagePreview");
 
 
 
-  const openNewsModal = () => {
+  const openNewsModal = (newsIndex = null) => {
 
     if (newsModal) {
 
       newsModal.hidden = false;
 
     }
+
+    if (!newsForm) return;
+    newsForm.reset();
+    delete newsForm.dataset.editIndex;
+    delete newsForm.dataset.existingImage;
+    if (newsImagePreview) {
+      newsImagePreview.hidden = true;
+      newsImagePreview.style.backgroundImage = "";
+    }
+    if (newsIndex === null || newsIndex === undefined) {
+      if (newsModalTitle) newsModalTitle.textContent = "เขียนโพสต์ข่าว";
+      return;
+    }
+    const item = getNewsData()[Number(newsIndex)];
+    if (!item) return;
+    newsForm.dataset.editIndex = String(newsIndex);
+    newsForm.dataset.existingImage = item.image || "";
+    if (newsImagePreview && item.image) {
+      newsImagePreview.hidden = false;
+      newsImagePreview.style.backgroundImage = `url("${item.image.replaceAll('"', "%22")}")`;
+    }
+    newsForm.elements.namedItem("tag").value = item.tag || "ข่าวป้องกันปราบปราม";
+    newsForm.elements.namedItem("title").value = item.title || "";
+    newsForm.elements.namedItem("description").value = item.description || "";
+    newsForm.elements.namedItem("content").value = item.content || item.description || "";
+    newsForm.elements.namedItem("author").value = item.author || "Admin";
+    if (newsModalTitle) newsModalTitle.textContent = "แก้ไขโพสต์ข่าว";
 
   };
 
@@ -5697,8 +5729,15 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (newsForm) {
 
       newsForm.reset();
+      delete newsForm.dataset.editIndex;
+      delete newsForm.dataset.existingImage;
 
     }
+    if (newsImagePreview) {
+      newsImagePreview.hidden = true;
+      newsImagePreview.style.backgroundImage = "";
+    }
+    if (newsModalTitle) newsModalTitle.textContent = "เขียนโพสต์ข่าว";
 
   };
 
@@ -5709,6 +5748,21 @@ document.addEventListener("DOMContentLoaded", async () => {
     publishNewsButton.addEventListener("click", openNewsModal);
 
   }
+
+  document.querySelectorAll(".news-stack").forEach((stack) => {
+    stack.addEventListener("click", (event) => {
+      const editButton = event.target.closest("[data-edit-news-index]");
+      if (editButton) openNewsModal(Number(editButton.dataset.editNewsIndex));
+    });
+  });
+
+  newsForm?.elements.namedItem("image")?.addEventListener("change", async (event) => {
+    const file = event.target.files?.[0];
+    if (!file || !newsImagePreview) return;
+    const preview = await compressImageFile(file, 900, 600, 0.82);
+    newsImagePreview.style.backgroundImage = `url("${preview.replaceAll('"', "%22")}")`;
+    newsImagePreview.hidden = false;
+  });
 
 
 
@@ -5776,11 +5830,15 @@ document.addEventListener("DOMContentLoaded", async () => {
 
       const description = String(formData.get("description") || "").trim();
 
+      const content = String(formData.get("content") || "").trim();
+
+      const author = String(formData.get("author") || "Admin").trim() || "Admin";
+
       const imageFile = formData.get("image");
 
 
 
-      if (!title || !description) {
+      if (!title || !content) {
 
         return;
 
@@ -5788,21 +5846,11 @@ document.addEventListener("DOMContentLoaded", async () => {
 
 
 
-      let imageData = "";
+      let imageData = newsForm.dataset.existingImage || "";
 
       if (imageFile && typeof imageFile !== "string" && imageFile.size > 0) {
 
-        imageData = await new Promise((resolve, reject) => {
-
-          const reader = new FileReader();
-
-          reader.onload = () => resolve(String(reader.result || ""));
-
-          reader.onerror = () => reject(new Error("Failed to read image"));
-
-          reader.readAsDataURL(imageFile);
-
-        }).catch(() => "");
+        imageData = await compressImageFile(imageFile, 1600, 1100, 0.86);
 
       }
 
@@ -5810,21 +5858,20 @@ document.addEventListener("DOMContentLoaded", async () => {
 
       const items = getNewsData();
 
-      items.unshift({
-
+      const editedIndex = Number(newsForm.dataset.editIndex);
+      const previous = Number.isInteger(editedIndex) ? items[editedIndex] : null;
+      const post = {
         tag,
-
         title,
-
-        description,
-
-        date: new Date().toLocaleDateString("th-TH", { day: "numeric", month: "short", year: "numeric" }),
-
+        description: description || content.split(/\s+/).slice(0, 32).join(" "),
+        content,
+        author,
+        date: previous?.date || new Date().toLocaleDateString("th-TH", { day: "numeric", month: "short", year: "numeric" }),
         image: imageData || "",
-
-        imageClass: ["news-1", "news-2", "news-3"][items.length % 3]
-
-      });
+        imageClass: previous?.imageClass || ["news-1", "news-2", "news-3"][items.length % 3]
+      };
+      if (previous) items[editedIndex] = post;
+      else items.unshift(post);
 
 
 
