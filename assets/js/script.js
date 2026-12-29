@@ -2196,6 +2196,8 @@ function renderNewsCards() {
 
   document.querySelectorAll(".news-grid").forEach((container) => {
 
+    const previewEditingNews = document.body.dataset.page === "news" && document.body.classList.contains("admin-preview-edit-mode");
+
     container.innerHTML = newsData
 
       .map((item, newsIndex) => {
@@ -2229,6 +2231,7 @@ function renderNewsCards() {
               <div class="news-card-footer">
 
                 <a href="news.html?article=${newsIndex}" class="news-read-more">อ่านต่อ <span>&rarr;</span></a>
+                ${previewEditingNews ? `<div class="news-admin-card-actions"><button type="button" class="btn btn-secondary small" data-admin-news-action="edit" data-news-index="${newsIndex}">แก้ไข</button><button type="button" class="btn btn-danger small" data-admin-news-action="delete" data-news-index="${newsIndex}">ลบ</button></div>` : ""}
 
               </div>
 
@@ -2241,6 +2244,10 @@ function renderNewsCards() {
       })
 
       .join("");
+
+    if (previewEditingNews) {
+      container.insertAdjacentHTML("afterbegin", `<div class="news-admin-toolbar"><strong>จัดการข่าว</strong><button type="button" class="btn btn-primary small" data-admin-news-action="create">✍️ โพสต์ข่าว</button></div>`);
+    }
 
     const categoryFilter = String(document.body.dataset.newsCategory || "").trim();
     if (categoryFilter) {
@@ -3436,6 +3443,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       const previewDocument = adminHomepagePreview.contentDocument;
       if (previewDocument?.body) {
         previewDocument.body.classList.toggle("admin-preview-edit-mode", homepageEditMode);
+        previewDocument.defaultView.renderNewsCards?.();
         adminHomepagePreview._updatePreviewHeight?.();
         homepageEditTargets.forEach((target) => {
           target.classList.remove("admin-preview-selected");
@@ -3477,6 +3485,35 @@ document.addEventListener("DOMContentLoaded", async () => {
         previewDocument.head.appendChild(style);
       }
       previewDocument.body.classList.toggle("admin-preview-edit-mode", homepageEditMode);
+      previewDocument.defaultView.renderNewsCards?.();
+      if (!previewDocument._adminNewsActionsBound) {
+        previewDocument.addEventListener("click", (event) => {
+          const button = event.target.closest("[data-admin-news-action]");
+          if (!button) return;
+          event.preventDefault();
+          event.stopPropagation();
+          const action = button.dataset.adminNewsAction;
+          const newsIndex = Number(button.dataset.newsIndex);
+          if (action === "create") {
+            openNewsModal();
+            return;
+          }
+          const items = getNewsData();
+          const item = items[newsIndex];
+          if (!item) return;
+          if (action === "edit") {
+            openNewsModal(newsIndex);
+            return;
+          }
+          if (action === "delete" && window.confirm(`ลบข่าว “${item.title || "ข่าวนี้"}” ใช่หรือไม่`)) {
+            items.splice(newsIndex, 1);
+            saveNewsData(items);
+            previewDocument.defaultView.renderNewsCards?.();
+            adminHomepagePreview._updatePreviewHeight?.();
+          }
+        }, true);
+        previewDocument._adminNewsActionsBound = true;
+      }
 
       const closeContextEditor = (restore = true) => {
         const active = previewDocument._activeInlineEditor;
@@ -5887,6 +5924,8 @@ document.addEventListener("DOMContentLoaded", async () => {
       saveNewsData(items.slice(0, 9));
 
       renderNewsCards();
+      adminHomepagePreview?.contentWindow?.renderNewsCards?.();
+      adminHomepagePreview?._updatePreviewHeight?.();
 
       closeNewsModal();
 

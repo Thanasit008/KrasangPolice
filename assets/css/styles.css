@@ -4386,7 +4386,28 @@ body.admin-home-preview-mode #adminTools[hidden] { display:none !important; }
   border-top: 1px solid rgba(107, 17, 24, 0.06);
   display: flex;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.news-admin-toolbar {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border: 1px solid rgba(107, 17, 24, 0.14);
+  border-radius: 16px;
+  background: #fff;
+  color: var(--primary-dark);
+}
+
+.news-admin-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .news-read-more {
