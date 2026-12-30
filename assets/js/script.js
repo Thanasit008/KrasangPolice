@@ -583,11 +583,13 @@ function renderCommanderCards() {
     const positionEn = person.positionEn ? `<div class="commander-position-en">${escapeHtml(person.positionEn)}</div>` : "";
     const phone = person.phone ? `<a class="commander-phone" href="tel:${escapeHtml(person.phone.replace(/[^+\d]/g, ""))}">☎ ${escapeHtml(person.phone)}</a>` : "";
     const status = person.status ? `<span class="status-chip status-approved" style="margin-top:12px;">${escapeHtml(person.status)}</span>` : "";
-    const image = person.image || "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=500&q=80";
+    const image = String(person.image || "").trim();
+    const imageMarkup = image ? `<img class="commander-avatar" src="${escapeHtml(image)}" alt="${escapeHtml(position)}" loading="lazy" />` : "";
+    const imageStateClass = image ? "" : "commander-card-no-image";
 
     return `
-      <div class="commander-card ${cardClass}">
-        <img class="commander-avatar" src="${escapeHtml(image)}" alt="${escapeHtml(position)}" loading="lazy" />
+      <div class="commander-card ${cardClass} ${imageStateClass}">
+        ${imageMarkup}
         <div class="commander-name">${escapeHtml(name)}</div>
         ${nameEn}
         <div class="commander-position">${escapeHtml(position)}</div>
@@ -614,7 +616,7 @@ function renderCommanderEditorList() {
   const commanders = getCommanderData();
 
   list.innerHTML = commanders.map((person, index) => {
-    const imageValue = person.image || "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=500&q=80";
+    const imageValue = person.image || "";
 
     return `
       <div class="commanders-editor-row" data-index="${index}" style="padding:16px;border:1px solid rgba(13,59,102,0.12);border-radius:14px;background:#f9fbff;display:grid;gap:12px;">
@@ -638,7 +640,7 @@ function renderCommanderEditorList() {
           <label style="display:grid;gap:6px;grid-column:1 / -1;">
             <span style="font-size:0.8rem;color:var(--muted);font-weight:700;">รูปภาพ</span>
             <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
-              <img src="${escapeHtml(imageValue)}" alt="Preview" style="width:74px;height:74px;border-radius:50%;object-fit:cover;border:2px solid rgba(13,59,102,0.12);background:#fff;" />
+              <div class="commander-editor-image-preview">${imageValue ? `<img src="${escapeHtml(imageValue)}" alt="ตัวอย่างรูปผู้บังคับบัญชา" />` : "ยังไม่มีรูป"}</div>
               <div style="display:grid;gap:8px;flex:1;min-width:220px;">
                 <input type="url" data-field="image" value="${escapeHtml(person.image || "")}" style="min-height:40px;" placeholder="https://..." />
                 <input type="file" accept="image/*" class="commander-image-upload" data-index="${index}" style="font-size:0.75rem;" />
